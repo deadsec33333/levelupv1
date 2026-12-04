@@ -15,7 +15,7 @@
    COLOUR ivory ground, espresso ink, brand gold from the crest, dusty rose for small accents
    TYPE Cormorant Garamond + Jost
    LAYOUT laptop: photo-led hero, then editorial rows; phone: photo, title, buttons, stacked rows */
-:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#17130f);--paper:light-dark(#fffdf9,#211b16);--ink:light-dark(#1f1a16,#f2e9dc);--soft:light-dark(#6b5f54,#bfb2a2);--line:light-dark(#e2d6c4,#3a3128);--gold:light-dark(#9a7a3e,#d1b070);--rose:light-dark(#a8605a,#e0a49c);--deep:#241c16;--deepink:#f4ebdf}
+:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#17130f);--paper:light-dark(#fffdf9,#211b16);--ink:light-dark(#231815,#f2e9dc);--soft:light-dark(#6b5f54,#bfb2a2);--line:light-dark(#e2d6c4,#3a3128);--gold:light-dark(#9a7a3e,#d1b070);--rose:light-dark(#a8605a,#e0a49c);--deep:#231815;--deepink:#f4ebdf}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -105,7 +105,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .check input{min-height:auto;width:18px;height:18px}
 .ok{border:1px solid var(--gold);padding:20px;background:var(--paper)}
 .gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.voucher{aspect-ratio:1.6;background:#a8605a;color:#fbefe6;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.voucher{aspect-ratio:1.6;background:#4D0E12;color:#fbefe6;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
 .voucher img{height:56px;width:auto;align-self:flex-start;filter:brightness(1.5)}
 .voucher b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1}
 .white{background:light-dark(#fff,#1d1813)}
@@ -141,14 +141,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .rev figcaption{color:var(--gold);font-size:15px}
 .sm{min-height:44px;padding:0 16px}
 @media(max-width:720px){.side{grid-template-columns:minmax(0,1fr)}.vtext{display:none}.vcont{display:none}}
-.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--deep)}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#4A2E27}
 .cats a{display:flex;flex-direction:column;gap:4px;padding:26px 22px;color:#f4ebdf;text-decoration:none;border-left:1px solid #3e3329;min-height:110px;justify-content:center;transition:background .2s}
 .cats a:first-child{border-left:0}
-.cats a:hover{background:#6e1f2e}
+.cats a:hover{background:#4D0E12}
 .cats b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;line-height:1.1}
 .cats span{font-size:14px;color:#d1b070}
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.burg{background:#5e1826;color:#f6ebe4}
+.burg{background:#4D0E12;color:#f6ebe4}
 .burg h2,.burg h3{color:#fff}
 .burg .head p{color:#e3c9c4}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -162,25 +162,35 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .pkp b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:48px;line-height:1;color:#fff;white-space:nowrap}
 .pkp span{font-size:14px;color:#d1b070}
 .pkc .btn.ghost{color:#fff;border-color:#f0d9d3}
-.pkc .btn.ghost:hover{background:#fff;color:#5e1826}
+.pkc .btn.ghost:hover{background:#fff;color:#4D0E12}
 .pkc .more{color:#d1b070;align-self:center}
 .pkc.pre{border-style:dashed}
 .btn.gold{background:#d1b070;border-color:#d1b070;color:#1f1a16}
 .tag{position:absolute;top:18px;right:18px;background:#d1b070;color:#1f1a16;font-size:12px;padding:3px 10px;letter-spacing:.06em}
 .tag.light{position:static;display:inline-block;background:var(--line);color:var(--ink);margin-bottom:10px}
-.edit{background:light-dark(#efe6d8,#241c16)}
+.edit{background:#4A2E27;color:#f7f2ea}
+.edit h1,.edit h2{color:#F5EFC6}
+.edit .lead,.edit .crumb,.edit .stats span{color:#e9dfb8}
+.edit .crumb a{color:#d1b070}
+.edit .stats b{color:#F5EFC6}
+.edit .btn{background:#F5EFC6;color:#231815;border-color:#F5EFC6}
+.edit .btn:hover{background:#d1b070;border-color:#d1b070}
+.blue{background:#A5BCD6;color:#001960}
+.blue h2,.blue .more,.blue .head p{color:#001960}
+.blue .btn{background:#001960;border-color:#001960;color:#fff}
+.blue .dgc{border-color:#8aa4c2}
 .editg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
 .cap{background:#fbf7f0;border:1px solid #e2d6c4;padding:16px 16px 12px}
 .cap>svg{width:100%;height:auto;display:block;aspect-ratio:470/390}
 .cap>svg g.ca,.cap>svg g.cb{transition:opacity .7s ease}
 .strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:10px;border-top:1px solid #e2d6c4;padding-top:10px}
 .strip span{display:block;opacity:.28;transition:opacity .4s;border-bottom:2px solid transparent;padding-bottom:4px}
-.strip span.on{opacity:1;border-color:#6e1f2e}
+.strip span.on{opacity:1;border-color:#4D0E12}
 .strip svg{width:100%;height:auto;display:block;aspect-ratio:160/266}
 .capn{font-size:14px;color:#6b5f54;margin-top:8px}
-.capn b{color:#6e1f2e;font-weight:500}
+.capn b{color:#4D0E12;font-weight:500}
 .stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
-.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:500;line-height:1;color:#6e1f2e}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:500;line-height:1;color:#4D0E12}
 .stats span{font-size:14px;color:var(--soft)}
 .shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .prod{background:var(--paper);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
@@ -206,7 +216,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .inline{display:grid;gap:12px;margin-top:20px}
 .steps{padding:0;margin:20px 0 0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;padding:14px 0 14px 56px;border-top:1px solid var(--line);position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:#6e1f2e;color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:#4D0E12;color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px}
 .steps b{display:block;font-weight:500}
 .ev{display:grid;gap:20px}
 .evc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--paper);border:1px solid var(--line)}
@@ -221,7 +231,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .flow li::before{content:"✓";position:absolute;left:4px;color:#2e7d4f;font-weight:600}
 @keyframes fi{from{opacity:0;transform:translateY(4px)}}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;z-index:60;font-size:15px;max-width:calc(100% - 32px)}
-.burgh .txt{background:#5e1826;color:#f6ebe4}
+.burgh .txt{background:#4D0E12;color:#f6ebe4}
 .burgh .txt h1{color:#fff}
 .burgh .crumb,.burgh .prices span{color:#e3c9c4}
 .burgh .prices div{border-color:#d1b070}
@@ -318,10 +328,10 @@ const G={
  turtle:{n:"Juodas golfas",t:"top",c:"#26201c",s:"#000",d:'<path d="M44 -10 H76 V2 L120 16 L132 96 L114 100 L104 46 L106 128 L14 128 L16 46 L6 100 L-12 96 L0 16 L44 2 Z"/><path d="M44 -4 H76" fill="none" stroke="#5a4d44"/>'},
  trousers:{n:"Tiesios kelnės",t:"bot",c:"#2b2521",s:"#000",d:'<path d="M8 0 H112 L118 196 H70 L60 52 L50 196 H2 Z"/><path d="M8 10 H112" fill="none" stroke="#5a4d44"/>'},
  wide:{n:"Plačios kelnės",t:"bot",c:"#e8dcc8",s:"#bfae92",d:'<path d="M10 0 H110 L134 196 H72 L60 56 L48 196 H-14 Z"/><path d="M10 10 H110 M34 20 L24 190 M86 20 L96 190" fill="none"/>'},
- skirt:{n:"Bordo midi sijonas",t:"bot",c:"#6e1f2e",s:"#4a1420",d:'<path d="M18 0 H102 L130 170 H-10 Z"/><path d="M18 10 H102 M44 14 L34 168 M60 14 V168 M76 14 L86 168" fill="none" stroke="#8f3446"/>'},
+ skirt:{n:"Bordo midi sijonas",t:"bot",c:"#4D0E12",s:"#4a1420",d:'<path d="M18 0 H102 L130 170 H-10 Z"/><path d="M18 10 H102 M44 14 L34 168 M60 14 V168 M76 14 L86 168" fill="none" stroke="#8f3446"/>'},
  coat:{n:"Kupranugario vilnos paltas",t:"coat",c:"#b98d5e",s:"#8c6640",d:'<path d="M34 0 L60 34 L86 0 L120 12 L136 128 L116 132 L108 62 L112 248 L8 248 L12 62 L4 132 L-16 128 L0 12 Z"/><path d="M34 0 L46 70 L60 34 M86 0 L74 70 L60 34 M60 34 V248 M20 150 H44 M76 150 H100" fill="none"/>'},
  loafers:{n:"Odiniai batai",t:"acc",c:"#1f1a17",s:"#000",d:'<path d="M0 26 Q2 6 24 6 L46 10 Q60 14 60 26 Q60 34 50 34 H6 Q0 34 0 26 Z"/><path d="M70 26 Q72 6 94 6 L116 10 Q130 14 130 26 Q130 34 120 34 H76 Q70 34 70 26 Z"/><path d="M22 14 H40 M92 14 H110" fill="none" stroke="#c9a86a" stroke-width="2"/>'},
- bag:{n:"Bordo rankinė",t:"acc",c:"#7a2434",s:"#4a1420",d:'<path d="M26 34 Q26 0 54 0 Q82 0 82 34" fill="none" stroke-width="6"/><rect x="0" y="30" width="108" height="78" rx="10"/><path d="M0 52 H108" fill="none" stroke="#9c3a4c"/><rect x="48" y="46" width="12" height="12" fill="#d1b070" stroke="none"/>'}
+ bag:{n:"Bordo rankinė",t:"acc",c:"#4D0E12",s:"#4a1420",d:'<path d="M26 34 Q26 0 54 0 Q82 0 82 34" fill="none" stroke-width="6"/><rect x="0" y="30" width="108" height="78" rx="10"/><path d="M0 52 H108" fill="none" stroke="#9c3a4c"/><rect x="48" y="46" width="12" height="12" fill="#d1b070" stroke="none"/>'}
 };
 const TOPS=['blouse','knit','turtle'],BOTS=['trousers','wide','skirt'];
 const COMBOS=[];for(const c of [false,true])for(const b of BOTS)for(const t of TOPS)COMBOS.push({t,b,c});
@@ -343,10 +353,10 @@ function startCap(){clearInterval(capTimer);const el=document.querySelector('.ca
 
 /* ---------- digital products ---------- */
 const DG=[
- {k:"stiliaus-vadovas",n:"Asmeninio stiliaus vadovas",c:"Stiliaus gidai",eur:29,d:"Įrankiai, kaip kurti savo aprangos stilių ir užduoti teisingus klausimus keičiantis poreikiams.",col:"#6e1f2e"},
- {k:"kolorito-gidas",n:"Kolorito gidas",c:"Kolorito gidai",eur:25,d:"Tavo spalvų paletė, deriniai, papuošalai, plaukų ir makiažo atspalviai viename PDF.",col:"#b98d5e"},
- {k:"figuros-gidas",n:"Figūros gidas",c:"Figūros gidai",eur:19,d:"Siluetai, kirpimai ir deriniai, kurie pabrėžia tavo figūros privalumus.",col:"#26201c"},
- {k:"kapsules-gidas",n:"Kapsulinės spintos gidas",c:"Stiliaus gidai",eur:19,d:"Kaip iš 10–15 daiktų sukurti dešimtis derinių kiekvienai dienai.",col:"#9c7650"}
+ {k:"stiliaus-vadovas",n:"Asmeninio stiliaus vadovas",c:"Stiliaus gidai",eur:29,d:"Įrankiai, kaip kurti savo aprangos stilių ir užduoti teisingus klausimus keičiantis poreikiams.",col:"#4D0E12"},
+ {k:"kolorito-gidas",n:"Kolorito gidas",c:"Kolorito gidai",eur:25,d:"Tavo spalvų paletė, deriniai, papuošalai, plaukų ir makiažo atspalviai viename PDF.",col:"#9c7650"},
+ {k:"figuros-gidas",n:"Figūros gidas",c:"Figūros gidai",eur:19,d:"Siluetai, kirpimai ir deriniai, kurie pabrėžia tavo figūros privalumus.",col:"#4A2E27"},
+ {k:"kapsules-gidas",n:"Kapsulinės spintos gidas",c:"Stiliaus gidai",eur:19,d:"Kaip iš 10–15 daiktų sukurti dešimtis derinių kiekvienai dienai.",col:"#231815"}
 ];
 const EV=[["Spalvinės analizės seminaras","Grupinis seminaras apie spalvų teoriją ir tau tinkančius atspalvius.","spalvos"],["Stiliaus vakaras su draugėmis","Privatus vakarėlis: spalvos, deriniai ir taurė putojančio.","hero"],["Kapsulinės spintos dirbtuvės","Praktinis užsiėmimas: kaip derinti tai, ką jau turi.","styling"]];
 const CR=[["Spalvų ABC","Atrask savo spalvų paletę ir išmok ją naudoti aprangoje.","6 pamokos"],["Kapsulinė spinta","Daugiau derinių iš mažiau drabužių.","8 pamokos"],["Įvaizdis darbe","Kaip apranga padeda siekti profesinių tikslų.","5 pamokos"]];
@@ -452,7 +462,7 @@ const P={
  </div></section>`,
  "online-mokymai":()=>`<section class="band"><div class="wrap">${crumb('Online mokymai')}
   <h1>Online mokymai</h1><p class="lead" style="margin-bottom:40px">Mokykis stiliaus savo tempu: vaizdo pamokos, užduotys ir gidai vienoje vietoje. Prieiga atsiranda iškart po apmokėjimo.</p>
-  <div class="dg">${CR.map(([a,b,c],i)=>`<article class="dgc"><div class="cov" style="background:${['#6e1f2e','#b98d5e','#26201c'][i]}"><span>Online kursas</span><b>${a}</b></div><div class="dgb"><span class="tag light">Pavyzdys</span><h3>${a}</h3><p>${b}</p><div class="pp"><span>${c}</span><button class="btn sm" data-cart="${a}">Pirkti</button></div></div></article>`).join('')}</div>
+  <div class="dg">${CR.map(([a,b,c],i)=>`<article class="dgc"><div class="cov" style="background:${['#4D0E12','#9c7650','#4A2E27'][i]}"><span>Online kursas</span><b>${a}</b></div><div class="dgb"><span class="tag light">Pavyzdys</span><h3>${a}</h3><p>${b}</p><div class="pp"><span>${c}</span><button class="btn sm" data-cart="${a}">Pirkti</button></div></div></article>`).join('')}</div>
   ${sample('Demo: kursai yra pavyzdžiai, kad matytųsi, kaip atrodytų ši skiltis.')}
  </div></section>`,
  apie:()=>`<section class="band"><div class="wrap split">
