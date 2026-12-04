@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="LEVEL UP – asmeninio stiliaus ir įvaizdžio konsultacijos. Įkūrėja Augustė Beatričė.">
+<link rel="icon" href="img/logo.svg">
+<title>LEVEL UP demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a stylist's own studio
+   IDEA a fashion lookbook / editorial magazine: big photos, serif titles, thin gold rules
+   PICTURE Augustė's own photos, full-bleed, with the page title set in a quiet corner
+   COLOUR ivory ground, espresso ink, brand gold from the crest, dusty rose for small accents
+   TYPE Cormorant Garamond + Jost
+   LAYOUT laptop: photo-led hero, then editorial rows; phone: photo, title, buttons, stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#17130f);--paper:light-dark(#fffdf9,#211b16);--ink:light-dark(#1f1a16,#f2e9dc);--soft:light-dark(#6b5f54,#bfb2a2);--line:light-dark(#e2d6c4,#3a3128);--gold:light-dark(#9a7a3e,#d1b070);--rose:light-dark(#a8605a,#e0a49c);--deep:#241c16;--deepink:#f4ebdf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(42px,6vw,76px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:28px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,104px)}
+.demo{background:var(--deep);color:#d9c9b2;font-size:13px;text-align:center;padding:7px 16px}
+.demo b{color:#d1b070;font-weight:500}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:44px;width:auto}
+.logo span{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.14em;font-weight:600}
+nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a.on{border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;letter-spacing:.04em;border:1px solid var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:min(86svh,780px);display:grid;align-items:end;color:#fff;background:#2b221b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.72) 0%,rgba(20,14,10,.35) 45%,rgba(20,14,10,0) 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:64px}
+.hero h1{max-width:14ch;color:#fff}
+.hero p{color:#f1e6d6;font-size:18px;max-width:44ch;margin-top:20px}
+.hero .btn{background:#f7f2ea;color:#1f1a16;border-color:#f7f2ea}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#f7f2ea}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--soft);margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;text-decoration:none;transition:border-color .2s}
+.card:hover{border-color:var(--gold)}
+.card h3{margin-bottom:16px}
+.card ul{list-style:none;padding:0;margin:0 0 24px;color:var(--soft)}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+.price{font-family:"Cormorant Garamond",serif;font-size:40px;margin-top:auto;white-space:nowrap}
+.more{font-size:14px;color:var(--gold);margin-top:6px}
+.list a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line);text-decoration:none}
+.list a:last-child{border-bottom:1px solid var(--line)}
+.list a:hover h3{color:var(--gold)}
+.list h3{font-size:clamp(28px,3vw,36px)}
+.list p{margin:0;color:var(--soft)}
+.list .price{font-size:32px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.2;margin-bottom:24px}
+.who{color:var(--gold);font-size:15px;margin-bottom:24px}
+.dark{background:var(--deep);color:var(--deepink)}
+.dark p{color:#cbbba6}
+.dark .btn{background:#d1b070;border-color:#d1b070;color:#1f1a16}
+.dark .btn.ghost{background:transparent;color:#f4ebdf;border-color:#f4ebdf}
+.benefits{columns:2;column-gap:48px;padding:0;margin:0;list-style:none}
+.benefits li{break-inside:avoid;font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.6vw,32px);padding:14px 0;border-top:1px solid #4a3d31}
+.svc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(78svh,700px)}
+.svc-hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+.svc-hero img{width:100%;height:100%;object-fit:cover;display:block;min-height:380px}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:28px}
+.crumb a{text-decoration:none;color:var(--gold)}
+.lead{font-size:19px;margin-top:24px}
+.prices{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.prices div{border-top:1px solid var(--gold);padding-top:10px;min-width:150px}
+.prices b{display:block;font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:500;white-space:nowrap}
+.prices span{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
+.ticks{list-style:none;padding:0;margin:20px 0 0}
+.ticks li{padding:12px 0 12px 28px;border-top:1px solid var(--line);position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:23px;width:14px;height:1px;background:var(--gold)}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:24px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--soft)}
+.narrow{max-width:820px}
+form{display:grid;gap:16px;max-width:640px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.check{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.check input{min-height:auto;width:18px;height:18px}
+.ok{border:1px solid var(--gold);padding:20px;background:var(--paper)}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.voucher{aspect-ratio:1.6;background:#a8605a;color:#fbefe6;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.voucher img{height:56px;width:auto;align-self:flex-start;filter:brightness(1.5)}
+.voucher b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1}
+.white{background:light-dark(#fff,#1d1813)}
+.grey{background:light-dark(#f7f7f7,#211b16)}
+.vhero{position:relative;height:min(100svh,900px);min-height:560px;background:#000;color:#fff;display:grid;place-items:center;overflow:hidden;text-align:center}
+.vhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.vin{position:relative;z-index:1;padding:0 16px}
+.crest{height:64px;width:auto;margin:0 auto 20px;display:block}
+.vhero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:#d1b070;letter-spacing:.32em;font-size:clamp(40px,6.5vw,72px);margin-right:-.32em}
+.vhero hr{width:min(340px,70vw);border:0;border-top:1px solid #d1b070;margin:28px auto}
+.vhero p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.4vw,28px);margin:0 auto 36px;max-width:none;color:#fff}
+.gbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border:1px solid #d1b070;color:#fff;text-decoration:none;font-family:"Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.gbtn:hover{background:#d1b070;color:#111}
+.down{position:absolute;left:max(4vw,16px);bottom:28px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(209,176,112,.85);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:1;font-size:20px}
+.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:grid;gap:2px;text-align:right;font-family:"Playfair Display",serif;font-style:italic;font-size:15px}
+.vcont a{text-decoration:none}
+.side{display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.vtext{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--gold);white-space:nowrap;align-self:start}
+.kick{font-family:Jost,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.side .lead{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin-top:16px}
+.marq{background:#d1b070;overflow:hidden;padding:26px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 40s linear infinite}
+.marq span{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,64px);letter-spacing:.2em;color:#fff;margin-right:.9em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+.tabs{display:flex;gap:8px;margin-bottom:40px}
+.tab{font:inherit;font-size:15px;letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;min-height:46px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.benefits.light li{border-color:var(--line)}
+.revs{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rev{flex:0 0 min(420px,85%);scroll-snap-align:start;margin:0;background:var(--paper);border:1px solid var(--line);padding:28px}
+.rev blockquote{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.4}
+.rev figcaption{color:var(--gold);font-size:15px}
+.sm{min-height:44px;padding:0 16px}
+@media(max-width:720px){.side{grid-template-columns:minmax(0,1fr)}.vtext{display:none}.vcont{display:none}}
+footer{background:var(--deep);color:#cbbba6;font-size:15px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px}
+footer h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;color:#f4ebdf;margin:0 0 12px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#d1b070}
+footer .legal{border-top:1px solid #3e3329;padding-block:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){nav{display:none}.menu{display:inline-flex;align-items:center}nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}.trio{grid-template-columns:minmax(0,1fr)}.list a{grid-template-columns:minmax(0,1fr) auto}.list a p{grid-column:1/-1;grid-row:2}footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.split,.svc-hero,.cols,.gift{grid-template-columns:minmax(0,1fr)}.svc-hero img{order:-1;max-height:56svh}.benefits{columns:1}.two{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(0deg,rgba(20,14,10,.8) 0%,rgba(20,14,10,.2) 60%,rgba(20,14,10,0) 100%)}.logo span{font-size:20px}.bar .btn{display:none}}
+img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#pradzia" aria-label="LEVEL UP pradžia"><img src="img/logo.svg" alt=""><span>LEVEL UP</span></a>
+  <nav id="nav">
+    <a href="#paslaugos">Paslaugos</a><a href="#vyrams">Vyrams</a><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#dovanu-kuponas">Dovanų kuponas</a><a href="#kontaktai">Kontaktai</a>
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false">Meniu</button>
+  <a class="btn" href="#registracija">Registruotis</a>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos. Įkūrėja Augustė Beatričė.</p></div>
+    <div><h4>Paslaugos</h4><a href="#spalvine-analize">Spalvinė analizė</a><a href="#figuros-analize">Figūros analizė</a><a href="#ivaizdzio-krypties-nustatymas">Įvaizdžio kryptis</a><a href="#garderobo-revizija">Garderobo revizija</a><a href="#stiliaus-formavimas">Stiliaus formavimas</a><a href="#ivaizdzio-formavimas">Įvaizdžio formavimas</a></div>
+    <div><h4>Informacija</h4><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#dovanu-kuponas">Dovanų kuponas</a><a href="#privatumo-politika">Privatumo politika</a><a href="#taisykles">Taisyklės ir sąlygos</a></div>
+    <div><h4>Susisiekime</h4><a href="mailto:info@levelup.lt">info@levelup.lt</a><a href="tel:+37064340908">+370 643 40908</a><a href="https://www.instagram.com/auguste_bruze/">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© 2026 LEVEL UP</span><span>Kiekviena paslauga turi vieną puslapį ir aiškų adresą</span></div>
+</div></footer>
+
+<script>
+{
+const S={
+ "spalvine-analize":{name:"Spalvinė analizė",img:"spalvos",price:[["155 €","su elektroniniu gidu"],["185 €","su spausdintu gidu"]],
+  short:"Atspalviai, kurie tau tinka labiausiai ir tarpusavyje dera.",
+  lead:"Asmeninė spalvinė analizė padeda suprasti, kokie atspalviai tau tinkamiausi ir tarpusavyje geriausiai dera. Juos žinodama parduotuvėje lengviau išsirinksi rūbus, avalynę ir aksesuarus, ir nebešvaistysi pinigų klaidingiems pirkiniams.",
+  how:"Susitikimo metu naudodama specialias drapiruotes nustatysiu tavo spalvinio kolorito tipą. Susipažinsi su spalvų teorija: šiltomis, šaltomis ir neutraliomis spalvomis, jų poveikiu ir kaip jas atskirti. Aptarsime kontrastus aprangoje ir kaip juos suvaldyti. Paslauga vyksta gyvai arba nuotoliu.",
+  get:["Aiškiai žinosi savo kolorito tipą ir atskirsi tinkančias spalvas","Mokėsi pasirinkti rūbus ir juos derinti tarpusavyje","Žinosi, kokių atspalvių dažus rinktis plaukams","Derinsi makiažo atspalvius prie savęs ir aprangos","Lengvai pritaikysi papuošalus ir aksesuarus"],
+  gide:"Po susitikimo gausi kolorito gidą: tavo tipas ir jo aprašymas, tinkamos ir netinkamos spalvos, aprangos deriniai, papuošalų rekomendacijos, plaukų spalvos ir makiažo paletė."},
+ "figuros-analize":{name:"Figūros analizė",img:"styling",price:[["65 €","1 valanda, su figūros gidu"]],
+  short:"Siluetai ir kirpimai, kurie pabrėžia tavo privalumus.",
+  lead:"Figūros analizė – asmeninė konsultacija, kurios metu nustatomas tavo kūno tipas, įvertinamos proporcijos ir pateikiamos individualios stiliaus rekomendacijos.",
+  how:"Konsultacija trunka 1 valandą. Ji gali vykti ir nuotoliu, iš tavo atsiųstų nuotraukų, todėl gyvai susitikti nebūtina.",
+  get:["Žinosi savo kūno tipą ir proporcijas","Suprasi, kokie siluetai, kirpimai ir deriniai tau tinka labiausiai","Mokėsi išryškinti savo privalumus","Apsipirksi užtikrinčiau ir greičiau"],
+  gide:"Į kainą įeina individualus figūros gidas: asmeninė atmintinė su rekomendacijomis tavo kūno tipui, kad lengvai ja naudotumeisi kasdien."},
+ "ivaizdzio-krypties-nustatymas":{name:"Įvaizdžio krypties nustatymas",img:"portrait",price:[["120 €","konsultacija"]],
+  short:"Kai nežinai savo stiliaus krypties ir nori aiškaus plano.",
+  lead:"Konsultacijos metu analizuojame tavo turimų drabužių ir aksesuarų modelius, spalvas bei stilių ir parenkame, kokie daiktai geriausiai pabrėžtų tavo stilių ir atspindėtų tinkamą įvaizdį.",
+  how:"Po konsultacijos tiksliai suprasi, koks įvaizdis tau tinka geriausiai, ir atrasi savo asmeninį stilių.",
+  get:["Pamatysi, kokie drabužiai gali tapti tavo stiliaus dalimi","Sužinosi pagrindines klaidas kuriant aprangos derinius","Suprasi, koks stilius ir įvaizdis tinka būtent tau","Išmoksi kurti derinius, atspindinčius tavo stilių"],gide:""},
+ "garderobo-revizija":{name:"Garderobo revizija",img:"hero",price:[["340 €","3 valandos"]],
+  short:"Tvarkinga spinta, nauji deriniai ir aiškus pirkinių sąrašas.",
+  lead:"Garderobo revizijos metu analizuojame tavo drabužių ir aksesuarų modelius, spalvas ir stilių. Mylimiems drabužiams suteiksime antrą gyvenimą, nes iš jų sukursime naujus komplektus.",
+  how:"Revizija vyksta tavo namuose arba nuotoliu: atsiunti nuotraukas ir atsakai į klausimyną, o išvadas gauni el. paštu per dvi savaites. Smagiau su mėgstamu gėrimu ar užkandžiu, tad registruodamasi pažymėk, ko norėtum.",
+  get:["Sužinosi pagrindines savo pirkinių klaidas","Nereikalingi daiktai paliks spintą","Spintoje liks tik tai, kas kuria norimą įspūdį","Pamatysi, kas iš turimų drabužių tampa tavo stiliaus dalimi","Gausi individualų pirkinių sąrašą funkcionaliam garderobui"],gide:""},
+ "stiliaus-formavimas":{name:"Asmeninio stiliaus formavimas",img:"styling",price:[["590 €","visas paketas"]],
+  short:"Tavo stiliaus braižas, apsipirkimas ir kapsulė vienoje paslaugoje.",
+  lead:"Kuriame unikalų tavo stiliaus braižą pagal išvaizdą, poreikius, tikslus ir gyvenimo būdą, ir išmokysime tave kurti garderobą bei stilių pačiai.",
+  how:"Viena paslauga, trys dalys: kolorito ir figūros analizė, asmeninis apsipirkimas parduotuvėse arba nuotoliu, o per dvi savaites gauni savo stiliaus kapsulės vizualus.",
+  get:["Išanalizuosime tavo koloritą ir figūros tipą","Parodysime tau pritaikytus aprangos derinius įvairioms progoms","Rekomenduosime, kuo papildyti garderobą","Išmoksi derinimo subtilybių ir įvaizdžio triukų","Gausi stiliaus kapsulės vizualus"],gide:""},
+ "ivaizdzio-formavimas":{name:"Asmeninio įvaizdžio formavimas",img:"mirror",price:[["850 €","VIP paketas"]],
+  short:"Harmoningas įvaizdis nuo galvos iki kojų.",
+  lead:"Sukursime įvaizdžio braižą, kuris atitinka tavo asmenybę, tikslus ir gyvenimo būdą. Tai VIP paslauga, apimanti daugiau nei stilių.",
+  how:"Viena paslauga, keturios dalys: spintos revizija, asmeninis apsipirkimas, kolorito ir figūros analizė, o per dvi savaites gauni įvaizdžio vizualus ir gidus.",
+  get:["Spintos revizija ir pirkinių klaidų analizė","Asmeninis apsipirkimas parduotuvėse arba nuotoliu","Šukuosenos, kirpimo ir plaukų spalvos rekomendacijos","Tinkamos spalvos kosmetikoje","Kolorito gidas, figūros gidas ir stiliaus kapsulė PDF formatu"],gide:""}
+};
+const keys=Object.keys(S);
+const app=document.getElementById('app');
+const urlEl=document.getElementById('url');
+let chosen="";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cta=(t="Pasiruošusi pokyčiams?",p="Parašyk man ir pradėkime jau šiandien.")=>`<section class="band dark"><div class="wrap head" style="margin:0 auto"><div><h2>${t}</h2><p style="margin-top:12px">${p}</p></div><div class="row" style="margin:0"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div></section>`;
+const starters=[["figuros-analize",["Pabrėžti geriausius figūros aspektus","Suprasti savo kūno proporcijas","Apsipirkti užtikrinčiau"]],["spalvine-analize",["Turėti tarpusavyje derančių drabužių","Spindėti be papildomų pastangų","Pabrėžti savo grožį"]],["ivaizdzio-krypties-nustatymas",["Atrasti savo stiliaus kryptį","Suprasti, koks įvaizdis tinka","Turėti asmeninį stiliaus planą"]]];
+const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
+const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
+const P={
+ pradzia:()=>`
+ <section class="vhero"><video autoplay muted loop playsinline poster="img/hero-poster.webp"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="vin"><img src="img/logo.svg" alt="" class="crest"><h1>LEVEL UP</h1><hr><p>Tavo stiliaus ir įvaizdžio sprendimas</p><a class="gbtn" href="#paslaugos">Paslaugos</a></div>
+  <button class="down" id="down" aria-label="Žemyn">↓</button>
+  <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/">Instagram</a><a href="mailto:info@levelup.lt">El. paštas</a><span>+370 643 40908</span></div>
+ </section>
+ <section class="band white" id="kas-yra"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
+  <h2 class="kick">Kas yra LEVEL UP?</h2>
+  <p class="lead">LEVEL UP padeda norintiems susikurti ar pakeisti individualų stilių ir asmeninį įvaizdį, tikslingai suformuoti ar atnaujinti garderobą. Siekiantiems sužinoti individualaus stiliaus kūrimo principus ir išmokti tinkamai juos pritaikyti įvairiose situacijose.</p>
+  <p>LEVEL UP rūpinasi ne tik sukurti vizualiai tinkantį įvaizdį, bet ir pritaikyti jį taip, kad jaustumėtės savimi, o įvaizdis prisidėtų siekiant tikslų asmeniniame ar profesiniame gyvenime.</p>
+  <a class="btn ghost" href="#apie">Sužinokite daugiau</a></div></div></section>
+ <section class="band white" style="padding-top:0"><div class="wrap split">
+  <img src="img/portrait.webp" alt="Augustė Beatričė">
+  <div><h2 class="kick">Augustė Beatričė</h2><div class="who">LEVEL UP įkūrėja</div><div class="quote">„Įvaizdis yra harmonija, žaismė ir pasitikėjimas. Užtrukau suprasdama savo įvaizdį, o dabar atiduodu savo žinias, kad kiekvienas didžiuotųsi asmenybę atskleidžiančiu stiliumi bei įvaizdžiu.“</div>
+  <a class="btn ghost" href="#apie">Sužinokite daugiau</a></div>
+ </div></section>
+ ${marq()}
+ <section class="band grey"><div class="wrap cols" style="align-items:center">
+  <div><h2 class="kick">Privati konsultacija</h2><h3 style="font-size:clamp(28px,3vw,38px);margin-top:12px">Asmeninis pokalbis su LEVEL UP įkūrėja ir įvaizdžio eksperte Auguste Beatriče</h3><div class="row"><a class="btn" href="#registracija">Registruotis</a></div></div>
+  <p class="lead" style="margin:0">Jei nori lavinti estetikos pojūtį, edukuotis aprangos stiliaus ir įvaizdžio klausimais, svajoji išgirsti objektyvią profesionalo nuomonę apie savo įvaizdį ir sužinoti, kaip ištaisyti daromas klaidas, privati konsultacija būtent tau.</p>
+ </div></section>
+ <section class="band grey" style="padding-top:0"><div class="wrap">
+  <div class="tabs" role="tablist"><button class="tab on" data-tab="m">Moterims</button><button class="tab" data-tab="v">Vyrams</button></div>
+  <div id="tab-m">
+   <div class="head"><div><h2>Ieškai pagalbos kuriant savo įvaizdį?</h2><p style="margin-top:10px">Sprendimas tau – stilisto paslaugos. Pasirink, kuri atitinka tavo poreikius geriausiai.</p></div></div>
+   <div class="trio">${starters.map(([k,l])=>`<a class="card" href="#${k}"><h3>${S[k].name}</h3><ul>${l.map(x=>`<li>Jei nori ${x.charAt(0).toLowerCase()+x.slice(1)}</li>`).join('')}</ul><div class="price">${S[k].price[0][0]}</div><div class="more">Plačiau →</div></a>`).join('')}</div>
+   <div class="head" style="margin-top:72px"><div><h2>Atėjo laikas įvaizdžiui, apie kurį svajoji!</h2><p style="margin-top:10px">Jei tavo garderobui ir įvaizdžiui reikia kapitalinio remonto, šios paslaugos būtent tau. Jos skirtos sukurti idealų garderobą ir įvaizdį, ugdyti stiliaus pojūtį ir įgūdžius jį kurti pačiai.</p></div></div>
+   <div class="list">${[["ivaizdzio-formavimas","Asmeninis įvaizdis – daugiau negu stilius. Harmoningas įvaizdis nuo galvos iki kojų: figūros ir spalvinė analizė, įvaizdžio braižas, garderobo peržiūra, drabužių parinkimas ir įsigijimas."],["stiliaus-formavimas","Asmeninis stilius – tavo parašas, paliekantis įspūdį. Aprangos stiliaus sukūrimas, drabužių parinkimas ir įrankiai kurti garderobą pačiai."],["garderobo-revizija","Spinta – tai vaizdinys, kaip atrodai ir tu. Spintos sutvarkymas, nauji deriniai, pirkimo įpročių analizė ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([k,d])=>`<a href="#${k}"><h3>${S[k].name.replace('Asmeninio ','').replace(/^./,c=>c.toUpperCase())}</h3><p>${d}</p><span class="price">${S[k].price[0][0]}</span></a>`).join('')}</div>
+  </div>
+  <div id="tab-v" hidden>
+   <div class="head"><div><h2>Ieškai pagalbos kuriant savo įvaizdį?</h2><p style="margin-top:10px">Garderobo revizijos, stiliaus ir įvaizdžio formavimo paslaugos vyrams: idealus garderobas ir įgūdžiai jį kurti pačiam.</p></div></div>
+   <div class="list">${[["Įvaizdžio formavimas vyrams","Harmoningas įvaizdis nuo galvos iki kojų: įvaizdžio braižas, drabužiai, kirpimas ir kitos detalės."],["Stiliaus formavimas vyrams","Aprangos stiliaus sukūrimas, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Garderobo revizija vyrams","Spintos sutvarkymas, nauji deriniai, pirkimo įpročių analizė ir pirkinių sąrašas."],["Garderobo revizija online","Garderobo revizija skubantiems: viskas nuotoliu, iš nuotraukų."]].map(([a,b])=>`<a href="#vyrams"><h3>${a}</h3><p>${b}</p><span class="more">Plačiau →</span></a>`).join('')}</div>
+  </div>
+ </div></section>
+ <section class="band white"><div class="wrap cols" style="align-items:center">
+  <div><h2 class="kick">Asmeninio stiliaus vadovas</h2><h3 style="font-size:clamp(30px,3.4vw,44px);margin-top:12px">Asmeninis stilius atrandamas, kai apsisprendi būti savimi</h3></div>
+  <div><p class="lead" style="margin-top:0">Yra keletas dalykų, kuriuos apie įvaizdį turi išmanyti kiekvienas: išvaizdos ypatumai ir kaip pritaikyti individualius poreikius keičiantis laikui. Asmeninio stiliaus vadovas duoda būtent šiuos įrankius.</p><a class="btn ghost" href="#paslaugos">Sužinokite daugiau</a></div>
+ </div></section>
+ <section class="band white" style="padding-top:0"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
+  <h2 style="margin-bottom:28px">Įvaizdis tau padės pasiekti</h2>
+  <ul class="benefits light">${["pasitikėjimą savimi","norimą statusą","harmoningą išvaizdą","patikimumą, pagarbą ir pasitikėjimą","profesinę sėkmę","geresnius tarpusavio santykius","naujas galimybes"].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
+ ${marq()}
+ <section class="band white"><div class="wrap gift">
+  <div class="voucher"><img src="img/logo.svg" alt=""><div><b>Dovanų kuponas</b><div style="margin-top:8px">pasitikėjimas savimi dovanų</div></div></div>
+  <div><h2>Dovanų kuponas</h2><p style="margin-top:16px">Žmonėms, kuriuos mylite, dovanokite pasitikėjimą savimi ir žinias. Tai dovana, kuri suteikia nepamirštamą patirtį, smagų malonumą ir palieka ilgalaikį rezultatą.</p><div class="row"><a class="btn" href="#dovanu-kuponas">Užsakyti kuponą</a><a class="btn ghost" href="#kontaktai">Noriu paklausti</a></div></div>
+ </div></section>
+ <section class="band grey"><div class="wrap">
+  <div class="head"><h2>Atsiliepimai</h2><div class="row" style="margin:0"><button class="btn ghost sm" data-rev="-1" aria-label="Ankstesnis">←</button><button class="btn ghost sm" data-rev="1" aria-label="Kitas">→</button></div></div>
+  <div class="revs" id="revs">${REV.map(([t,n])=>`<figure class="rev"><blockquote>„${t}“</blockquote><figcaption>${n}</figcaption></figure>`).join('')}</div>
+ </div></section>`,
+ paslaugos:()=>`<section class="band"><div class="wrap"><div class="crumb"><a href="#pradzia">Pradžia</a> / Paslaugos</div>
+  <h1 style="margin-bottom:40px">Paslaugos</h1>
+  <div class="list">${keys.map(k=>`<a href="#${k}"><h3>${S[k].name}</h3><p>${S[k].short}</p><span class="price">${S[k].price[0][0]}</span></a>`).join('')}<a href="#vyrams"><h3>Paslaugos vyrams</h3><p>Įvaizdžio ir stiliaus formavimas, garderobo revizija vyrams.</p><span class="price" style="font-size:20px">Plačiau →</span></a></div>
+ </div></section>${cta()}`,
+ apie:()=>`<section class="band"><div class="wrap split">
+  <img src="img/portrait.webp" alt="Augustė Beatričė">
+  <div><div class="crumb"><a href="#pradzia">Pradžia</a> / Apie mane</div><h1 style="margin-bottom:24px">Augustė Beatričė</h1>
+  <p class="lead" style="margin-top:0">Labas! Esu asmeninio stiliaus ir įvaizdžio konsultantė bei LEVEL UP įkūrėja. Nekantrauju padėti tau jaustis geriausia savo versija.</p>
+  <p>Mano kelionė prasidėjo dailės mokykloje, kur pamilau spalvas, linijas ir estetiką. 2018 m. baigiau kūrybinių industrijų studijas, tuo pat metu nuotoliu mokiausi stiliaus kūrimo JAV, Australijoje ir Londone. Patirties sėmiausi ir dirbdama modeliu.</p>
+  <p>2020 m. gavau stiliaus ir įvaizdžio kūrimo sertifikatą ir įkūriau LEVEL UP. 2021 m. baigiau Grimo akademiją, tad stilių papildė platesnis įvaizdžio supratimas.</p>
+  <a class="btn" href="https://www.instagram.com/auguste_bruze/">Sekti Instagram</a></div>
+ </div></section>
+ <section class="band" style="background:var(--paper)"><div class="wrap cols">
+  <div><h2>Kuo galiu padėti</h2><p style="margin-top:16px">Įvertinu ir atnaujinu tavo įvaizdį taip, kad jis atitiktų vertybes ir padėtų pasiekti asmeninius ar profesinius tikslus. Konsultacijos – tai ir mokymasis: išeisi žinodama, kaip toliau kurti stilių pati.</p></div>
+  <ul class="ticks">${["Kai trūksta stiliaus ar aiškios krypties","Kai norisi geriau suprasti estetiką","Kai įvaizdis nebeatitinka to, kas esi","Kai trūksta pasitikėjimo savimi","Kai rūpi etiketas ir savęs pateikimas"].map(x=>`<li>${x}</li>`).join('')}</ul>
+ </div></section>${cta()}`,
+ vyrams:()=>`<section class="band"><div class="wrap narrow"><div class="crumb"><a href="#pradzia">Pradžia</a> / Vyrams</div>
+  <h1>Paslaugos vyrams</h1><p class="lead">Tvarkingas, apgalvotas įvaizdis darbe ir kasdienybėje. Tos pačios paslaugos, pritaikytos vyrų garderobui.</p>
+  <div class="list" style="margin-top:40px">${[["Įvaizdžio formavimas vyrams","Drabužiai, kirpimas ir kitos įvaizdžio detalės vienoje visumoje."],["Stiliaus formavimas vyrams","Aprangos stilius, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Garderobo revizija vyrams","Spintos peržiūra, nauji deriniai ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([a,b])=>`<a href="#registracija"><h3>${a}</h3><p>${b}</p><span class="more">Registruotis →</span></a>`).join('')}</div>
+ </div></section>${cta("Turi klausimų?","Parašyk, ir pasiūlysiu tinkamiausią variantą.")}`,
+ duk:()=>`<section class="band"><div class="wrap narrow"><div class="crumb"><a href="#pradzia">Pradžia</a> / D.U.K.</div><h1 style="margin-bottom:40px">Dažniausi klausimai</h1>
+  ${[["Kuo skiriasi stiliaus formavimas nuo įvaizdžio formavimo?","Stiliaus formavimas – tai tavo aprangos braižas: garderobo revizija ir asmeninė konsultacija. Įvaizdžio formavimas apima visą išorinį įvaizdį: be to paties, dar gausi konsultaciją apie makiažą, šukuoseną, plaukų spalvą ir kirpimą."],["Ar galiu klausti po konsultacijos?","Taip. Klausimus rašyk el. paštu, atsakysiu per 24 valandas."],["Kur vyksta garderobo revizijos?","Su išankstine registracija tavo namuose. Jei tavo mieste netinka laikas, rinkis reviziją nuotoliu."],["Kaip vyksta revizija nuotoliu?","Atsiunti drabužių, aksesuarų ir avalynės nuotraukas, atsakai į kelis klausimus ir atsiunti savo nuotrauką. Rezultatus gausi el. paštu per dvi savaites."],["Kaip vyksta nuotolinės konsultacijos?","Per Google Meet tau patogiu laiku. Visą informaciją gausi el. paštu po registracijos."],["Mano garderobas mažas. Ar verta daryti reviziją?","Visada verta. Svarbiausia ne tik sutvarkyti spintą, bet ir suprasti savo pirkimo įpročius, kad ateityje pirktum tik tai, ko reikia."],["Per kiek laiko gausiu savo gidą?","Stiliaus ir įvaizdžio aprašai paruošiami per dvi savaites."],["Kur nurodyti, ko norėčiau išgerti susitikimo metu?","Registracijos formoje yra tam skirtas laukelis."]].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ </div></section>${cta("Neradai atsakymo?","Parašyk, mielai atsakysiu.")}`,
+ "dovanu-kuponas":()=>`<section class="band"><div class="wrap gift">
+  <div class="voucher"><img src="img/logo.svg" alt=""><div><b>Dovanų kuponas</b><div style="margin-top:8px" id="vsum">Spalvinė analizė · 155 €</div></div></div>
+  <div><div class="crumb"><a href="#pradzia">Pradžia</a> / Dovanų kuponas</div><h1>Dovanų kuponas</h1>
+  <p class="lead">Žmonėms, kuriuos myli, dovanok pasitikėjimą savimi ir žinias.</p>
+  <form id="gf"><label>Paslauga<select id="g-svc">${keys.map(k=>`<option value="${k}">${S[k].name} · ${S[k].price[0][0]}</option>`).join('')}</select></label>
+  <label>Kam skirta dovana<input id="g-to" placeholder="Gavėjos vardas"></label>
+  <button class="btn" type="submit">Užsakyti kuponą</button><div id="gok"></div></form></div>
+ </div></section>`,
+ kontaktai:()=>`<section class="band"><div class="wrap cols">
+  <div><div class="crumb"><a href="#pradzia">Pradžia</a> / Kontaktai</div><h1>Susisiekime</h1>
+  <p class="lead">Klausk drąsiai, atsakau per 24 valandas.</p>
+  <p style="font-size:20px;margin-top:28px">info@levelup.lt<br>+370 643 40908</p></div>
+  ${form(false)}
+ </div></section>`,
+ registracija:()=>`<section class="band"><div class="wrap cols">
+  <div><div class="crumb"><a href="#pradzia">Pradžia</a> / Registracija</div><h1>Registracija</h1>
+  <p class="lead">Pasirink paslaugą ir parašyk, kada tau patogu. Susisieksiu ir suderinsime laiką.</p>
+  <img src="img/spalvos.webp" alt="Spalvinės analizės seminaras" style="width:100%;margin-top:24px;aspect-ratio:16/11;object-fit:cover"></div>
+  ${form(true)}
+ </div></section>`,
+ "privatumo-politika":()=>legal("Privatumo politika",["Kas tvarko duomenis","Kokius duomenis renkame (vardą, el. paštą, telefoną, nuotraukas nuotolinėms konsultacijoms)","Kam naudojame ir kiek laiko saugome","Slapukai ir lankomumo statistika","Tavo teisės ir kaip su manimi susisiekti"]),
+ taisykles:()=>legal("Taisyklės ir sąlygos",["Paslaugų užsakymas ir apmokėjimas","Registracijos atšaukimas ir perkėlimas","Dovanų kuponų galiojimas","Atsakomybė"])
+};
+function legal(t,parts){return `<section class="band"><div class="wrap narrow"><div class="crumb"><a href="#pradzia">Pradžia</a> / ${t}</div><h1 style="margin-bottom:24px">${t}</h1><p class="ok">Demo: tikras tekstas bus įkeltas paleidžiant svetainę. Puslapis turės tokias dalis:</p><ul class="ticks">${parts.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`}
+function form(reg){return `<form id="cf">
+  ${reg?`<label>Paslauga<select id="f-svc">${keys.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${S[k].name}</option>`).join('')}<option value="vyrams">Paslaugos vyrams</option><option value="privati">Privati konsultacija</option></select></label>
+  <label>Kaip vyks<select id="f-way"><option>Gyvai</option><option>Nuotoliu</option></select></label>`:''}
+  <label>Vardas<input id="f-name" required autocomplete="name"></label>
+  <div class="two"><label>El. paštas<input id="f-mail" type="email" required autocomplete="email"></label><label>Telefonas<input id="f-tel" type="tel" autocomplete="tel"></label></div>
+  ${reg?`<label>Ko norėtum išgerti susitikimo metu?<input id="f-drink" placeholder="Pvz. kava su pienu, putojantis vynas"></label>`:''}
+  <label>Žinutė<textarea id="f-msg" rows="4"></textarea></label>
+  <label class="check"><input type="checkbox" id="f-ok" required> Sutinku su <a href="#privatumo-politika">privatumo politika</a></label>
+  <button class="btn" type="submit">${reg?'Registruotis':'Siųsti klausimą'}</button><div id="fok"></div></form>`}
+function svc(k){const s=S[k];return `<section class="svc-hero"><div class="txt">
+  <div class="crumb"><a href="#pradzia">Pradžia</a> / <a href="#paslaugos">Paslaugos</a> / ${s.name}</div>
+  <h1>${s.name}</h1><p class="lead">${s.lead}</p>
+  <div class="prices">${s.price.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  <div class="row"><a class="btn" href="#registracija" data-svc="${k}">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div>
+ </div><img src="img/${s.img}.webp" alt="${s.name}"></section>
+ <section class="band"><div class="wrap cols">
+  <div><h2>Kaip tai vyksta</h2><p style="margin-top:16px">${s.how}</p>${s.gide?`<p>${s.gide}</p>`:''}</div>
+  <div><h2>Ką gausi</h2><ul class="ticks">${s.get.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ </div></section>
+ <section class="band" style="background:var(--paper)"><div class="wrap"><div class="head"><h2>Kitos paslaugos</h2><a href="#paslaugos" class="more">Visos paslaugos →</a></div>
+  <div class="trio">${keys.filter(x=>x!==k).slice(0,3).map(x=>`<a class="card" href="#${x}"><h3>${S[x].name}</h3><p style="color:var(--soft)">${S[x].short}</p><div class="price">${S[x].price[0][0]}</div></a>`).join('')}</div></div></section>
+ ${cta()}`}
+function render(){
+  const id=(location.hash||'#pradzia').slice(1);
+  const page=S[id]?()=>svc(id):P[id]||P.pradzia;
+  app.innerHTML=page();
+  urlEl.textContent='levelup.lt/'+(id==='pradzia'||!P[id]&&!S[id]?'':id+'/');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||(S[id]&&a.getAttribute('href')==='#paslaugos')));
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo(0,0);
+  const f=document.getElementById('cf');
+  if(f)f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name').value.trim();document.getElementById('fok').innerHTML=`<p class="ok">Ačiū, ${esc(n)}! Tikroje svetainėje čia patvirtintume, kad žinutė gauta. Demo versijoje niekas neišsiunčiama.</p>`;});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tab-m').hidden=b.dataset.tab!=='m';document.getElementById('tab-v').hidden=b.dataset.tab!=='v';}));
+  document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById('revs');r.scrollBy({left:(+b.dataset.rev)*(r.firstElementChild.offsetWidth+20),behavior:'smooth'})}));
+  const dn=document.getElementById('down');if(dn)dn.addEventListener('click',()=>document.getElementById('kas-yra').scrollIntoView({behavior:'smooth'}));
+  const g=document.getElementById('gf');
+  if(g){const sel=document.getElementById('g-svc'),v=document.getElementById('vsum');const up=()=>{const s=S[sel.value];v.textContent=s.name+' · '+s.price[0][0]};sel.addEventListener('change',up);up();
+    g.addEventListener('submit',e=>{e.preventDefault();document.getElementById('gok').innerHTML=`<p class="ok">Čia būtų apmokėjimas. Demo versijoje niekas neperkama.</p>`;});}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a)chosen=a.dataset.svc;});
+document.getElementById('menu').addEventListener('click',e=>{const n=document.getElementById('nav');const o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
