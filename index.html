@@ -399,22 +399,22 @@ const capsule=id=>`<div class="cap" id="${id}">
 let capTimer=0,capHold=0;
 let imqRaf=0;
 function startImarq(){cancelAnimationFrame(imqRaf);const el=document.querySelector('.imarq');if(!el)return;
- const SPEED=matchMedia('(prefers-reduced-motion: reduce)').matches?0:110;let pos=0,last=0,hold=0,hover=false,dn=false,sx=0,sl=0,moved=0;
+ const SPEED=matchMedia('(prefers-reduced-motion: reduce)').matches?0:110;let pos=0,last=0,hold=0,dn=false,sx=0,sl=0,moved=0;
  const row=()=>el.scrollWidth/4;
- const wrap=()=>{const r=row();if(!r)return;if(el.scrollLeft>=2*r){el.scrollLeft-=r}else if(el.scrollLeft<r*.5){el.scrollLeft+=r}pos=el.scrollLeft};
+ const wrap=()=>{const r=row();if(!r)return;if(pos>=2*r){pos-=r;el.scrollLeft=pos}else if(pos<r*.5){pos+=r;el.scrollLeft=pos}};
  const pause=ms=>{hold=performance.now()+ms};
- requestAnimationFrame(()=>{el.scrollLeft=row();pos=el.scrollLeft});
- el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});el.addEventListener('pointerleave',()=>{hover=false;if(dn){dn=false;el.classList.remove('drag')}});
- el.addEventListener('wheel',()=>pause(1500),{passive:true});
+ pos=row();el.scrollLeft=pos;
+ el.addEventListener('pointerleave',()=>{if(dn){dn=false;el.classList.remove('drag')}});
+ el.addEventListener('wheel',()=>pause(1500),{passive:true});el.addEventListener('keydown',()=>pause(2000));
  el.addEventListener('touchstart',()=>pause(2500),{passive:true});el.addEventListener('touchmove',()=>pause(2500),{passive:true});
- el.addEventListener('scroll',()=>{if(performance.now()<hold||dn){wrap()}});
+ el.addEventListener('scroll',()=>{if(performance.now()<hold||dn){pos=el.scrollLeft;wrap()}});
  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=el.scrollLeft;moved=0;e.preventDefault()});
  el.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));if(moved>4)el.classList.add('drag');el.scrollLeft=sl-d;if(el.scrollLeft!==sl-d){sl=el.scrollLeft+d}pause(1500)});
  const up=()=>{if(!dn)return;dn=false;setTimeout(()=>el.classList.remove('drag'),0);pause(1500)};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el.addEventListener('click',e=>{if(moved>4){e.preventDefault();moved=0}},true);
  const tick=t=>{if(!document.body.contains(el))return;const dt=last?Math.min(t-last,60):0;last=t;
-  if(!hover&&!dn&&t>hold&&SPEED){pos+=SPEED*dt/1000;el.scrollLeft=pos;wrap()}else{pos=el.scrollLeft}
+  if(!dn&&t>hold&&SPEED){pos+=SPEED*dt/1000;wrap();el.scrollLeft=pos}else{pos=el.scrollLeft}
   imqRaf=requestAnimationFrame(tick)};
  imqRaf=requestAnimationFrame(tick)}
 function startCap(){clearInterval(capTimer);const el=document.querySelector('.cap');if(!el)return;
@@ -460,7 +460,7 @@ const crumb=(...a)=>`<div class="crumb"><a href="#pradzia">Pradžia</a>${a.map(x
 const sample=t=>`<p class="sample">${t}</p>`;
 const cta=(t="Pasiruošusi pokyčiams?",p="Parašyk man ir pradėkime jau šiandien.")=>`<section class="band dark"><div class="wrap head" style="margin:0 auto"><div><h2>${t}</h2><p style="margin-top:12px">${p}</p></div><div class="row" style="margin:0"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div></section>`;
 const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
-const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" loading="lazy"><span>${G[k].n}</span></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
+const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" decoding="async"><span>${G[k].n}</span></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
 const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
 const CATS=[["konsultacijos","Individualios konsultacijos","6 konsultacijos ir 2 paketai"],["level-up-edit","Parduotuvė","LEVEL UP EDIT"],["renginiai","Renginiai","Seminarai ir vakarai"],["stiliaus-gidai","Stiliaus gidai","Skaitmeniniai produktai"],["online-mokymai","Online mokymai","Mokykis savo tempu"]];
 const indCards=()=>`<div class="six">${IND.map(k=>`<a class="card" href="#${k}"><h3>${S[k].name}</h3><p style="color:var(--soft)">${S[k].short}</p><div class="price">${eur(S[k].eur)}</div><div class="more">Plačiau →</div></a>`).join('')}</div>`;
