@@ -455,6 +455,30 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 @keyframes vxb{50%{transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.vx{height:auto}.vxs{position:static;height:auto;padding:80px 16px;--p1:1!important;--p2:1!important;--p3:1!important}.vxs .vxt{pointer-events:auto}.vxh{display:none}}
 @media(max-width:600px){.stars5{display:none}}
+
+/* gift card polish */
+.vxin,.vxcov .f,.vxcov .bk{background-color:#f8f2e4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(155deg,#fdf9ef 0%,#f4ecda 55%,#ebe0c8 100%);border-radius:3px}
+.vxcov .bk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 50% 50%,rgba(209,176,112,.10) 1px,transparent 1.5px),linear-gradient(20deg,#f1e8d4,#e6dac0);background-size:160px 160px,14px 14px,auto}
+.vxin .fr,.vxcov .fr{position:absolute;inset:clamp(7px,1.6vw,12px);border:1px solid rgba(209,176,112,.75);pointer-events:none}
+.vxin .fr::after,.vxcov .fr::after{content:"";position:absolute;inset:3px;border:.5px solid rgba(209,176,112,.45)}
+.vxcov .f b{color:#231815;text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(35,24,21,.08)}
+.vxcov .f img{filter:drop-shadow(0 1px 0 rgba(255,255,255,.6)) drop-shadow(0 2px 3px rgba(150,110,40,.25))}
+.vxcov .k,.vxin .k{font:500 clamp(8px,1.4vw,10px) Jost,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#a98845;margin-right:-.38em}
+.vxcov .f .k{margin-top:-4px}
+.vxcov .sh{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:calc(1 - var(--p1) * 3)}
+.vxcov .sh::before{content:"";position:absolute;top:-50%;bottom:-50%;width:28%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,248,225,.75) 45%,rgba(209,176,112,.25) 55%,transparent);transform:rotate(12deg);animation:vxsh 4.5s ease-in-out infinite}
+@keyframes vxsh{0%,55%{left:-40%}85%,100%{left:120%}}
+.vxcov .bk q{max-width:80%}
+.vxin{gap:clamp(3px,.8vw,8px);padding:clamp(16px,4vw,30px) 10%}
+.vxin b{font-size:clamp(20px,4vw,34px)}
+.vxin .ln2{display:flex;gap:clamp(12px,3vw,28px);width:80%;margin:clamp(2px,.8vw,8px) 0}
+.vxin .ln2 span{flex:1;text-align:left;font:400 clamp(9px,1.5vw,11px) Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a98845;border-bottom:1px solid rgba(209,176,112,.6);padding-bottom:clamp(8px,1.8vw,14px)}
+.vxin .sm{font-size:clamp(9px,1.6vw,12px);color:#6b5f54}
+.vxin .ft{position:absolute;left:clamp(18px,4vw,30px);right:clamp(18px,4vw,30px);bottom:clamp(14px,3vw,22px);display:flex;justify-content:space-between;align-items:baseline;opacity:var(--p2)}
+.vxin .ft i{margin:0;font-size:clamp(13px,2.2vw,18px)}
+.vxin .ft em{position:static}
+.vxin>.sm{margin-bottom:clamp(14px,3.4vw,26px)}
+@media(max-width:480px){.vxin .ln2{display:none}}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -695,8 +719,8 @@ const P={
  <section class="vx" id="vx" aria-label="Dovanų kuponas"><div class="vxs">
   <div class="vxk">Dovanų kuponas</div>
   <div class="vxc" aria-hidden="true"><div class="vxm">
-   <div class="vxin"><span class="k">Dovanų kuponas</span><b>Tavo stiliaus pokyčiams</b><span>Bet kuriai konsultacijai ar paketui · galioja 12 mėn.</span><i>Augustė Beatričė</i><em>Nr. LU-2026-0001</em></div>
-   <div class="vxcov"><div class="f"><img src="img/logo.svg" alt=""><b>LEVEL UP</b></div><div class="bk"><img src="img/logo.svg" alt=""><q>Dovana, kuri palieka ilgalaikį rezultatą</q></div></div>
+   <div class="vxin"><div class="fr"></div><span class="k">Dovanų kuponas</span><b>Tavo stiliaus pokyčiams</b><div class="ln2"><span>Kam</span><span>Nuo</span></div><span class="sm">Bet kuriai konsultacijai ar paketui · galioja 12 mėn.</span><div class="ft"><i>Augustė Beatričė</i><em>Nr. LU-2026-0001</em></div></div>
+   <div class="vxcov"><div class="f"><div class="fr"></div><img src="img/logo.svg" alt=""><b>LEVEL UP</b><span class="k">Dovanų kuponas</span><div class="sh"></div></div><div class="bk"><div class="fr"></div><img src="img/logo.svg" alt=""><q>Dovana, kuri palieka ilgalaikį rezultatą</q><span class="k">Asmeninio stiliaus konsultacijos</span></div></div>
   </div></div>
   <div class="vxt"><h2>Dovanok pasitikėjimą savimi</h2><p>Žmonėms, kuriuos myli, padovanok žinias ir naują požiūrį į save. Kuponą gali panaudoti bet kuriai konsultacijai ar paketui.</p><div class="row"><a class="btn" href="#dovanu-kuponas">Pirkti kuponą</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div>
   <div class="vxh">Slink žemyn ↓</div>
