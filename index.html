@@ -294,16 +294,17 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 @media(max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}.fph{max-width:300px;margin-right:18px}}
 .seller{font-size:14px;line-height:1.7;color:var(--soft);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 .seller b{color:var(--ink);font-weight:500}
-.imarq{background:#A5BCD6;overflow:hidden;padding:22px 0}
-.imarq>div{display:flex;width:max-content;animation:mq 38s linear infinite}
-.imarq:hover>div{animation-play-state:paused}
+.imarq{background:#A5BCD6;overflow-x:auto;overflow-y:hidden;padding:22px 0;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.imarq::-webkit-scrollbar{display:none}
+.imarq.drag{cursor:grabbing}.imarq.drag a{pointer-events:none}
+.imarq>div{display:flex;width:max-content}
+.imarq img{-webkit-user-drag:none;user-select:none}
 .imarq a{flex:0 0 auto;width:190px;margin-right:56px;text-decoration:none;color:#231815;display:flex;flex-direction:column;align-items:center;gap:8px}
 .imarq img{width:190px;height:160px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(35,24,21,.22));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .imarq a:hover img{transform:translateY(-6px) scale(1.06)}
 .imarq span{font-size:13px;letter-spacing:.02em;text-align:center;line-height:1.3;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
 .imarq a:hover span{opacity:1;transform:none}
 @media(max-width:720px){.imarq a{width:120px;margin-right:28px}.imarq img{width:120px;height:110px}}
-@media(prefers-reduced-motion:reduce){.imarq>div{animation:none}}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -396,6 +397,26 @@ const capsule=id=>`<div class="cap" id="${id}">
   <div class="capbar"><span class="capn">Derinys <b class="capi">1</b> iš ${NCOMBO.toLocaleString('lt-LT')}</span><button class="mix" type="button">Sumaišyk ↻</button></div>
   <div class="strip">${Object.keys(G).map(k=>`<button type="button" data-g="${k}" title="${G[k].n}" aria-label="${G[k].n}"><img src="${gimg(k)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
 let capTimer=0,capHold=0;
+let imqRaf=0;
+function startImarq(){cancelAnimationFrame(imqRaf);const el=document.querySelector('.imarq');if(!el)return;
+ const SPEED=matchMedia('(prefers-reduced-motion: reduce)').matches?0:110;let pos=0,last=0,hold=0,hover=false,dn=false,sx=0,sl=0,moved=0;
+ const row=()=>el.scrollWidth/4;
+ const wrap=()=>{const r=row();if(!r)return;if(el.scrollLeft>=2*r){el.scrollLeft-=r}else if(el.scrollLeft<r*.5){el.scrollLeft+=r}pos=el.scrollLeft};
+ const pause=ms=>{hold=performance.now()+ms};
+ requestAnimationFrame(()=>{el.scrollLeft=row();pos=el.scrollLeft});
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});el.addEventListener('pointerleave',()=>{hover=false;if(dn){dn=false;el.classList.remove('drag')}});
+ el.addEventListener('wheel',()=>pause(1500),{passive:true});
+ el.addEventListener('touchstart',()=>pause(2500),{passive:true});el.addEventListener('touchmove',()=>pause(2500),{passive:true});
+ el.addEventListener('scroll',()=>{if(performance.now()<hold||dn){wrap()}});
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=el.scrollLeft;moved=0;e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));if(moved>4)el.classList.add('drag');el.scrollLeft=sl-d;if(el.scrollLeft!==sl-d){sl=el.scrollLeft+d}pause(1500)});
+ const up=()=>{if(!dn)return;dn=false;setTimeout(()=>el.classList.remove('drag'),0);pause(1500)};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('click',e=>{if(moved>4){e.preventDefault();moved=0}},true);
+ const tick=t=>{if(!document.body.contains(el))return;const dt=last?Math.min(t-last,60):0;last=t;
+  if(!hover&&!dn&&t>hold&&SPEED){pos+=SPEED*dt/1000;el.scrollLeft=pos;wrap()}else{pos=el.scrollLeft}
+  imqRaf=requestAnimationFrame(tick)};
+ imqRaf=requestAnimationFrame(tick)}
 function startCap(){clearInterval(capTimer);const el=document.querySelector('.cap');if(!el)return;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur={},paused=false;const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -510,13 +531,10 @@ const P={
    <div class="stats"><div><b>${Object.keys(G).length}</b><span>daiktai</span></div><div><b>${NCOMBO.toLocaleString('lt-LT')}</b><span>deriniai</span></div><div><b>1</b><span>vientisas stilius</span></div></div></div>
   ${capsule('cap')}</div></section>
  <section class="band"><div class="wrap">
-  <div class="head"><div><h2>Kapsulė „Rudens klasika“</h2><p style="margin-top:10px">Prie kiekvieno daikto matai, su kiek kitų jis dera.</p></div><a class="more" href="#stiliaus-gidai">Ieškai skaitmeninių gidų? →</a></div>
-  <div class="shop">${Object.entries(G).map(([k,g])=>`<article class="prod"><div class="pimg"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></div><h3>${g.n}</h3><p>Derinių su šiuo daiktu: ${inCombos(k)}</p><div class="pp"><b>${eur(g.eur)}</b><button class="btn sm" data-cart="${esc(g.n)}">Į krepšelį</button></div></article>`).join('')}</div>
+  <div class="head"><div><h2>Rudens / žiemos kolekcija</h2></div><a class="more" href="#stiliaus-gidai">Ieškai skaitmeninių gidų? →</a></div>
+  <div class="shop">${Object.entries(G).map(([k,g])=>`<article class="prod"><div class="pimg"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></div><h3>${g.n}</h3><div class="pp"><b>${eur(g.eur)}</b><button class="btn sm" data-cart="${esc(g.n)}">Į krepšelį</button></div></article>`).join('')}</div>
   ${sample('Demo: prekės ir kainos yra pavyzdžiai, kad matytųsi, kaip atrodytų parduotuvė.')}
- </div></section>
- <section class="band"><div class="wrap">
-  <div class="head"><div><h2>Kaip tai atrodo</h2><p style="margin-top:10px">Kreminis megztinis su užtrauktuku ir rudos tamprės: atsegtas, užsegtas ir iš nugaros.</p></div></div>
-  <div class="looks">${[1,2,3].map(i=>`<figure><img src="img/look-${i}.webp" alt="Kreminis megztinis su užtrauktuku ir rudos tamprės, ${['užsegtas','iš nugaros','atsegtas'][i-1]}" loading="lazy"></figure>`).join('')}</div>
+ 
  </div></section>`,
  "stiliaus-gidai":()=>`<section class="band"><div class="wrap">${crumb('Stiliaus gidai')}
   <h1>Stiliaus gidai</h1><p class="lead">Skaitmeniniai produktai PDF formatu. Apmoki, ir gidas iškart atkeliauja į tavo el. paštą – nereikia laukti.</p>
@@ -632,7 +650,7 @@ function render(){
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||(ALL[id]&&a.getAttribute('href')==='#konsultacijos')));
   document.getElementById('nav').classList.remove('open');
   window.scrollTo(0,0);
-  startCap();
+  startCap();startImarq();
   const f=document.getElementById('cf');
   if(f)f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name').value.trim();document.getElementById('fok').innerHTML=`<p class="ok">Ačiū, ${esc(n)}! Tikroje svetainėje čia patvirtintume užsakymą ir išsiųstume laišką. Demo versijoje niekas neišsiunčiama.</p>`;});
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tab-m').hidden=b.dataset.tab!=='m';document.getElementById('tab-v').hidden=b.dataset.tab!=='v';}));
