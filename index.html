@@ -27,7 +27,7 @@ p{margin:0 0 1em;max-width:62ch}
 .band{padding-block:clamp(48px,7vw,104px)}
 .demo{background:var(--deep);color:#d9c9b2;font-size:13px;text-align:center;padding:7px 16px}
 .demo b{color:#e6dcb4;font-weight:500}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(35,24,21,.5);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo img{height:44px;width:auto}
@@ -120,7 +120,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .gbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border:1px solid #A5BCD6;color:#F5EFC6;text-decoration:none;font-family:"Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 .gbtn:hover{background:#A5BCD6;color:#111}
 .down{position:absolute;left:max(4vw,16px);bottom:28px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(165,188,214,.9);color:#231815;display:grid;place-items:center;cursor:pointer;z-index:1;font-size:20px}
-.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:flex;gap:10px}.vcont a{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid rgba(245,239,198,.6);border-radius:50%;color:#F5EFC6;transition:background .2s,color .2s,border-color .2s}.vcont a:hover,.vcont a:focus-visible{background:#F5EFC6;color:#231815;border-color:#A5BCD6}
+.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:flex;gap:10px}.vcont a{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid rgba(245,239,198,.6);border-radius:50%;color:#F5EFC6;transition:background .2s,color .2s,border-color .2s}.vcont a:hover,.vcont a:focus-visible{background:#A5BCD6;color:#231815;border-color:#A5BCD6}
 .vcont a{text-decoration:none}
 .side{display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 .vtext{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:#e6dcb4;white-space:nowrap;align-self:start}
@@ -249,6 +249,16 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 @media(max-width:960px){.trio{grid-template-columns:minmax(0,1fr)}.list a{grid-template-columns:minmax(0,1fr) auto}.list a p{grid-column:1/-1;grid-row:2}footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.split,.svc-hero,.cols,.gift{grid-template-columns:minmax(0,1fr)}.svc-hero img{order:-1;max-height:56svh}.benefits{columns:1}.two{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(0deg,rgba(20,14,10,.8) 0%,rgba(20,14,10,.2) 60%,rgba(20,14,10,0) 100%)}.logo span{font-size:20px}.bar .btn{display:none}}
 img{max-width:100%}[hidden]{display:none!important}
+.rv.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.rv.in{opacity:1;transform:none}
+#app.pg{animation:pgin .6s ease both}@keyframes pgin{from{opacity:0}to{opacity:1}}
+.vin>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}.vin>*:nth-child(2){animation-delay:.15s}.vin>*:nth-child(3){animation-delay:.3s;animation-name:line}.vin>*:nth-child(4){animation-delay:.45s}.vin>*:nth-child(5){animation-delay:.6s}.vcont{animation:up 1.1s .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+.vhero video{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+.card,.pkc,.dgc,.prod,.rev,.cats a{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background .3s,border-color .3s}
+.card:hover,.pkc:hover,.dgc:hover,.prod:hover,.cats a:hover{transform:translateY(-5px);box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+.btn,.gbtn,a{transition:background .3s,color .3s,border-color .3s}
+@media(prefers-reduced-motion:reduce){.rv.rv{opacity:1;transform:none;transition:none}#app.pg,.vin>*,.vcont,.vhero video{animation:none}.card:hover,.pkc:hover,.dgc:hover,.prod:hover,.cats a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -392,7 +402,7 @@ const P={
  pradzia:()=>`
  <section class="vhero"><video autoplay muted loop playsinline poster="img/hero-poster.webp"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="vin"><img src="img/logo.svg" alt="" class="crest"><h1>LEVEL UP</h1><hr><p>Tavo stiliaus ir įvaizdžio sprendimas</p><a class="gbtn" href="#konsultacijos">Paslaugos</a></div>
-  <button class="down" id="down" aria-label="Žemyn">↓</button>
+
   <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:info@levelup.lt" aria-label="El. paštas" title="El. paštas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="tel:+37064340908" aria-label="Skambinti +370 643 40908" title="+370 643 40908"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></a></div>
  </section>
  <nav class="cats" id="kas-yra" aria-label="Pagrindinės kategorijos">${CATS.map(([k,a,b])=>`<a href="#${k}"><b>${a}</b><span>${b}</span></a>`).join('')}</nav>
@@ -534,11 +544,26 @@ function buy(k){const p=DG.find(x=>x.k===k);const box=document.createElement('di
   <form id="bf"><label>El. paštas, kur atsiųsti gidą<input id="bmail" type="email" required placeholder="vardas@pastas.lt"></label><button class="btn" type="submit">Apmokėti ${eur(p.eur)}</button></form><ol class="flow" id="flow"></ol><p class="sample">Demo: mokėjimas ir laiškas tik imituojami.</p></div>`;
   document.body.appendChild(box);const close=()=>box.remove();box.querySelector('.x').onclick=close;box.onclick=e=>{if(e.target===box)close()};
   box.querySelector('#bf').onsubmit=e=>{e.preventDefault();const m=box.querySelector('#bmail').value;e.target.hidden=true;const st=['Mokėjimas patvirtintas automatiškai',`Patvirtinimo laiškas išsiųstas į ${m}`,`Prisegta: ${p.n}.pdf ir saugi atsisiuntimo nuoroda`];const fl=box.querySelector('#flow');st.forEach((t,i)=>setTimeout(()=>{const li=document.createElement('li');li.textContent=t;fl.appendChild(li)},500+i*700))};}
+let rvObs;
+function reveal(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(rvObs)rvObs.disconnect();
+  rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const x=e.target;x.classList.add('in');rvObs.unobserve(x);setTimeout(()=>{x.classList.remove('rv','in');x.style.removeProperty('--d')},1700)}}),{rootMargin:'0px 0px -8% 0px'});
+  const t=[];
+  app.querySelectorAll('section .wrap>*, .marq').forEach(el=>{
+    const cs=getComputedStyle(el);
+    if((cs.display==='grid'||cs.display==='flex')&&el.children.length>1&&!el.matches('.row,.tabs,.filt,.stats,.revs'))[...el.children].forEach((c,i)=>{c.style.setProperty('--d',Math.min(i,6)*0.09+'s');t.push(c)});
+    else t.push(el);
+  });
+  app.querySelectorAll('.cats>a').forEach((c,i)=>{c.style.setProperty('--d',i*0.08+'s');t.push(c)});
+  t.forEach(el=>{if(el.closest('.vhero'))return;el.classList.add('rv');rvObs.observe(el)});
+}
 function render(){
   clearInterval(capTimer);
   const id=(location.hash||'#pradzia').slice(1);
   const page=ALL[id]?()=>svc(id):P[id]||P.pradzia;
   app.innerHTML=page();
+  app.classList.remove('pg');void app.offsetWidth;app.classList.add('pg');reveal();
   urlEl.textContent='levelup.lt/'+(id==='pradzia'||!P[id]&&!ALL[id]?'':id+'/');
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||(ALL[id]&&a.getAttribute('href')==='#konsultacijos')));
   document.getElementById('nav').classList.remove('open');
