@@ -295,14 +295,14 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .seller{font-size:14px;line-height:1.7;color:var(--soft);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 .seller b{color:var(--ink);font-weight:500}
 .imarq{background:#A5BCD6;overflow:hidden;padding:22px 0}
-.imarq>div{display:flex;width:max-content;animation:mq 55s linear infinite}
+.imarq>div{display:flex;width:max-content;animation:mq 38s linear infinite}
 .imarq:hover>div{animation-play-state:paused}
-.imarq a{flex:0 0 auto;width:150px;margin-right:28px;text-decoration:none;color:#231815;display:flex;flex-direction:column;align-items:center;gap:8px}
-.imarq img{width:150px;height:130px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(35,24,21,.22));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.imarq a{flex:0 0 auto;width:190px;margin-right:56px;text-decoration:none;color:#231815;display:flex;flex-direction:column;align-items:center;gap:8px}
+.imarq img{width:190px;height:160px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(35,24,21,.22));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .imarq a:hover img{transform:translateY(-6px) scale(1.06)}
 .imarq span{font-size:13px;letter-spacing:.02em;text-align:center;line-height:1.3;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
 .imarq a:hover span{opacity:1;transform:none}
-@media(max-width:720px){.imarq a{width:110px;margin-right:18px}.imarq img{width:110px;height:100px}}
+@media(max-width:720px){.imarq a{width:120px;margin-right:28px}.imarq img{width:120px;height:110px}}
 @media(prefers-reduced-motion:reduce){.imarq>div{animation:none}}
 </style>
 
@@ -436,7 +436,7 @@ const crumb=(...a)=>`<div class="crumb"><a href="#pradzia">Pradžia</a>${a.map(x
 const sample=t=>`<p class="sample">${t}</p>`;
 const cta=(t="Pasiruošusi pokyčiams?",p="Parašyk man ir pradėkime jau šiandien.")=>`<section class="band dark"><div class="wrap head" style="margin:0 auto"><div><h2>${t}</h2><p style="margin-top:12px">${p}</p></div><div class="row" style="margin:0"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div></section>`;
 const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
-const imarq=()=>{const row=Object.keys(G).map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" loading="lazy"><span>${G[k].n}</span></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row}${row}</div></div>`};
+const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" loading="lazy"><span>${G[k].n}</span></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
 const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
 const CATS=[["konsultacijos","Individualios konsultacijos","6 konsultacijos ir 2 paketai"],["level-up-edit","Parduotuvė","LEVEL UP EDIT"],["renginiai","Renginiai","Seminarai ir vakarai"],["stiliaus-gidai","Stiliaus gidai","Skaitmeniniai produktai"],["online-mokymai","Online mokymai","Mokykis savo tempu"]];
 const indCards=()=>`<div class="six">${IND.map(k=>`<a class="card" href="#${k}"><h3>${S[k].name}</h3><p style="color:var(--soft)">${S[k].short}</p><div class="price">${eur(S[k].eur)}</div><div class="more">Plačiau →</div></a>`).join('')}</div>`;
