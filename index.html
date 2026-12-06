@@ -30,7 +30,7 @@ p{margin:0 0 1em;max-width:62ch}
 .demo b{color:#e6dcb4;font-weight:500}
 header{position:sticky;top:0;z-index:20;transition:transform .45s cubic-bezier(.2,.7,.2,1);background:rgba(35,24,21,.5);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:24px;height:72px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;white-space:nowrap}
 .logo img{height:44px;width:auto}
 .logo span{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.14em;font-weight:600}
 #nav{display:flex;gap:clamp(18px,2.6vw,40px);margin-left:auto;margin-right:clamp(8px,1.5vw,24px);align-items:center}
@@ -117,7 +117,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .crest{height:64px;width:auto;margin:0 auto 20px;display:block}
 .vhero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:#F5EFC6;letter-spacing:.32em;font-size:clamp(40px,6.5vw,72px);margin-right:-.32em}
 .vhero hr{width:min(340px,70vw);border:0;border-top:1px solid #A5BCD6;margin:28px auto}
-.vhero p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.4vw,28px);margin:0 auto 36px;max-width:none;color:#F5EFC6}
+.vhero p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.4vw,28px);margin:24px auto 36px;max-width:none;color:#F5EFC6}
 .gbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border:1px solid #A5BCD6;color:#F5EFC6;text-decoration:none;font-family:"Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 .gbtn:hover{background:#A5BCD6;color:#111}
 .down{position:absolute;left:max(4vw,16px);bottom:28px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(165,188,214,.9);color:#231815;display:grid;place-items:center;cursor:pointer;z-index:1;font-size:20px}
@@ -242,7 +242,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .rv.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.rv.in{opacity:1;transform:none}
 #app.pg{animation:pgin .6s ease both}@keyframes pgin{from{opacity:0}to{opacity:1}}
-.vin>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}.vin>*:nth-child(2){animation-delay:.15s}.vin>*:nth-child(3){animation-delay:.3s;animation-name:line}.vin>*:nth-child(4){animation-delay:.45s}.vin>*:nth-child(5){animation-delay:.6s}.vcont{animation:up 1.1s .8s cubic-bezier(.2,.7,.2,1) both}
+.vin>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}.vin>*:nth-child(2){animation-delay:.15s}.vin>*:nth-child(3){animation-delay:.3s}.vin>*:nth-child(4){animation-delay:.45s}.vin>*:nth-child(5){animation-delay:.6s}.vcont{animation:up 1.1s .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
 .vhero video{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 .card,.pkc,.dgc,.prod,.rev,.cats a{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background .3s,border-color .3s}
@@ -276,12 +276,24 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 @media(max-width:720px){.strip{grid-template-columns:repeat(7,minmax(0,1fr))}.looks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.looks figure:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.slot img,.slot img.out{animation:none}}
 .vphoto{margin:0;overflow:hidden;box-shadow:0 24px 50px -30px rgba(0,0,0,.8)}.vphoto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.vphoto:hover img{transform:scale(1.03)}.vphoto figcaption{background:#F5EFC6;color:#231815;padding:12px 16px;font-size:15px}
-.aboutc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:920px}
-.aboutc figure{margin:0;overflow:hidden}.aboutc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.aboutc .ab{font-size:17px;line-height:1.65;margin:12px 0 18px;color:var(--ink)}
-.aboutc blockquote{margin:0 0 18px;padding-left:18px;border-left:1px solid #A5BCD6;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;line-height:1.4;color:#e6dcb4}
-.aboutc cite{display:block;margin-top:10px;font-family:Jost,sans-serif;font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-@media(max-width:720px){.aboutc{grid-template-columns:minmax(0,1fr)}.aboutc figure{max-width:220px}}
+.founder{background:#F5EFC6;color:#231815;padding-block:clamp(56px,8vw,120px);position:relative;overflow:hidden}
+.founder::before{content:"";position:absolute;inset:clamp(14px,2vw,28px);border:1px solid rgba(77,14,18,.25);pointer-events:none}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.fph{margin:0;position:relative}
+.fph::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #4D0E12;z-index:0}
+.fph img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.95)}
+.fk{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#4D0E12;font-weight:500}
+.founder h2{font-size:clamp(44px,5.5vw,72px);color:#231815;margin-top:12px;font-weight:500}
+.frule{display:block;width:72px;height:1px;background:#4D0E12;margin:26px 0}
+.fab{font-size:17px;line-height:1.7;color:#4a3a33;max-width:52ch}
+.founder blockquote{margin:22px 0 32px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.38;color:#4D0E12;max-width:30em}
+.founder .fbtn{background:#4D0E12;border-color:#4D0E12;color:#F5EFC6}
+.founder .fbtn:hover{background:#231815;border-color:#231815;color:#F5EFC6}
+.founder .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.fl{color:#231815;font-size:15px}
+@media(max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}.fph{max-width:300px;margin-right:18px}}
+.seller{font-size:14px;line-height:1.7;color:var(--soft);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.seller b{color:var(--ink);font-weight:500}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -301,7 +313,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
     <div><h4>Parduotuvė</h4><a href="#level-up-edit">Level Up Edit</a><a href="#stiliaus-gidai">Stiliaus gidai</a><a href="#online-mokymai">Online mokymai</a><a href="#renginiai">Renginiai</a><a href="#dovanu-kuponas">Dovanų kuponas</a></div>
     <div><h4>Informacija</h4><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#kontaktai">Kontaktai</a><a href="#privatumo-politika">Privatumo politika</a><a href="#taisykles">Taisyklės ir sąlygos</a><a href="https://www.instagram.com/auguste_bruze/">Instagram</a></div>
   </div>
-  <div class="legal"><span>© 2026 LEVEL UP · info@levelup.lt · +370 643 40908</span><span>Kiekviena paslauga turi vieną puslapį ir aiškų adresą</span></div>
+  <div class="legal"><span>© 2026 LEVEL UP · Augustė Beatričė Bučytė, IV pažymėjimo Nr. 1077566, Vėluvos g. 47, Klaipėda · info@levelup.lt · +370 643 40908</span><span>Kiekviena paslauga turi vieną puslapį ir aiškų adresą</span></div>
 </div></footer>
 <div class="toast" id="toast" hidden></div>
 
@@ -435,7 +447,7 @@ const editBanner=()=>`<section class="band edit"><div class="wrap editg">
 const P={
  pradzia:()=>`
  <section class="vhero"><video autoplay muted loop playsinline poster="img/hero-poster.webp"><source src="img/hero.mp4" type="video/mp4"></video>
-  <div class="vin"><img src="img/logo.svg" alt="" class="crest"><h1>LEVEL UP</h1><hr><p>Tavo stiliaus ir įvaizdžio sprendimas</p><a class="gbtn" href="#konsultacijos">Paslaugos</a></div>
+  <div class="vin"><img src="img/logo.svg" alt="" class="crest"><h1>LEVEL UP</h1><p>Tavo stiliaus ir įvaizdžio sprendimas</p><a class="gbtn" href="#konsultacijos">Paslaugos</a></div>
 
   <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:info@levelup.lt" aria-label="El. paštas" title="El. paštas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="tel:+37064340908" aria-label="Skambinti +370 643 40908" title="+370 643 40908"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></a></div>
  </section>
@@ -453,12 +465,16 @@ const P={
   <div class="head"><div><h2>Stiliaus gidai</h2><p style="margin-top:10px">Skaitmeniniai gidai PDF formatu. Apmoki ir iškart gauni į el. paštą.</p></div><a class="more" href="#stiliaus-gidai">Visi gidai →</a></div>
   <div class="dg">${DG.slice(0,3).map(dgCard).join('')}</div>
  </div></section>
- <section class="band"><div class="wrap aboutc">
-  <figure><img src="img/portrait.webp" alt="Augustė Beatričė, LEVEL UP įkūrėja" loading="lazy"></figure>
-  <div><h2 class="kick">Kas yra LEVEL UP?</h2>
-   <p class="ab">LEVEL UP padeda susikurti ar pakeisti individualų stilių ir įvaizdį, suformuoti ar atnaujinti garderobą ir išmokti stiliaus kūrimo principų.</p>
-   <blockquote>„Įvaizdis yra harmonija, žaismė ir pasitikėjimas. Užtrukau suprasdama savo įvaizdį, o dabar atiduodu savo žinias, kad kiekvienas didžiuotųsi asmenybę atskleidžiančiu stiliumi bei įvaizdžiu.“<cite>Augustė Beatričė, LEVEL UP įkūrėja</cite></blockquote>
-   <a class="more" href="#apie">Daugiau apie mane →</a></div>
+ <section class="founder"><div class="wrap fgrid">
+  <figure class="fph"><img src="img/portrait.webp" alt="Augustė Beatričė, LEVEL UP įkūrėja" loading="lazy"></figure>
+  <div class="ftx">
+   <div class="fk">LEVEL UP įkūrėja</div>
+   <h2>Augustė Beatričė</h2>
+   <span class="frule"></span>
+   <p class="fab">LEVEL UP padeda susikurti ar pakeisti individualų stilių ir įvaizdį, suformuoti ar atnaujinti garderobą ir išmokti stiliaus kūrimo principų.</p>
+   <blockquote>„Įvaizdis yra harmonija, žaismė ir pasitikėjimas. Užtrukau suprasdama savo įvaizdį, o dabar atiduodu savo žinias, kad kiekvienas didžiuotųsi asmenybę atskleidžiančiu stiliumi bei įvaizdžiu.“</blockquote>
+   <div class="row"><a class="btn fbtn" href="#apie">Apie mane</a><a class="fl" href="#registracija">Registruotis konsultacijai →</a></div>
+  </div>
  </div></section>
  <section class="band grey"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
   <h2 style="margin-bottom:28px">Įvaizdis tau padės pasiekti</h2>
@@ -538,7 +554,7 @@ const P={
  kontaktai:()=>`<section class="band"><div class="wrap cols">
   <div>${crumb('Kontaktai')}<h1>Susisiekime</h1>
   <p class="lead">Klausk drąsiai, atsakau per 24 valandas.</p>
-  <p style="font-size:20px;margin-top:28px">info@levelup.lt<br>+370 643 40908</p></div>
+  <p style="font-size:20px;margin-top:28px">info@levelup.lt<br>+370 643 40908</p><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Vėluvos g. 47, Klaipėda</div></div>
   ${form(false)}
  </div></section>`,
  registracija:()=>`<section class="band"><div class="wrap cols">
@@ -552,7 +568,7 @@ const P={
 };
 P.paslaugos=P.konsultacijos;
 function dgCard(p){return `<article class="dgc" data-c="${p.c}"><div class="cov" style="background:${p.col}"><img src="img/logo.svg" alt=""><span>${p.c}</span><b>${p.n}</b><i>PDF</i></div><div class="dgb"><h3>${p.n}</h3><p>${p.d}</p><div class="pp"><b>${eur(p.eur)}</b><button class="btn sm" data-buy="${p.k}">Pirkti</button></div></div></article>`}
-function legal(t,parts){return `<section class="band"><div class="wrap narrow">${crumb(t)}<h1 style="margin-bottom:24px">${t}</h1><p class="ok">Demo: tikras tekstas bus įkeltas paleidžiant svetainę. Puslapis turės tokias dalis:</p><ul class="ticks">${parts.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`}
+function legal(t,parts){return `<section class="band"><div class="wrap narrow">${crumb(t)}<h1 style="margin-bottom:24px">${t}</h1><p class="ok">Demo: tikras tekstas bus įkeltas paleidžiant svetainę. Puslapis turės tokias dalis:</p><ul class="ticks">${parts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Adresas: Vėluvos g. 47, Klaipėda<br>A. s.: LT687300010137070599<br>El. paštas: info@levelup.lt, tel. +370 643 40908</div></div></section>`}
 function form(reg){return `<form id="cf">
   ${reg?`<label>Konsultacija arba paketas<select id="f-svc">${IND.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${S[k].name} · ${eur(S[k].eur)}</option>`).join('')}${Object.keys(PK).filter(k=>!PK[k].pre).map(k=>`<option value="${k}"${k===chosen?' selected':''}>Paketas: ${PK[k].name} · ${eur(PK[k].eur)}</option>`).join('')}<option value="vyrams">Paslaugos vyrams</option></select></label>
   <label>Kaip vyks<select id="f-way"><option>Gyvai</option><option>Nuotoliu</option></select></label>`:''}
