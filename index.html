@@ -379,6 +379,28 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .okp .flow{text-align:left;margin-top:28px}
 @media(max-width:900px){.pdp,.co{grid-template-columns:minmax(0,1fr)}.pdi,.sum{position:static}.sum{order:-1}}
 @media(max-width:560px){.g2{grid-template-columns:minmax(0,1fr)}.banks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cap{position:relative}
+.slot{cursor:zoom-in}.slot img{transition:filter .3s}.slot:hover img:not(.out){filter:drop-shadow(0 10px 16px rgba(35,24,21,.3)) brightness(1.03)}
+.caphint{font-size:12px;color:#8a7d70;margin:8px 0 0;text-align:center;letter-spacing:.02em}
+.strip button{position:relative}.strip button i{position:absolute;top:0;right:0;width:16px;height:16px;border-radius:50%;background:#4D0E12;color:#F5EFC6;font:600 9px/16px Jost,sans-serif;font-style:normal}
+.qv{position:absolute;inset:0;z-index:5;background:rgba(251,247,240,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px;opacity:0;transition:opacity .3s}
+.qv.on{opacity:1}.qv[hidden]{display:none}
+.qvc{position:relative;background:#fffdf8;border:1px solid #e2d6c4;box-shadow:0 24px 48px -24px rgba(35,24,21,.45);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:22px;width:100%;max-width:520px;color:#231815;transform:translateY(12px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qv.on .qvc{transform:none}
+.qvc .x{color:#231815;top:4px;right:4px}
+.qvi{position:relative;background:#f3ede3;display:grid;place-items:center;padding:14px}.qvi img{width:100%;aspect-ratio:1;object-fit:contain}
+.qvs{position:absolute;top:8px;left:8px;background:#4D0E12;color:#F5EFC6;font:500 12px Jost,sans-serif;padding:3px 8px}
+.qvt small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7d70}
+.qvt h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:26px;line-height:1.1;margin:6px 28px 8px 0}
+.qvp{font:400 22px Jost,sans-serif;font-variant-numeric:lining-nums}
+.was{color:#8a7d70;font-size:.72em;margin-right:4px}.offb{display:inline-block;background:#4D0E12;color:#F5EFC6;font:500 12px/1 Jost,sans-serif;padding:4px 7px;vertical-align:middle;margin-left:4px}
+.qvn{font-size:13px;color:#4D0E12;margin:6px 0 0}
+.qvz{margin-top:14px}.qvz>span{font-size:12px;color:#8a7d70;letter-spacing:.06em}.qvz div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qvz b{font:500 13px Jost,sans-serif;min-width:36px;height:32px;padding:0 8px;border:1px solid #d9ccb8;display:grid;place-items:center}
+.qvz b.so{color:#b9ad9f;text-decoration:line-through;border-style:dashed}
+.qvd{font-size:13px;color:#6b5f54;margin:12px 0 0;line-height:1.5}
+.imarq .was{color:#4a3b35}.imarq .offb{font-size:10px;padding:3px 5px}
+@media(max-width:560px){.qvc{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}.qvi{padding:8px}.qvi img{max-height:120px}.qvd{display:none}}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -455,13 +477,18 @@ const eur=n=>n.toLocaleString('lt-LT')+' €';
 
 /* ---------- capsule wardrobe ---------- */
 const G={
- tee:{n:"Dryžuoti marškinėliai",t:"top",eur:39},knit:{n:"Rudas megztinis",t:"top",eur:89},blouse:{n:"Palaidinė su kaspinu",t:"top",eur:79},whitetee:{n:"Balti marškinėliai",t:"top",eur:29},zip:{n:"Kreminis megztinis su užtrauktuku",t:"top",eur:129},
+ tee:{n:"Dryžuoti marškinėliai",t:"top",eur:39},knit:{n:"Rudas megztinis",t:"top",eur:89,old:109},blouse:{n:"Palaidinė su kaspinu",t:"top",eur:79},whitetee:{n:"Balti marškinėliai",t:"top",eur:29},zip:{n:"Kreminis megztinis su užtrauktuku",t:"top",eur:129},
  skirt:{n:"Juodas mini sijonas",t:"bot",eur:59},jeans:{n:"Klasikiniai džinsai",t:"bot",eur:89},creamjeans:{n:"Kreminiai platūs džinsai",t:"bot",eur:89},trousers:{n:"Pilkos klostuotos kelnės",t:"bot",eur:99},leather:{n:"Odinės kelnės",t:"bot",eur:149},burgundy:{n:"Bordo midi sijonas",t:"bot",eur:99},leggings:{n:"Rudos tamprės",t:"bot",eur:45},
- blazer:{n:"Pilkas švarkas",t:"out",eur:169},trench:{n:"Smėlinis tranšas",t:"out",eur:229},fur:{n:"Rudas dirbtinio kailio paltas",t:"out",eur:289},
- loafers:{n:"Bordo loaferiai",t:"shoe",eur:129},boots:{n:"Juodi aulinukai",t:"shoe",eur:219},pumps:{n:"Rudi bateliai su kulniuku",t:"shoe",eur:139},
+ blazer:{n:"Pilkas švarkas",t:"out",eur:169},trench:{n:"Smėlinis tranšas",t:"out",eur:229,old:269},fur:{n:"Rudas dirbtinio kailio paltas",t:"out",eur:289,old:349},
+ loafers:{n:"Bordo loaferiai",t:"shoe",eur:129},boots:{n:"Juodi aulinukai",t:"shoe",eur:219,old:259},pumps:{n:"Rudi bateliai su kulniuku",t:"shoe",eur:139},
  tote:{n:"Didelė odinė rankinė",t:"bag",eur:179},shoulder:{n:"Mažoji rankinė",t:"bag",eur:119}
 };
-const gimg=k=>`img/c/${k}.webp`;
+const gimg=k=>`img/c/${k}.webp?v=3`;
+const off=g=>g.old?Math.round((1-g.eur/g.old)*100):0;
+const prc=g=>g.old?`<s class="was">${eur(g.old)}</s> ${eur(g.eur)} <span class="offb">−${off(g)}%</span>`:eur(g.eur);
+const TNAME={top:'Viršus',bot:'Apačia',out:'Viršutinis drabužis',shoe:'Avalynė',bag:'Rankinė'};
+const soldOut=(k,z)=>{const a=SZ[G[k].t];if(!a)return false;let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%97;return a[h%(a.length+2)]===z};
+const lowStock=k=>{let h=0;for(const c of k)h=(h*17+c.charCodeAt(0))%53;return h%4===0};
 const SLOTS=['out','top','bot','bag','shoe'];
 const BY={};SLOTS.forEach(s=>BY[s]=Object.keys(G).filter(k=>G[k].t===s));
 const OPTS={...BY};
@@ -471,7 +498,14 @@ const inCombos=k=>NCOMBO/OPTS[G[k].t].length;
 const capsule=id=>`<div class="cap" id="${id}">
   <div class="stage" aria-label="Tų pačių drabužių deriniai">${SLOTS.map(s=>`<div class="slot s-${s}" data-slot="${s}"></div>`).join('')}</div>
   <div class="capbar"><span class="capn"></span><button class="mix" type="button">Kita apačia →</button></div>
-  <div class="strip">${Object.keys(G).map(k=>`<button type="button" data-g="${k}" title="${G[k].n}" aria-label="${G[k].n}"><img src="${gimg(k)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+  <div class="strip">${Object.keys(G).map(k=>`<button type="button" data-g="${k}" title="${G[k].n}" aria-label="${G[k].n}"><img src="${gimg(k)}" alt="" loading="lazy">${G[k].old?'<i>%</i>':''}</button>`).join('')}</div>
+  <div class="qv" hidden></div><p class="caphint">Paspausk ant daikto, kad pamatytum dydžius ir kainą</p></div>`;
+function qvHTML(k){const g=G[k],sz=SZ[g.t];return `<div class="qvc" role="dialog" aria-label="${g.n}"><button class="x" type="button" aria-label="Uždaryti">×</button>
+ <div class="qvi"><img src="${gimg(k)}" alt="${g.n}">${g.old?`<span class="qvs">−${off(g)}%</span>`:''}</div>
+ <div class="qvt"><small>${TNAME[g.t]}</small><h4>${g.n}</h4><div class="qvp">${prc(g)}</div>${g.old?`<p class="qvn">Sutaupai ${eur(g.old-g.eur)}</p>`:''}
+ <div class="qvz"><span>${sz?'Dydžiai':'Dydis'}</span><div>${sz?sz.map(z=>`<b class="${soldOut(k,z)?'so':''}" title="${soldOut(k,z)?'Išparduota':'Yra'}">${z}</b>`).join(''):'<b>Vienas dydis</b>'}</div></div>
+ <p class="qvn">${lowStock(k)?'Liko vos keli vienetai':'Yra sandėlyje · išsiunčiame per 1–2 d. d.'}</p>
+ <p class="qvd">${TXT[g.t]}</p></div></div>`}
 let capTimer=0,capHold=0;
 let imqRaf=0;
 function startImarq(){cancelAnimationFrame(imqRaf);const el=document.querySelector('.imarq');if(!el)return;
@@ -508,13 +542,18 @@ function startCap(){clearInterval(capTimer);const el=document.querySelector('.ca
     lab.innerHTML=`<b>${G[o.bot].n}</b> · derinys ${ti+1} iš ${T.length}`};
   const step=()=>{ti++;if(ti>=T.length){ti=0;bi=(bi+1)%B.length}set(look())};
   set(look());
-  const hold=ms=>{paused=true;clearTimeout(capHold);capHold=setTimeout(()=>paused=false,ms)};
+  const hold=ms=>{paused=true;clearTimeout(capHold);capHold=setTimeout(()=>{if(!qvOpen)paused=false},ms)};
   el.querySelector('.mix').addEventListener('click',()=>{ti=0;bi=(bi+1)%B.length;set(look());hold(1500)});
+  const qv=el.querySelector('.qv');let qvOpen=false;
+  const showQ=k=>{qv.innerHTML=qvHTML(k);qv.hidden=false;requestAnimationFrame(()=>qv.classList.add('on'));qvOpen=true;paused=true;clearTimeout(capHold);qv.querySelector('.x').addEventListener('click',e=>{e.stopPropagation();hideQ()})};
+  const hideQ=()=>{qv.classList.remove('on');qvOpen=false;setTimeout(()=>{if(!qvOpen)qv.hidden=true},300);hold(1200)};
+  qv.addEventListener('click',e=>{if(e.target===qv)hideQ()});
+  el.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>showQ(b.dataset.g)));
   el.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.g,s=G[k].t;
     if(s==='bot'){bi=B.indexOf(k);ti=0}else if(s==='top'){ti=T.indexOf(k)}
     const o=look();if(s!=='bot'&&s!=='top')o[s]=k;set(o);hold(2500)}));
-  const st=el.querySelector('.stage');st.addEventListener('mouseenter',()=>paused=true);st.addEventListener('mouseleave',()=>paused=false);
-  st.addEventListener('click',()=>{step();hold(1500)});
+  const st=el.querySelector('.stage');st.addEventListener('mouseenter',()=>paused=true);st.addEventListener('mouseleave',()=>{if(!qvOpen)paused=false});
+  st.addEventListener('click',e=>{const sl=e.target.closest('.slot');if(sl&&cur[sl.dataset.slot])showQ(cur[sl.dataset.slot])});
   Object.keys(G).forEach(k=>{const i=new Image();i.src=gimg(k)});
   if(!rm)capTimer=setInterval(()=>{if(!paused&&document.body.contains(el))step()},720)}
 
@@ -536,7 +575,7 @@ const crumb=(...a)=>`<div class="crumb"><a href="#pradzia">Pradžia</a>${a.map(x
 const sample=t=>`<p class="sample">${t}</p>`;
 const cta=(t="Pasiruošusi pokyčiams?",p="Parašyk man ir pradėkime jau šiandien.")=>`<section class="band dark"><div class="wrap head" style="margin:0 auto"><div><h2>${t}</h2><p style="margin-top:12px">${p}</p></div><div class="row" style="margin:0"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div></section>`;
 const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
-const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" decoding="async"><span>${G[k].n}</span><em>${eur(G[k].eur)}</em></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
+const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" decoding="async"><span>${G[k].n}</span><em>${prc(G[k])}</em></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
 const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
 const CATS=[["konsultacijos","Individualios konsultacijos","6 konsultacijos ir 2 paketai"],["level-up-edit","Parduotuvė","LEVEL UP EDIT"],["renginiai","Renginiai","Seminarai ir vakarai"],["stiliaus-gidai","Stiliaus gidai","Skaitmeniniai produktai"],["online-mokymai","Online mokymai","Mokykis savo tempu"]];
 const indCards=()=>`<div class="six">${IND.map(k=>`<a class="card" href="#${k}"><h3>${S[k].name}</h3><p style="color:var(--soft)">${S[k].short}</p><div class="price">${eur(S[k].eur)}</div><div class="more">Plačiau →</div></a>`).join('')}</div>`;
@@ -611,7 +650,7 @@ const P={
   ${capsule('cap')}</div></section>
  <section class="band"><div class="wrap">
   <div class="head"><div><h2>Rudens / žiemos kolekcija</h2></div><a class="more" href="#stiliaus-gidai">Ieškai skaitmeninių gidų? →</a></div>
-  <div class="shop">${Object.entries(G).map(([k,g])=>`<article class="prod"><a class="pl" href="#preke/${k}" aria-label="${g.n}"></a><div class="pimg"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></div><h3>${g.n}</h3><p class="sz">${SZ[g.t]?'Dydžiai: '+SZ[g.t].join(', '):'Vienas dydis'}</p><div class="pp"><b>${eur(g.eur)}</b>${SZ[g.t]?`<a class="btn sm" href="#preke/${k}">Rinktis dydį</a>`:`<button class="btn sm" data-add="g:${k}">Į krepšelį</button>`}</div></article>`).join('')}</div>
+  <div class="shop">${Object.entries(G).map(([k,g])=>`<article class="prod"><a class="pl" href="#preke/${k}" aria-label="${g.n}"></a><div class="pimg"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></div><h3>${g.n}</h3><p class="sz">${SZ[g.t]?'Dydžiai: '+SZ[g.t].join(', '):'Vienas dydis'}</p><div class="pp"><b>${prc(g)}</b>${SZ[g.t]?`<a class="btn sm" href="#preke/${k}">Rinktis dydį</a>`:`<button class="btn sm" data-add="g:${k}">Į krepšelį</button>`}</div></article>`).join('')}</div>
   ${sample('Demo: prekės ir kainos yra pavyzdžiai, kad matytųsi, kaip atrodytų parduotuvė.')}
  
  </div></section>`,
@@ -735,7 +774,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 function prodPage(k){const g=G[k],sz=SZ[g.t];const mates=SLOTS.filter(s=>s!==g.t).map(s=>OPTS[s][(OPTS[g.t].indexOf(k))%OPTS[s].length]);
  return `<section class="band"><div class="wrap">${crumb('<a href="#level-up-edit">Level Up Edit</a> / '+g.n)}
   <div class="pdp"><div class="pdi"><img src="${gimg(k)}" alt="${g.n}"></div>
-  <div><div class="kick">LEVEL UP EDIT · Rudens / žiemos kolekcija</div><h1 style="margin-top:10px">${g.n}</h1><div class="pz">${eur(g.eur)}</div>
+  <div><div class="kick">LEVEL UP EDIT · Rudens / žiemos kolekcija</div><h1 style="margin-top:10px">${g.n}</h1><div class="pz">${prc(g)}</div>
    <p style="color:var(--soft)">${TXT[g.t]}</p>
    ${sz?`<div class="opt"><span><b style="color:var(--ink);font-weight:500">Dydis</b><a href="#duk" style="color:var(--soft)">Dydžių lentelė</a></span><div class="sizes" id="sizes">${sz.map(x=>`<button type="button">${x}</button>`).join('')}</div><div class="szerr" id="szerr"></div></div>`:''}
    <div class="buyrow"><span class="qty" id="pq"><button type="button" data-pd="-1" aria-label="Mažiau">−</button><span>1</span><button type="button" data-pd="1" aria-label="Daugiau">+</button></span><button class="btn gold" id="padd" data-k="${k}" type="button">Į krepšelį</button></div>
@@ -745,7 +784,7 @@ function prodPage(k){const g=G[k],sz=SZ[g.t];const mates=SLOTS.filter(s=>s!==g.t
    <details><summary>Grąžinimas</summary><p>Nenešiotą prekę su etiketėmis gali grąžinti per 14 dienų. Pinigus grąžiname per 5 darbo dienas.</p></details>
   </div></div></div></section>
  <section class="band grey"><div class="wrap"><div class="head"><div><h2>Derinasi su</h2><p style="margin-top:10px">Daiktai iš tos pačios kapsulės, sukurti vienas kitam.</p></div><a class="more" href="#level-up-edit">Visa kolekcija →</a></div>
-  <div class="shop">${mates.slice(0,3).map(m=>`<article class="prod"><a class="pl" href="#preke/${m}" aria-label="${G[m].n}"></a><div class="pimg"><img src="${gimg(m)}" alt="${G[m].n}" loading="lazy"></div><h3>${G[m].n}</h3><div class="pp"><b>${eur(G[m].eur)}</b><a class="btn sm" href="#preke/${m}">Peržiūrėti</a></div></article>`).join('')}</div></div></section>`}
+  <div class="shop">${mates.slice(0,3).map(m=>`<article class="prod"><a class="pl" href="#preke/${m}" aria-label="${G[m].n}"></a><div class="pimg"><img src="${gimg(m)}" alt="${G[m].n}" loading="lazy"></div><h3>${G[m].n}</h3><div class="pp"><b>${prc(G[m])}</b><a class="btn sm" href="#preke/${m}">Peržiūrėti</a></div></article>`).join('')}</div></div></section>`}
 function initProd(){const a=document.getElementById('padd');if(!a)return;let size='',q=1;const sz=document.getElementById('sizes'),qe=document.querySelector('#pq span');
  if(sz)sz.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{size=b.textContent;sz.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sz.classList.remove('err');document.getElementById('szerr').textContent=''}));
  document.querySelectorAll('[data-pd]').forEach(b=>b.addEventListener('click',()=>{q=Math.max(1,Math.min(9,q+ +b.dataset.pd));qe.textContent=q}));
