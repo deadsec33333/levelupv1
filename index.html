@@ -416,7 +416,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .qvb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}.qvb .btn{min-height:44px;background:#231815;color:#F5EFC6;border-color:#231815}.qvb .btn:hover{background:#4D0E12;border-color:#4D0E12;color:#F5EFC6}
 .qvl{font-size:13px;color:#4D0E12}
 .qvd{font-size:13px;color:#6b5f54;margin:12px 0 0;line-height:1.5}
-.imarq .was{color:#4a3b35}.imarq .offb{font-size:10px;padding:3px 5px}
+.imarq .was{color:#4a3b35}.imarq span.offb{color:#F5EFC6;font-size:12px;font-weight:600;letter-spacing:.02em;padding:4px 7px;opacity:1;transform:none}
 @media(max-width:560px){.qvc{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}.qvi{padding:8px}.qvi img{max-height:120px}.qvd{display:none}}
 
 /* reviews arrows */
@@ -430,8 +430,8 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .vx{position:relative;height:260vh;background:radial-gradient(120% 80% at 70% 20%,#3a2823 0%,#231815 60%);color:#F5EFC6}
 .vxs{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,32px);padding:80px 16px 24px;overflow:hidden;--p1:0;--p2:0;--p3:0}
 .vxk{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#e6dcb4;opacity:calc(1 - var(--p1) * 1.5)}
-.vxc{--w:min(520px,88vw,calc((100svh - 330px) * 1.05));position:relative;width:var(--w);height:calc(var(--w) / 2 * (1 + var(--p1)));perspective:1600px;flex-shrink:0}
-.vxm{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w) / 2);transform-style:preserve-3d;transform:rotateX(calc(8deg * (1 - var(--p1)))) rotateZ(calc(-2deg * (1 - var(--p1))))}
+.vxc{--w:min(520px,88vw,calc((100svh - 330px) * 1.05));position:relative;width:var(--w);height:var(--w);perspective:1600px;flex-shrink:0;margin-bottom:calc(var(--w) * -.25 * (1 - var(--p3)))}
+.vxm{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w) / 2);will-change:transform;translate:0 calc(var(--w) * -.25 * (1 - var(--p1)));transform-style:preserve-3d;transform:rotateX(calc(8deg * (1 - var(--p1)))) rotateZ(calc(-2deg * (1 - var(--p1))))}
 .vxin,.vxcov .f,.vxcov .bk{position:absolute;inset:0;background:linear-gradient(160deg,#fbf6ea,#efe6d2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#231815;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .vxin{gap:6px;padding:4% 8%;box-shadow:0 30px 60px -30px rgba(0,0,0,.85),inset 0 calc(30px * (1 - var(--p1))) 30px -20px rgba(35,24,21,.25)}
 .vxin>*{opacity:var(--p2);transform:translateY(calc(10px * (1 - var(--p2))))}
@@ -440,7 +440,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .vxin span:not(.k){font-size:clamp(10px,1.8vw,13px);color:#6b5f54}
 .vxin i{font-family:"Cormorant Garamond",serif;font-size:clamp(14px,2.4vw,20px);color:#4D0E12;margin-top:4px}
 .vxin em{position:absolute;bottom:8px;right:12px;font-style:normal;font-size:clamp(8px,1.4vw,10px);letter-spacing:.12em;color:#9a8c7c}
-.vxcov{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transform:rotateX(calc(178deg * var(--p1)))}
+.vxcov{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;will-change:transform;transform:rotateX(calc(178deg * var(--p1)))}
 .vxcov .f{gap:clamp(10px,2vw,18px)}
 .vxcov .f img{width:clamp(30px,6vw,52px);height:auto}
 .vxcov .f b{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:.32em;word-spacing:-.16em;margin-right:-.32em;font-size:clamp(20px,4.4vw,38px)}
@@ -929,10 +929,14 @@ let vxRaf=0;
 function initVx(){const sec=document.getElementById('vx');if(!sec)return;const st=sec.querySelector('.vxs');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.classList.add('done');return}
  const cl=(x)=>Math.max(0,Math.min(1,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const f=()=>{if(!document.body.contains(sec)){window.removeEventListener('scroll',on);return}const r=sec.getBoundingClientRect(),vh=innerHeight;const p=cl(-r.top/(r.height-vh));
-  const p1=ease(cl((p-.08)/.45)),p2=cl((p-.42)/.2),p3=cl((p-.6)/.22);
+ let cur=-1;
+ const tgt=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight;return cl(-r.top/(r.height-vh))};
+ const paint=p=>{const p1=ease(cl((p-.06)/.46)),p2=ease(cl((p-.4)/.22)),p3=ease(cl((p-.58)/.24));
   st.style.setProperty('--p1',p1.toFixed(4));st.style.setProperty('--p2',p2.toFixed(4));st.style.setProperty('--p3',p3.toFixed(4));st.classList.toggle('done',p3>.5)};
- const on=()=>{cancelAnimationFrame(vxRaf);vxRaf=requestAnimationFrame(f)};window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);f()}
+ let running=false;
+ const loop=()=>{if(!document.body.contains(sec)){running=false;return}const t=tgt();if(cur<0)cur=t;const d=t-cur;cur+=d*.09;if(Math.abs(d)<.0005){cur=t;paint(cur);running=false;return}paint(cur);vxRaf=requestAnimationFrame(loop)};
+ const on=()=>{if(!document.body.contains(sec)){window.removeEventListener('scroll',on);return}if(!running){running=true;vxRaf=requestAnimationFrame(loop)}};
+ window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);cur=tgt();paint(cur)}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function buy(k){const p=DG.find(x=>x.k===k);const box=document.createElement('div');box.className='modal';box.innerHTML=`<div class="mbox" role="dialog" aria-label="Pirkimas"><button class="x" aria-label="Uždaryti">×</button><h3>${p.n}</h3><p style="color:var(--soft)">${eur(p.eur)} · PDF</p>
   <form id="bf"><label>El. paštas, kur atsiųsti gidą<input id="bmail" type="email" required placeholder="vardas@pastas.lt"></label><button class="btn" type="submit">Apmokėti ${eur(p.eur)}</button></form><ol class="flow" id="flow"></ol><p class="sample">Demo: mokėjimas ir laiškas tik imituojami.</p></div>`;
