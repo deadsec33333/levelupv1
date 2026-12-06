@@ -253,11 +253,11 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .stage{position:relative;aspect-ratio:470/400;cursor:pointer}
 .slot{position:absolute}
 .s-out{left:1%;top:3%;width:31%;height:86%}.s-top{left:34%;top:1%;width:32%;height:40%}.s-bot{left:37%;top:43%;width:26%;height:56%}.s-bag{left:69%;top:5%;width:30%;height:34%}.s-shoe{left:69%;top:58%;width:30%;height:30%}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(35,24,21,.18));animation:pin .7s cubic-bezier(.22,.61,.36,1) both;will-change:opacity,transform}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(35,24,21,.18));animation:pin .45s cubic-bezier(.25,.8,.25,1) both;will-change:opacity,transform;backface-visibility:hidden}
 .s-bot img,.s-out img{object-position:center top}
-.slot img.out{animation:pout .7s cubic-bezier(.22,.61,.36,1) both}
-@keyframes pin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@keyframes pout{from{opacity:1}to{opacity:0;transform:scale(1.02)}}
+.slot img.out{animation:pout .4s ease both}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pout{from{opacity:1}to{opacity:0;transform:translateY(-4px)}}
 .capbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
 .capn{font-size:14px;color:#6b5f54}
 .capn b{color:#4D0E12;font-weight:500}
@@ -266,7 +266,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px;border-top:1px solid #e2d6c4;padding-top:10px}
 .strip button{background:none;border:0;border-bottom:2px solid transparent;padding:2px 2px 4px;cursor:pointer;opacity:.35;transition:opacity .3s,border-color .3s,transform .3s}
 .strip button:hover{opacity:.8;transform:translateY(-2px)}
-.strip button.on{opacity:1;border-color:#4D0E12}
+.strip button.on{opacity:1;border-color:transparent}.strip button.anchor{border-color:#4D0E12}
 .strip img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .pimg img{width:100%;height:220px;object-fit:contain;display:block}
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -394,7 +394,7 @@ const comboNo=o=>{let n=0;SLOTS.forEach(s=>{n=n*OPTS[s].length+OPTS[s].indexOf(o
 const inCombos=k=>NCOMBO/OPTS[G[k].t].length;
 const capsule=id=>`<div class="cap" id="${id}">
   <div class="stage" aria-label="Tų pačių drabužių deriniai">${SLOTS.map(s=>`<div class="slot s-${s}" data-slot="${s}"></div>`).join('')}</div>
-  <div class="capbar"><span class="capn">Derinys <b class="capi">1</b> iš ${NCOMBO.toLocaleString('lt-LT')}</span><button class="mix" type="button">Sumaišyk ↻</button></div>
+  <div class="capbar"><span class="capn"></span><button class="mix" type="button">Kita apačia →</button></div>
   <div class="strip">${Object.keys(G).map(k=>`<button type="button" data-g="${k}" title="${G[k].n}" aria-label="${G[k].n}"><img src="${gimg(k)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
 let capTimer=0,capHold=0;
 let imqRaf=0;
@@ -419,25 +419,28 @@ function startImarq(){cancelAnimationFrame(imqRaf);const el=document.querySelect
  imqRaf=requestAnimationFrame(tick)}
 function startCap(){clearInterval(capTimer);const el=document.querySelector('.cap');if(!el)return;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur={},paused=false;const pick=a=>a[Math.floor(Math.random()*a.length)];
+  let cur={},paused=false;
+  const B=OPTS.bot,T=OPTS.top,O=OPTS.out,SH=OPTS.shoe,BG=OPTS.bag;
+  let bi=0,ti=0;
+  const look=()=>({bot:B[bi],top:T[ti],out:O[bi%O.length],shoe:SH[bi%SH.length],bag:BG[bi%BG.length]});
+  const lab=el.querySelector('.capn');
   const set=o=>{let d=0;SLOTS.forEach(s=>{if(cur[s]===o[s])return;const slot=el.querySelector(`[data-slot="${s}"]`);
-      slot.querySelectorAll('img:not(.out)').forEach(i=>{i.style.animationDelay=(d*90)+'ms';i.classList.add('out');setTimeout(()=>i.remove(),900)});
-      if(o[s]){const i=new Image();i.src=gimg(o[s]);i.alt=G[o[s]].n;i.style.animationDelay=(d*90)+'ms';const add=()=>slot.appendChild(i);(i.decode?i.decode().then(add,add):add());d++}});
+      slot.querySelectorAll('img:not(.out)').forEach(i=>{i.style.animationDelay=(d*50)+'ms';i.classList.add('out');setTimeout(()=>i.remove(),600)});
+      if(o[s]){const i=new Image();i.src=gimg(o[s]);i.alt=G[o[s]].n;i.style.animationDelay=(d*50)+'ms';const add=()=>slot.appendChild(i);(i.decode?i.decode().then(add,add):add());d++}});
     cur={...o};const used=SLOTS.map(s=>o[s]);
-    el.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',used.includes(b.dataset.g)));
-    el.querySelector('.capi').textContent=comboNo(o).toLocaleString('lt-LT')};
-  const next=(fix)=>{const o={...cur};const ks=SLOTS.filter(s=>s!==fix);
-    const n=Object.keys(cur).length?1+Math.floor(Math.random()*2):5;
-    ks.sort(()=>Math.random()-.5).slice(0,n).forEach(s=>{let v;do{v=pick(OPTS[s])}while(v===o[s]&&OPTS[s].length>1);o[s]=v});
-    if(!Object.keys(cur).length)SLOTS.forEach(s=>{if(o[s]===undefined)o[s]=pick(OPTS[s])});return o};
-  set({out:'trench',top:'blouse',bot:'jeans',bag:'tote',shoe:'loafers'});
+    el.querySelectorAll('[data-g]').forEach(b=>{b.classList.toggle('on',used.includes(b.dataset.g));b.classList.toggle('anchor',b.dataset.g===o.bot)});
+    lab.innerHTML=`<b>${G[o.bot].n}</b> · derinys ${ti+1} iš ${T.length}`};
+  const step=()=>{ti++;if(ti>=T.length){ti=0;bi=(bi+1)%B.length}set(look())};
+  set(look());
   const hold=ms=>{paused=true;clearTimeout(capHold);capHold=setTimeout(()=>paused=false,ms)};
-  el.querySelector('.mix').addEventListener('click',()=>{set(next());hold(3000)});
-  el.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.g,s=G[k].t;const o=next(s);o[s]=k;set(o);hold(4000)}));
+  el.querySelector('.mix').addEventListener('click',()=>{ti=0;bi=(bi+1)%B.length;set(look());hold(1500)});
+  el.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.g,s=G[k].t;
+    if(s==='bot'){bi=B.indexOf(k);ti=0}else if(s==='top'){ti=T.indexOf(k)}
+    const o=look();if(s!=='bot'&&s!=='top')o[s]=k;set(o);hold(2500)}));
   const st=el.querySelector('.stage');st.addEventListener('mouseenter',()=>paused=true);st.addEventListener('mouseleave',()=>paused=false);
-  st.addEventListener('click',()=>{set(next());hold(3000)});
+  st.addEventListener('click',()=>{step();hold(1500)});
   Object.keys(G).forEach(k=>{const i=new Image();i.src=gimg(k)});
-  if(!rm)capTimer=setInterval(()=>{if(!paused&&document.body.contains(el))set(next())},950)}
+  if(!rm)capTimer=setInterval(()=>{if(!paused&&document.body.contains(el))step()},720)}
 
 /* ---------- digital products ---------- */
 const DG=[
