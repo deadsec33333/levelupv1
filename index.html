@@ -120,7 +120,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .gbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border:1px solid #A5BCD6;color:#F5EFC6;text-decoration:none;font-family:"Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 .gbtn:hover{background:#A5BCD6;color:#111}
 .down{position:absolute;left:max(4vw,16px);bottom:28px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(165,188,214,.9);color:#231815;display:grid;place-items:center;cursor:pointer;z-index:1;font-size:20px}
-.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:flex;gap:10px}.vcont a{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(245,239,198,.6);border-radius:50%;color:#F5EFC6;transition:background .2s,color .2s}.vcont a:hover{background:#F5EFC6;color:#231815}
+.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:flex;gap:10px}.vcont a{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid rgba(245,239,198,.6);border-radius:50%;color:#F5EFC6;transition:background .2s,color .2s,border-color .2s}.vcont a:hover,.vcont a:focus-visible{background:#F5EFC6;color:#231815;border-color:#A5BCD6}
 .vcont a{text-decoration:none}
 .side{display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 .vtext{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:#e6dcb4;white-space:nowrap;align-self:start}
