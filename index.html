@@ -120,7 +120,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .gbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border:1px solid #A5BCD6;color:#F5EFC6;text-decoration:none;font-family:"Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 .gbtn:hover{background:#A5BCD6;color:#111}
 .down{position:absolute;left:max(4vw,16px);bottom:28px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(165,188,214,.9);color:#231815;display:grid;place-items:center;cursor:pointer;z-index:1;font-size:20px}
-.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:grid;gap:2px;text-align:right;font-family:"Playfair Display",serif;font-style:italic;font-size:15px}
+.vcont{position:absolute;right:max(4vw,16px);bottom:28px;z-index:1;display:flex;gap:10px}.vcont a{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(245,239,198,.6);border-radius:50%;color:#F5EFC6;transition:background .2s,color .2s}.vcont a:hover{background:#F5EFC6;color:#231815}
 .vcont a{text-decoration:none}
 .side{display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 .vtext{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:#e6dcb4;white-space:nowrap;align-self:start}
@@ -393,7 +393,7 @@ const P={
  <section class="vhero"><video autoplay muted loop playsinline poster="img/hero-poster.webp"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="vin"><img src="img/logo.svg" alt="" class="crest"><h1>LEVEL UP</h1><hr><p>Tavo stiliaus ir įvaizdžio sprendimas</p><a class="gbtn" href="#konsultacijos">Paslaugos</a></div>
   <button class="down" id="down" aria-label="Žemyn">↓</button>
-  <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/">Instagram</a><a href="mailto:info@levelup.lt">El. paštas</a><span>+370 643 40908</span></div>
+  <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:info@levelup.lt" aria-label="El. paštas" title="El. paštas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="tel:+37064340908" aria-label="Skambinti +370 643 40908" title="+370 643 40908"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></a></div>
  </section>
  <nav class="cats" id="kas-yra" aria-label="Pagrindinės kategorijos">${CATS.map(([k,a,b])=>`<a href="#${k}"><b>${a}</b><span>${b}</span></a>`).join('')}</nav>
  <section class="band white"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
