@@ -396,8 +396,12 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .was{color:#8a7d70;font-size:.72em;margin-right:4px}.offb{display:inline-block;background:#4D0E12;color:#F5EFC6;font:500 12px/1 Jost,sans-serif;padding:4px 7px;vertical-align:middle;margin-left:4px}
 .qvn{font-size:13px;color:#4D0E12;margin:6px 0 0}
 .qvz{margin-top:14px}.qvz>span{font-size:12px;color:#8a7d70;letter-spacing:.06em}.qvz div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.qvz b{font:500 13px Jost,sans-serif;min-width:36px;height:32px;padding:0 8px;border:1px solid #d9ccb8;display:grid;place-items:center}
-.qvz b.so{color:#b9ad9f;text-decoration:line-through;border-style:dashed}
+.qvz b,.qvz button{font:500 13px Jost,sans-serif;min-width:38px;height:34px;padding:0 8px;border:1px solid #d9ccb8;display:grid;place-items:center;background:none;color:#231815}
+.qvz button{cursor:pointer;transition:all .2s}.qvz button:hover{border-color:#231815}.qvz button.on{background:#231815;color:#F5EFC6;border-color:#231815}
+.qvz button.so{color:#b9ad9f;text-decoration:line-through;border-style:dashed;cursor:not-allowed}
+.qverr{color:#a3333b;font-size:12px;margin-top:6px;min-height:0}
+.qvb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}.qvb .btn{min-height:44px;background:#231815;color:#F5EFC6;border-color:#231815}.qvb .btn:hover{background:#4D0E12;border-color:#4D0E12;color:#F5EFC6}
+.qvl{font-size:13px;color:#4D0E12}
 .qvd{font-size:13px;color:#6b5f54;margin:12px 0 0;line-height:1.5}
 .imarq .was{color:#4a3b35}.imarq .offb{font-size:10px;padding:3px 5px}
 @media(max-width:560px){.qvc{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}.qvi{padding:8px}.qvi img{max-height:120px}.qvd{display:none}}
@@ -503,9 +507,9 @@ const capsule=id=>`<div class="cap" id="${id}">
 function qvHTML(k){const g=G[k],sz=SZ[g.t];return `<div class="qvc" role="dialog" aria-label="${g.n}"><button class="x" type="button" aria-label="Uždaryti">×</button>
  <div class="qvi"><img src="${gimg(k)}" alt="${g.n}">${g.old?`<span class="qvs">−${off(g)}%</span>`:''}</div>
  <div class="qvt"><small>${TNAME[g.t]}</small><h4>${g.n}</h4><div class="qvp">${prc(g)}</div>${g.old?`<p class="qvn">Sutaupai ${eur(g.old-g.eur)}</p>`:''}
- <div class="qvz"><span>${sz?'Dydžiai':'Dydis'}</span><div>${sz?sz.map(z=>`<b class="${soldOut(k,z)?'so':''}" title="${soldOut(k,z)?'Išparduota':'Yra'}">${z}</b>`).join(''):'<b>Vienas dydis</b>'}</div></div>
+ <div class="qvz"><span>${sz?'Dydžiai':'Dydis'}</span><div>${sz?sz.map(z=>`<button type="button" class="${soldOut(k,z)?'so':''}" ${soldOut(k,z)?'disabled title="Išparduota"':''}>${z}</button>`).join(''):'<b>Vienas dydis</b>'}</div><div class="szerr qverr"></div></div>
  <p class="qvn">${lowStock(k)?'Liko vos keli vienetai':'Yra sandėlyje · išsiunčiame per 1–2 d. d.'}</p>
- <p class="qvd">${TXT[g.t]}</p></div></div>`}
+ <div class="qvb"><button class="btn qvadd" type="button">Į krepšelį</button><a class="qvl" href="#preke/${k}">Plačiau apie prekę →</a></div></div></div>`}
 let capTimer=0,capHold=0;
 let imqRaf=0;
 function startImarq(){cancelAnimationFrame(imqRaf);const el=document.querySelector('.imarq');if(!el)return;
@@ -545,7 +549,9 @@ function startCap(){clearInterval(capTimer);const el=document.querySelector('.ca
   const hold=ms=>{paused=true;clearTimeout(capHold);capHold=setTimeout(()=>{if(!qvOpen)paused=false},ms)};
   el.querySelector('.mix').addEventListener('click',()=>{ti=0;bi=(bi+1)%B.length;set(look());hold(1500)});
   const qv=el.querySelector('.qv');let qvOpen=false;
-  const showQ=k=>{qv.innerHTML=qvHTML(k);qv.hidden=false;requestAnimationFrame(()=>qv.classList.add('on'));qvOpen=true;paused=true;clearTimeout(capHold);qv.querySelector('.x').addEventListener('click',e=>{e.stopPropagation();hideQ()})};
+  const showQ=k=>{qv.innerHTML=qvHTML(k);qv.hidden=false;requestAnimationFrame(()=>qv.classList.add('on'));qvOpen=true;paused=true;clearTimeout(capHold);qv.querySelector('.x').addEventListener('click',e=>{e.stopPropagation();hideQ()});
+    let size='';const zs=qv.querySelectorAll('.qvz button');zs.forEach(b=>b.addEventListener('click',()=>{size=b.textContent;zs.forEach(x=>x.classList.toggle('on',x===b));qv.querySelector('.qverr').textContent=''}));
+    qv.querySelector('.qvadd').addEventListener('click',()=>{if(zs.length&&!size){qv.querySelector('.qverr').textContent='Pasirink dydį';return}hideQ();cartAdd('g:'+k,size,1)})};
   const hideQ=()=>{qv.classList.remove('on');qvOpen=false;setTimeout(()=>{if(!qvOpen)qv.hidden=true},300);hold(1200)};
   qv.addEventListener('click',e=>{if(e.target===qv)hideQ()});
   el.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>showQ(b.dataset.g)));
