@@ -574,13 +574,13 @@ const P={
    <div class="row"><a class="btn fbtn" href="#apie">Apie mane</a><a class="fl" href="#registracija">Registruotis konsultacijai →</a></div>
   </div>
  </div></section>
- ${imarq()}
  <section class="band grey"><div class="wrap">
   <div class="tabs" role="tablist"><button class="tab on" data-tab="m">Moterims</button><button class="tab" data-tab="v">Vyrams</button></div>
   <div id="tab-m"><div class="head"><div><h2>Individualios konsultacijos</h2><p style="margin-top:10px">Pasirink, kuri atitinka tavo poreikius geriausiai.</p></div><a class="more" href="#konsultacijos">Visos konsultacijos →</a></div>${indCards()}</div>
   <div id="tab-v" hidden><div class="head"><div><h2>Konsultacijos vyrams</h2><p style="margin-top:10px">Tos pačios paslaugos, pritaikytos vyrų garderobui.</p></div></div>
    <div class="list">${[["Įvaizdžio formavimas vyrams","Harmoningas įvaizdis: braižas, drabužiai, kirpimas ir kitos detalės."],["Stiliaus formavimas vyrams","Aprangos stilius, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Spintos revizija vyrams","Spintos sutvarkymas, nauji deriniai ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([a,b])=>`<a href="#vyrams"><h3>${a}</h3><p>${b}</p><span class="more">Plačiau →</span></a>`).join('')}</div></div>
  </div></section>
+ ${imarq()}
  ${packs()}
  ${editBanner()}
  ${marq()}
