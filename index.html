@@ -245,7 +245,8 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .vin>*{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}.vin>*:nth-child(2){animation-delay:.15s}.vin>*:nth-child(3){animation-delay:.3s}.vin>*:nth-child(4){animation-delay:.45s}.vin>*:nth-child(5){animation-delay:.6s}.vcont{animation:up 1.1s .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
 .vhero video{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
-.card,.pkc,.dgc,.prod,.rev,.cats a{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background .3s,border-color .3s}
+.card,.pkc,.dgc,.prod,.rev,.cats a{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background .3s,border-color .3s,filter .5s ease}
+@media(hover:hover){.six .card,.pk .pkc{filter:brightness(.62) saturate(.85)}.six .card:hover,.six .card:focus-visible,.pk .pkc:hover,.pk .pkc:focus-within{filter:none}.six .card:hover{border-color:rgba(245,239,198,.55)}}
 .card:hover,.pkc:hover,.dgc:hover,.prod:hover,.cats a:hover{transform:translateY(-5px);box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}.pkc:hover{box-shadow:0 30px 50px -26px rgba(77,14,18,.9)}
 .btn,.gbtn,a{transition:background .3s,color .3s,border-color .3s}
 @media(prefers-reduced-motion:reduce){.rv.rv{opacity:1;transform:none;transition:none}#app.pg,.vin>*,.vcont,.vhero video{animation:none}.card:hover,.pkc:hover,.dgc:hover,.prod:hover,.cats a:hover{transform:none}}
