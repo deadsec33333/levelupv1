@@ -136,10 +136,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .tab{font:inherit;font-size:15px;letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;min-height:46px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .benefits.light li{border-color:var(--line)}
-.revs{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.rev{flex:0 0 min(420px,85%);scroll-snap-align:start;margin:0;background:var(--paper);border:1px solid var(--line);padding:28px}
-.rev blockquote{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.4}
-.rev figcaption{color:#e6dcb4;font-size:15px}
+.revs{overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;margin:0 -4px;padding:8px 4px 14px}.revs::-webkit-scrollbar{display:none}.revs.drag{cursor:grabbing;user-select:none}.revs.drag a{pointer-events:none}
+.revt{display:flex;gap:20px;width:max-content}
+.rev{flex:0 0 auto;width:min(360px,78vw);margin:0;background:rgba(245,239,198,.04);border:1px solid var(--line);padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}.rev:hover{transform:translateY(-4px);border-color:rgba(245,239,198,.5);background:rgba(245,239,198,.07)}
+.rev .st{color:#A5BCD6;letter-spacing:.18em;font-size:13px}.rev>b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:26px;line-height:1.12;color:#F5EFC6}
+.stars5{color:#A5BCD6;letter-spacing:.2em;font-size:18px;text-align:right}.stars5 span{display:block;letter-spacing:.02em;font-size:13px;color:#d6cfae;margin-top:4px}
+.rev blockquote{margin:0;font-size:14px;line-height:1.55;color:#d6cfae;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:all .4s}.rev:hover blockquote{-webkit-line-clamp:12}
+.rev figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:#F5EFC6}.rev figcaption i{width:36px;height:36px;border-radius:50%;background:#4D0E12;color:#F5EFC6;display:grid;place-items:center;font:500 12px Jost,sans-serif;font-style:normal;letter-spacing:.04em;flex-shrink:0}.rev figcaption small{display:block;color:#d6cfae;font-size:12px}
 .sm{min-height:44px;padding:0 16px}
 @media(max-width:720px){.side{grid-template-columns:minmax(0,1fr)}.vtext{display:none}.vcont{display:none}}
 .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;padding:14px clamp(14px,2vw,24px);background:#231815;border-bottom:1px solid rgba(245,239,198,.18)}
@@ -231,7 +234,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .burgh .btn.ghost{background:transparent;color:#F5EFC6;border-color:#F5EFC6}
 @media(max-width:1100px){nav#nav{display:none}.menu{display:inline-flex;align-items:center}nav#nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}.cats{grid-template-columns:repeat(6,minmax(0,1fr))}.cats a{grid-column:span 2}.cats a:nth-child(n+4){grid-column:span 3}.pk,.six,.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.editg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats a,.cats a:nth-child(n+4){grid-column:span 1}.cats a:last-child{grid-column:span 2}.cats a{padding:18px 16px;min-height:90px}.cats{gap:8px;padding:10px}.cats b{font-size:20px}.pk,.six,.shop{grid-template-columns:minmax(0,1fr)}.evc{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--deep);color:#d6cfae;font-size:15px}
+footer{background:#4D0E12;color:#e6dcb4;font-size:15px;position:relative;margin-top:0}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,239,198,.6),transparent)}
+.ftop{border-bottom:1px solid rgba(245,239,198,.18);padding:64px 0 48px;text-align:center}
+.ftop .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.fbrand{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;color:#F5EFC6}
+.fbrand img{width:64px;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.fbrand:hover img{transform:translateY(-4px) rotate(-3deg)}
+.fbrand b{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:.32em;word-spacing:-.16em;margin-right:-.32em}
+.fbrand span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px;color:#e6dcb4}
+.fsoc{display:flex;gap:12px}.fsoc a{width:46px;height:46px;border:1px solid rgba(245,239,198,.45);border-radius:50%;display:grid;place-items:center;color:#F5EFC6;transition:all .3s}.fsoc a:hover{background:#A5BCD6;border-color:#A5BCD6;color:#231815;transform:translateY(-3px)}.fsoc svg{width:20px;height:20px}
+footer .btn.fcta{background:#F5EFC6;color:#4D0E12;border-color:#F5EFC6}footer .btn.fcta:hover{background:#A5BCD6;border-color:#A5BCD6;color:#231815}
+.ftopb{margin-top:14px;background:none;border:1px solid rgba(245,239,198,.4);color:#F5EFC6;font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;transition:all .3s}.ftopb:hover{background:#F5EFC6;color:#4D0E12}
 footer .grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px}
 footer h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;color:#F5EFC6;margin:0 0 12px}
 footer a{display:block;text-decoration:none;padding:3px 0}
@@ -405,6 +418,43 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .qvd{font-size:13px;color:#6b5f54;margin:12px 0 0;line-height:1.5}
 .imarq .was{color:#4a3b35}.imarq .offb{font-size:10px;padding:3px 5px}
 @media(max-width:560px){.qvc{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}.qvi{padding:8px}.qvi img{max-height:120px}.qvd{display:none}}
+
+/* reviews arrows */
+.revw{position:relative}
+.rva{position:absolute;top:50%;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid rgba(245,239,198,.4);background:rgba(35,24,21,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F5EFC6;display:grid;place-items:center;cursor:pointer;transform:translateY(-50%);transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.rva svg{width:22px;height:22px}.rva:hover{background:#A5BCD6;border-color:#A5BCD6;color:#231815}
+.rva.l{left:-26px}.rva.r{right:-26px}.rva[disabled]{opacity:0;pointer-events:none}
+@media(max-width:1200px){.rva.l{left:6px}.rva.r{right:6px}}
+@media(max-width:600px){.rva{width:44px;height:44px}}
+/* gift voucher scroll reveal */
+.vx{position:relative;height:260vh;background:radial-gradient(120% 80% at 70% 20%,#3a2823 0%,#231815 60%);color:#F5EFC6}
+.vxs{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,32px);padding:80px 16px 24px;overflow:hidden;--p1:0;--p2:0;--p3:0}
+.vxk{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#e6dcb4;opacity:calc(1 - var(--p1) * 1.5)}
+.vxc{--w:min(520px,88vw,calc((100svh - 330px) * 1.05));position:relative;width:var(--w);height:calc(var(--w) / 2 * (1 + var(--p1)));perspective:1600px;flex-shrink:0}
+.vxm{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w) / 2);transform-style:preserve-3d;transform:rotateX(calc(8deg * (1 - var(--p1)))) rotateZ(calc(-2deg * (1 - var(--p1))))}
+.vxin,.vxcov .f,.vxcov .bk{position:absolute;inset:0;background:linear-gradient(160deg,#fbf6ea,#efe6d2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#231815;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.vxin{gap:6px;padding:4% 8%;box-shadow:0 30px 60px -30px rgba(0,0,0,.85),inset 0 calc(30px * (1 - var(--p1))) 30px -20px rgba(35,24,21,.25)}
+.vxin>*{opacity:var(--p2);transform:translateY(calc(10px * (1 - var(--p2))))}
+.vxin .k{font-size:clamp(9px,1.6vw,11px);letter-spacing:.3em;text-transform:uppercase;color:#4D0E12}
+.vxin b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(22px,4.4vw,38px);line-height:1}
+.vxin span:not(.k){font-size:clamp(10px,1.8vw,13px);color:#6b5f54}
+.vxin i{font-family:"Cormorant Garamond",serif;font-size:clamp(14px,2.4vw,20px);color:#4D0E12;margin-top:4px}
+.vxin em{position:absolute;bottom:8px;right:12px;font-style:normal;font-size:clamp(8px,1.4vw,10px);letter-spacing:.12em;color:#9a8c7c}
+.vxcov{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transform:rotateX(calc(178deg * var(--p1)))}
+.vxcov .f{gap:clamp(10px,2vw,18px)}
+.vxcov .f img{width:clamp(30px,6vw,52px);height:auto}
+.vxcov .f b{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:.32em;word-spacing:-.16em;margin-right:-.32em;font-size:clamp(20px,4.4vw,38px)}
+.vxcov .bk{transform:rotateX(180deg);background:linear-gradient(20deg,#f3ead6,#e7dcc4);gap:10px;padding:6%}
+.vxcov .bk img{width:clamp(20px,4vw,30px);opacity:.8}
+.vxcov .bk q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(15px,2.8vw,24px);color:#4D0E12;quotes:"„" "“"}
+.vxt{max-width:560px;text-align:center;opacity:var(--p3);transform:translateY(calc(24px * (1 - var(--p3))));pointer-events:none}
+.vxs.done .vxt{pointer-events:auto}
+.vxt h2{font-size:clamp(30px,4vw,46px)}.vxt p{margin:10px auto 0;color:#e6dcb4;font-size:16px}.vxt .row{justify-content:center;margin-top:18px}
+.vxt .btn{background:#F5EFC6;color:#231815;border-color:#F5EFC6}.vxt .btn:hover{background:#A5BCD6;border-color:#A5BCD6}.vxt .btn.ghost{background:transparent;color:#F5EFC6;border-color:#F5EFC6}.vxt .btn.ghost:hover{background:#F5EFC6;color:#231815}
+.vxh{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e6dcb4;opacity:calc(.8 - var(--p1));animation:vxb 2s ease-in-out infinite}
+@keyframes vxb{50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.vx{height:auto}.vxs{position:static;height:auto;padding:80px 16px;--p1:1!important;--p2:1!important;--p3:1!important}.vxs .vxt{pointer-events:auto}.vxh{display:none}}
+@media(max-width:600px){.stars5{display:none}}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -419,14 +469,18 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 </div></header>
 <div class="drw" id="drw" aria-hidden="true"><div class="sh"></div><aside class="pn" role="dialog" aria-label="Krepšelis"><div class="pnh"><h3>Krepšelis</h3><button class="x" type="button" aria-label="Uždaryti">×</button></div><div class="pnb" id="drwb"></div><div class="pnf" id="drwf"></div></aside></div>
 <main id="app"></main>
-<footer><div class="wrap">
+<footer><div class="ftop"><div class="wrap">
+  <a class="fbrand" href="#pradzia" aria-label="LEVEL UP pradžia"><img src="img/logo.svg" alt=""><b>LEVEL UP</b><span>Tavo stiliaus ir įvaizdžio sprendimas</span></a>
+  <div class="fsoc"><a href="https://www.instagram.com/auguste_bruze/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a href="mailto:info@levelup.lt" aria-label="El. paštas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></a><a href="tel:+37064340908" aria-label="Telefonas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a></div>
+  <a class="btn fcta" href="#registracija">Registruotis konsultacijai</a>
+ </div></div><div class="wrap">
   <div class="grid">
-    <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos. Įkūrėja Augustė Beatričė.</p></div>
+    <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos Klaipėdoje ir nuotoliu. Įkūrėja Augustė Beatričė.</p><button class="ftopb" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Į viršų ↑</button></div>
     <div><h4>Konsultacijos</h4><a href="#spalvine-analize">Spalvinė analizė</a><a href="#figuros-tipo-analize">Figūros tipo analizė</a><a href="#asmeninis-apsipirkimas">Asmeninis apsipirkimas</a><a href="#spintos-revizija">Spintos revizija</a><a href="#ivaizdzio-krypties-nustatymas">Įvaizdžio kryptis</a><a href="#privati-konsultacija">Privati konsultacija</a></div>
     <div><h4>Parduotuvė</h4><a href="#level-up-edit">Level Up Edit</a><a href="#stiliaus-gidai">Stiliaus gidai</a><a href="#online-mokymai">Online mokymai</a><a href="#renginiai">Renginiai</a><a href="#dovanu-kuponas">Dovanų kuponas</a></div>
     <div><h4>Informacija</h4><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#kontaktai">Kontaktai</a><a href="#privatumo-politika">Privatumo politika</a><a href="#taisykles">Taisyklės ir sąlygos</a><a href="https://www.instagram.com/auguste_bruze/">Instagram</a></div>
   </div>
-  <div class="legal"><span>© 2026 LEVEL UP · Augustė Beatričė Bučytė, IV pažymėjimo Nr. 1077566, Vėluvos g. 47, Klaipėda · info@levelup.lt · +370 643 40908</span><span>Kiekviena paslauga turi vieną puslapį ir aiškų adresą</span></div>
+  <div class="legal"><span>© 2026 LEVEL UP · Augustė Beatričė Bučytė, IV pažymėjimo Nr. 1077566, Vėluvos g. 47, Klaipėda · info@levelup.lt · +370 643 40908</span><span>Sukurta su meile stiliui</span></div>
 </div></footer>
 <div class="toast" id="toast" hidden></div>
 
@@ -580,6 +634,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const crumb=(...a)=>`<div class="crumb"><a href="#pradzia">Pradžia</a>${a.map(x=>' / '+x).join('')}</div>`;
 const sample=t=>`<p class="sample">${t}</p>`;
 const cta=(t="Pasiruošusi pokyčiams?",p="Parašyk man ir pradėkime jau šiandien.")=>`<section class="band dark"><div class="wrap head" style="margin:0 auto"><div><h2>${t}</h2><p style="margin-top:12px">${p}</p></div><div class="row" style="margin:0"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div></section>`;
+const RHL=[["Dabar iš tiesų žinau, kas man tinka, o kas ne",""],["Rezultatai pranoko lūkesčius","Stiliaus formavimas"],["Jaučiuosi taip, lyg galėčiau nuversti kalnus!","Įvaizdžio formavimas"],["Atradau naujų būdų derinti pabodusius drabužius","Spintos revizija online"],["Mano skonį paverčia stilingais deriniais",""],["Profesionali, išmananti ir mylinti savo darbą",""],["Tikras pasitikėjimo savimi postūmis!","Garderobo pokytis"],["Geriausias pasirinkimas įvaizdžio formavimui!",""]];
 const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
 const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" decoding="async"><span>${G[k].n}</span><em>${prc(G[k])}</em></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
 const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
@@ -637,13 +692,20 @@ const P={
   <h2 style="margin-bottom:28px">Įvaizdis tau padės pasiekti</h2>
   <ul class="benefits light">${["pasitikėjimą savimi","norimą statusą","harmoningą išvaizdą","patikimumą, pagarbą ir pasitikėjimą","profesinę sėkmę","geresnius tarpusavio santykius","naujas galimybes"].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
  ${marq()}
- <section class="band white"><div class="wrap gift">
-  <figure class="vphoto"><img src="img/voucher.webp" alt="LEVEL UP dovanų kuponas: kreminė kortelė su auksiniu logotipu" loading="lazy"></figure>
-  <div><h2>Dovanų kuponas</h2><p style="margin-top:16px">Žmonėms, kuriuos mylite, dovanokite pasitikėjimą savimi ir žinias. Dovana, kuri palieka ilgalaikį rezultatą.</p><div class="row"><a class="btn" href="#dovanu-kuponas">Pirkti kuponą</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div>
+ <section class="vx" id="vx" aria-label="Dovanų kuponas"><div class="vxs">
+  <div class="vxk">Dovanų kuponas</div>
+  <div class="vxc" aria-hidden="true"><div class="vxm">
+   <div class="vxin"><span class="k">Dovanų kuponas</span><b>Tavo stiliaus pokyčiams</b><span>Bet kuriai konsultacijai ar paketui · galioja 12 mėn.</span><i>Augustė Beatričė</i><em>Nr. LU-2026-0001</em></div>
+   <div class="vxcov"><div class="f"><img src="img/logo.svg" alt=""><b>LEVEL UP</b></div><div class="bk"><img src="img/logo.svg" alt=""><q>Dovana, kuri palieka ilgalaikį rezultatą</q></div></div>
+  </div></div>
+  <div class="vxt"><h2>Dovanok pasitikėjimą savimi</h2><p>Žmonėms, kuriuos myli, padovanok žinias ir naują požiūrį į save. Kuponą gali panaudoti bet kuriai konsultacijai ar paketui.</p><div class="row"><a class="btn" href="#dovanu-kuponas">Pirkti kuponą</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div>
+  <div class="vxh">Slink žemyn ↓</div>
  </div></section>
  <section class="band grey"><div class="wrap">
-  <div class="head"><h2>Atsiliepimai</h2><div class="row" style="margin:0"><button class="btn ghost sm" data-rev="-1" aria-label="Ankstesnis">←</button><button class="btn ghost sm" data-rev="1" aria-label="Kitas">→</button></div></div>
-  <div class="revs" id="revs">${REV.map(([t,n])=>`<figure class="rev"><blockquote>„${t}“</blockquote><figcaption>${n}</figcaption></figure>`).join('')}</div>
+  <div class="head"><div><div class="kick">Atsiliepimai</div><h2 style="margin-top:8px">Ką sako klientės</h2></div><div class="stars5" aria-label="5 žvaigždutės">★★★★★<span>Tikros klienčių istorijos</span></div></div>
+  <div class="revw"><button class="rva l" type="button" data-rev="-1" aria-label="Ankstesnis atsiliepimas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="revs" id="revs"><div class="revt">${(REV.map(([t,n],i)=>`<figure class="rev"><span class="st">★★★★★</span><b>„${RHL[i][0]}“</b><blockquote>${t}</blockquote><figcaption><i>${n.split(' ').map(w=>w[0]).join('')}</i><span>${n}${RHL[i][1]?`<small>${RHL[i][1]}</small>`:''}</span></figcaption></figure>`).join('')).repeat(3)}</div></div>
+  <button class="rva r" type="button" data-rev="1" aria-label="Kitas atsiliepimas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div></section>`,
  konsultacijos:()=>`<section class="band"><div class="wrap">${crumb('Individualios konsultacijos')}
   <h1 style="margin-bottom:16px">Individualios konsultacijos</h1><p class="lead" style="margin-bottom:40px">Kiekviena konsultacija – atskiras žingsnis. Arba rinkis paketą ir sutaupyk.</p>
@@ -845,6 +907,32 @@ P.uzsakymas=()=>{const o=window.LAST;if(!o)return P.atsiskaitymas();
  <div class="sum" style="position:static;text-align:left;margin-top:32px">${o.lines.map((l,i)=>lineHTML(l,i,false)).join('')}<div class="grand"><span>Sumokėta</span><b>${eur2(o.T.t)}</b></div></div>
  <div class="row" style="justify-content:center;margin-top:28px"><a class="btn" href="#level-up-edit">Grįžti į parduotuvę</a><a class="btn ghost" href="#pradzia">Į pradžią</a></div>
  <p class="sample">Demo: tikroje svetainėje laiškai ir PDF išsiunčiami automatiškai.</p></div></div></section>`};
+
+let revRaf=0;
+function initRevs(){cancelAnimationFrame(revRaf);const r=document.getElementById('revs');if(!r)return;
+ const SP=matchMedia('(prefers-reduced-motion: reduce)').matches?0:38;let pos=0,last=0,hold=0,hover=false,dn=false,sx=0,sl=0,mv=0,anim=null;
+ const row=()=>r.scrollWidth/3;const wrap=()=>{const w=row();if(pos>=2*w)pos-=w;else if(pos<w*.5)pos+=w};
+ pos=row();r.scrollLeft=pos;const pause=ms=>{hold=performance.now()+ms};
+ const cw=()=>r.querySelector('.rev').offsetWidth+20;
+ document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const from=pos,to=pos+(+b.dataset.rev)*cw(),t0=performance.now();anim={from,to,t0};pause(3500)});
+ r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});r.addEventListener('pointerleave',()=>hover=false);
+ r.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();anim=null;pos+=d;wrap();r.scrollLeft=pos;pause(2500)},{passive:false});
+ r.addEventListener('touchstart',()=>{anim=null;pause(4000)},{passive:true});r.addEventListener('scroll',()=>{if(performance.now()<hold&&!anim){pos=r.scrollLeft;const w=row();if(pos>=2*w||pos<w*.5){wrap();r.scrollLeft=pos}}},{passive:true});
+ r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;anim=null;sx=e.clientX;sl=pos;mv=0});
+ window.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-sx;mv=Math.max(mv,Math.abs(d));if(mv>4){r.classList.add('drag');pos=sl-d;const w=row();if(pos>=2*w){pos-=w;sl-=w}else if(pos<w*.5){pos+=w;sl+=w}r.scrollLeft=pos;pause(2500)}});
+ window.addEventListener('pointerup',()=>{if(!dn)return;dn=false;setTimeout(()=>r.classList.remove('drag'),0)});
+ const tick=t=>{if(!document.body.contains(r))return;const dt=last?Math.min(t-last,60):0;last=t;
+  if(anim){const k=Math.min(1,(t-anim.t0)/600),e=1-Math.pow(1-k,3);pos=anim.from+(anim.to-anim.from)*e;if(k>=1){anim=null}const w=row();if(pos>=2*w){pos-=w;if(anim){anim.from-=w;anim.to-=w}}else if(pos<w*.5){pos+=w;if(anim){anim.from+=w;anim.to+=w}}r.scrollLeft=pos}
+  else if(!hover&&!dn&&t>hold&&SP){pos+=SP*dt/1000;wrap();r.scrollLeft=pos}
+  revRaf=requestAnimationFrame(tick)};revRaf=requestAnimationFrame(tick)}
+let vxRaf=0;
+function initVx(){const sec=document.getElementById('vx');if(!sec)return;const st=sec.querySelector('.vxs');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.classList.add('done');return}
+ const cl=(x)=>Math.max(0,Math.min(1,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const f=()=>{if(!document.body.contains(sec)){window.removeEventListener('scroll',on);return}const r=sec.getBoundingClientRect(),vh=innerHeight;const p=cl(-r.top/(r.height-vh));
+  const p1=ease(cl((p-.08)/.45)),p2=cl((p-.42)/.2),p3=cl((p-.6)/.22);
+  st.style.setProperty('--p1',p1.toFixed(4));st.style.setProperty('--p2',p2.toFixed(4));st.style.setProperty('--p3',p3.toFixed(4));st.classList.toggle('done',p3>.5)};
+ const on=()=>{cancelAnimationFrame(vxRaf);vxRaf=requestAnimationFrame(f)};window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);f()}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function buy(k){const p=DG.find(x=>x.k===k);const box=document.createElement('div');box.className='modal';box.innerHTML=`<div class="mbox" role="dialog" aria-label="Pirkimas"><button class="x" aria-label="Uždaryti">×</button><h3>${p.n}</h3><p style="color:var(--soft)">${eur(p.eur)} · PDF</p>
   <form id="bf"><label>El. paštas, kur atsiųsti gidą<input id="bmail" type="email" required placeholder="vardas@pastas.lt"></label><button class="btn" type="submit">Apmokėti ${eur(p.eur)}</button></form><ol class="flow" id="flow"></ol><p class="sample">Demo: mokėjimas ir laiškas tik imituojami.</p></div>`;
@@ -880,6 +968,7 @@ function render(){
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tab-m').hidden=b.dataset.tab!=='m';document.getElementById('tab-v').hidden=b.dataset.tab!=='v';}));
   document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#dgl .dgc').forEach(c=>c.hidden=!(b.dataset.f==='Visi'||c.dataset.c===b.dataset.f))}));
   document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById('revs');r.scrollBy({left:(+b.dataset.rev)*(r.firstElementChild.offsetWidth+20),behavior:'smooth'})}));
+  initRevs();initVx();
   const dn=document.getElementById('down');if(dn)dn.addEventListener('click',()=>document.getElementById('kas-yra').scrollIntoView({behavior:'smooth'}));
   const cf=document.getElementById('codef');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const c=document.getElementById('code').value.trim().toUpperCase(),m=document.getElementById('cmail').value,o=document.getElementById('codeok');o.innerHTML=c==='LEVELUP-DEMO'?`<p class="ok">Kodas tinka. Tavo kolorito gidas išsiųstas į ${esc(m)}. (Demo)</p>`:`<p class="ok">Toks kodas nerastas. Demo versijoje išbandyk <b>LEVELUP-DEMO</b>.</p>`});
   const g=document.getElementById('gf');
