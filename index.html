@@ -463,6 +463,17 @@ const P={
   <div class="vcont"><a href="https://www.instagram.com/auguste_bruze/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:info@levelup.lt" aria-label="El. paštas" title="El. paštas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="tel:+37064340908" aria-label="Skambinti +370 643 40908" title="+370 643 40908"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></a></div>
  </section>
  <nav class="cats" id="kas-yra" aria-label="Pagrindinės kategorijos">${CATS.map(([k,a,b])=>`<a href="#${k}"><b>${a}</b><span>${b}</span></a>`).join('')}</nav>
+ <section class="founder"><div class="wrap fgrid">
+  <figure class="fph"><img src="img/portrait.webp" alt="Augustė Beatričė, LEVEL UP įkūrėja" loading="lazy"></figure>
+  <div class="ftx">
+   <div class="fk">LEVEL UP įkūrėja</div>
+   <h2>Augustė Beatričė</h2>
+   <span class="frule"></span>
+   <p class="fab">LEVEL UP padeda susikurti ar pakeisti individualų stilių ir įvaizdį, suformuoti ar atnaujinti garderobą ir išmokti stiliaus kūrimo principų.</p>
+   <blockquote>„Įvaizdis yra harmonija, žaismė ir pasitikėjimas. Užtrukau suprasdama savo įvaizdį, o dabar atiduodu savo žinias, kad kiekvienas didžiuotųsi asmenybę atskleidžiančiu stiliumi bei įvaizdžiu.“</blockquote>
+   <div class="row"><a class="btn fbtn" href="#apie">Apie mane</a><a class="fl" href="#registracija">Registruotis konsultacijai →</a></div>
+  </div>
+ </div></section>
  ${marq()}
  <section class="band grey"><div class="wrap">
   <div class="tabs" role="tablist"><button class="tab on" data-tab="m">Moterims</button><button class="tab" data-tab="v">Vyrams</button></div>
@@ -476,17 +487,6 @@ const P={
  <section class="band white"><div class="wrap">
   <div class="head"><div><h2>Stiliaus gidai</h2><p style="margin-top:10px">Skaitmeniniai gidai PDF formatu. Apmoki ir iškart gauni į el. paštą.</p></div><a class="more" href="#stiliaus-gidai">Visi gidai →</a></div>
   <div class="dg">${DG.slice(0,3).map(dgCard).join('')}</div>
- </div></section>
- <section class="founder"><div class="wrap fgrid">
-  <figure class="fph"><img src="img/portrait.webp" alt="Augustė Beatričė, LEVEL UP įkūrėja" loading="lazy"></figure>
-  <div class="ftx">
-   <div class="fk">LEVEL UP įkūrėja</div>
-   <h2>Augustė Beatričė</h2>
-   <span class="frule"></span>
-   <p class="fab">LEVEL UP padeda susikurti ar pakeisti individualų stilių ir įvaizdį, suformuoti ar atnaujinti garderobą ir išmokti stiliaus kūrimo principų.</p>
-   <blockquote>„Įvaizdis yra harmonija, žaismė ir pasitikėjimas. Užtrukau suprasdama savo įvaizdį, o dabar atiduodu savo žinias, kad kiekvienas didžiuotųsi asmenybę atskleidžiančiu stiliumi bei įvaizdžiu.“</blockquote>
-   <div class="row"><a class="btn fbtn" href="#apie">Apie mane</a><a class="fl" href="#registracija">Registruotis konsultacijai →</a></div>
-  </div>
  </div></section>
  <section class="band grey"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
   <h2 style="margin-bottom:28px">Įvaizdis tau padės pasiekti</h2>
