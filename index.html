@@ -8,7 +8,7 @@
 <title>LEVEL UP demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed and elegant: a stylist's own studio
    IDEA a fashion lookbook / editorial magazine: big photos, serif titles, thin gold rules
@@ -479,6 +479,87 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .vxin .ft em{position:static}
 .vxin>.sm{margin-bottom:clamp(14px,3.4vw,26px)}
 @media(max-width:480px){.vxin .ln2{display:none}}
+
+/* guide picker */
+.vcount{font-size:13px;color:#e6dcb4;margin-top:6px}
+.modal .gp{max-width:640px;max-height:92vh;overflow:auto;padding:30px}
+.gpv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.gpv button{background:none;border:1px solid var(--line);color:var(--ink);font:inherit;padding:10px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .25s}
+.gpv button:hover{border-color:rgba(245,239,198,.6);transform:translateY(-2px)}.gpv button.on{border-color:#F5EFC6;background:rgba(245,239,198,.08);box-shadow:0 0 0 1px #F5EFC6 inset}
+.gpv b{font-weight:400;font-size:12.5px;line-height:1.25;text-align:center}
+.gc{width:100%;aspect-ratio:3/4;background:#4D0E12;display:grid;place-items:center;padding:12%;position:relative}.gc.fg{background:#231815;border:1px solid rgba(209,176,112,.35)}
+.gc .sw{display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:1;gap:3px}.gc .sw i{display:block;border-radius:50%}
+.gc svg{width:80%;height:auto}
+.gpf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.pz2{font:400 26px Jost,sans-serif}
+@media(max-width:560px){.gpv{grid-template-columns:repeat(3,minmax(0,1fr))}.modal .gp{padding:24px 18px}}
+/* studio */
+.studio{border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:stretch}
+.addr{margin-top:20px;display:grid;gap:4px}.addr b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px}.addr span{font-size:14px;color:#231815;background:#A5BCD6;justify-self:start;padding:4px 10px;letter-spacing:.02em}
+.vid{display:flex;align-items:center;gap:16px;margin-top:28px;border:1px dashed rgba(245,239,198,.35);padding:16px 18px}.vid .play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,239,198,.5);display:grid;place-items:center;font-size:14px;padding-left:3px;flex-shrink:0}.vid b{display:block;font-weight:500}.vid span{font-size:13px;color:var(--soft)}
+.map{min-height:360px;border:1px solid var(--line);overflow:hidden;background:#2e211d}.map iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:grayscale(.35) sepia(.25) brightness(.95)}
+@media(max-width:800px){.stg{grid-template-columns:minmax(0,1fr)}}
+/* shop prompts */
+.promo{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,32px);background:#4D0E12;color:#F5EFC6;text-decoration:none;padding:clamp(20px,3vw,30px) clamp(20px,3vw,36px);position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.promo:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(77,14,18,.9)}
+.promo .pv{display:flex}.promo .pv i{width:clamp(28px,4vw,40px);aspect-ratio:1;border-radius:50%;margin-left:-10px;border:2px solid #4D0E12;transition:transform .4s}.promo .pv i:first-child{margin-left:0}.promo:hover .pv i{transform:translateY(-4px)}.promo:hover .pv i:nth-child(2n){transform:translateY(4px)}
+.promo .pv svg{width:56px;height:56px}
+.promo .pt b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(24px,3vw,34px);line-height:1.1}.promo .pt span{font-size:15px;color:#e6dcb4}
+.promo .pb{border:1px solid #F5EFC6;padding:12px 18px;white-space:nowrap;font-size:14px;transition:background .3s,color .3s}.promo:hover .pb{background:#F5EFC6;color:#4D0E12}
+@media(max-width:720px){.promo{grid-template-columns:minmax(0,1fr)}.promo .pb{justify-self:start}}
+/* newsletter */
+.nl{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:65;width:min(360px,calc(100vw - 32px));background:#F5EFC6;color:#231815;padding:26px 24px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(130%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.nl.on{transform:none;opacity:1}.nl .x{color:#231815;top:4px;right:4px}
+.nl img{height:38px;width:auto}.nl>b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;margin-top:8px}.nl p{font-size:14px;color:#4a3b35;margin:6px 0 14px}
+.nl form{display:flex;gap:8px}.nl input{flex:1;min-width:0;background:#fffdf6;color:#231815;border-color:#d9ccb8}.nl .btn{background:#4D0E12;color:#F5EFC6;border-color:#4D0E12;padding:0 16px}.nl .btn:hover{background:#231815;border-color:#231815;color:#F5EFC6}
+.nl small{display:block;font-size:12px;color:#6b5f54;margin-top:10px}.nl small a{color:#4D0E12}
+.nlok{font-size:15px}.nlok b{display:inline-block;background:#4D0E12;color:#F5EFC6;padding:2px 10px;letter-spacing:.08em;margin:6px 0}.nlok span{display:block;font-size:13px;color:#6b5f54}
+@media(max-width:480px){.nl{right:16px}}
+
+/* editorial shop */
+.shopx{background:#F3F0EA;color:#1f1714;padding:clamp(56px,8vw,96px) 0}
+.sxh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid #d9d2c6;padding-bottom:22px}
+.sxk{font:600 12px Jost,sans-serif;letter-spacing:.22em;color:#1f1714}
+.sxh h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,54px);letter-spacing:-.01em;margin-top:10px;color:#1f1714}
+.sxh p{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;color:#5c5048;margin-top:10px;max-width:52ch;font-size:15px}
+.sxc{font:400 13px Jost,sans-serif;color:#5c5048}
+.sxf{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 30px}
+.sxf button{background:none;border:1px solid #cfc7ba;color:#1f1714;font:500 13px Jost,sans-serif;letter-spacing:.03em;padding:9px 16px;cursor:pointer;transition:all .25s}
+.sxf button:hover{border-color:#1f1714}.sxf button.on{background:#1f1714;color:#F3F0EA;border-color:#1f1714}
+.shop2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}
+.pc{position:relative}.pc[hidden]{display:none}
+.pci{display:block;position:relative;aspect-ratio:3/4;background:#E9E6E0;overflow:hidden;text-decoration:none}
+.pci .p1,.pci .p2{position:absolute;inset:0;transition:opacity .6s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pci .p1{display:grid;place-items:center;padding:12%}.pci .p1 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(31,23,20,.16))}
+.pci .p2{opacity:0;transform:scale(1.04)}
+.pci .p2.ph img{width:100%;height:100%;object-fit:cover}
+.pci .p2.lay{background:#E2DCD1}.lay img{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(31,23,20,.18))}
+.lay .a{left:8%;top:10%;width:54%;height:56%}.lay .m0{right:6%;top:18%;width:40%;height:40%}.lay .m1{right:12%;bottom:10%;width:36%;height:30%}
+.lay em{position:absolute;left:12px;bottom:10px;font:italic 13px "Libre Caslon Text",Georgia,serif;color:#5c5048}
+.pc:hover .p2{opacity:1;transform:none}.pc:hover .p1{opacity:0;transform:scale(.97)}
+.pcbs{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:2}
+.pcb{font:500 11px Jost,sans-serif;letter-spacing:.04em;padding:4px 8px;background:#fff;color:#1f1714}.pcb.off{background:#4D0E12;color:#F5EFC6}.pcb.out{background:#1f1714;color:#F3F0EA}
+.pdi .pcb{position:absolute;top:14px;left:14px;z-index:2}
+.qk{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#1f1714;text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .qk{transform:none}
+.wish{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:0;display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.wish svg{width:18px;height:18px;fill:none;stroke:#1f1714;stroke-width:1.4;transition:fill .3s}.wish:hover{transform:scale(1.08)}.wish.on svg{fill:#4D0E12;stroke:#4D0E12}
+.pct{padding-top:14px;display:grid;gap:4px}
+.pct .br{font:600 12px Jost,sans-serif;letter-spacing:.06em;color:#1f1714}
+.pct .nm{font:400 15px/1.4 "Libre Caslon Text",Georgia,serif;color:#3d322c;text-decoration:none}.pct .nm:hover{text-decoration:underline}
+.pct .pr{font:500 14px Jost,sans-serif;color:#1f1714;margin-top:6px}.pct .pr s{color:#8a7d70;font-weight:400;margin-right:4px}
+.pct .szs{font:400 12px Jost,sans-serif;color:#8a7d70;opacity:0;transform:translateY(-4px);transition:all .35s}.pc:hover .szs{opacity:1;transform:none}
+.shop2 .promo{margin:6px 0}
+@media(max-width:1100px){.shop2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.shop2{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.qk{display:none}.pct .szs{opacity:1;transform:none}.pct .nm{font-size:14px}}
+@media(hover:none){.pci .p2{display:none}}
+/* pdp extras */
+.pdi{background:#E9E6E0!important;position:relative}.pdi>img{transition:opacity .25s}.pdi>img.ph{object-fit:cover;filter:none;aspect-ratio:3/4}
+.pdth{display:flex;gap:8px;margin-top:14px}.pdth button{width:64px;aspect-ratio:3/4;background:#f3f0ea;border:1px solid transparent;padding:0;cursor:pointer;overflow:hidden}.pdth button.on{border-color:#1f1714}.pdth img{width:100%;height:100%;object-fit:cover}
+.sizes button.so{color:var(--soft);border-style:dashed;text-decoration:line-through}
+.stk{margin-top:18px;border-left:2px solid #A5BCD6;padding:10px 14px;font-size:14px;color:var(--soft);background:rgba(245,239,198,.04)}.stk b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}.stk.out{border-color:#4D0E12}
+.ntf{margin-top:14px}.ntff label{color:var(--ink)}.ntff span{display:flex;gap:8px;margin-top:6px}.ntff input{flex:1;min-width:0}
+.preb{color:#e6dcb4;font-style:italic}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -499,12 +580,12 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
   <a class="btn fcta" href="#registracija">Registruotis konsultacijai</a>
  </div></div><div class="wrap">
   <div class="grid">
-    <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos Klaipėdoje ir nuotoliu. Įkūrėja Augustė Beatričė.</p><button class="ftopb" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Į viršų ↑</button></div>
+    <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos Vilniuje ir nuotoliu. Įkūrėja Augustė Beatričė.</p><button class="ftopb" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Į viršų ↑</button></div>
     <div><h4>Konsultacijos</h4><a href="#spalvine-analize">Spalvinė analizė</a><a href="#figuros-tipo-analize">Figūros tipo analizė</a><a href="#asmeninis-apsipirkimas">Asmeninis apsipirkimas</a><a href="#spintos-revizija">Spintos revizija</a><a href="#ivaizdzio-krypties-nustatymas">Įvaizdžio kryptis</a><a href="#privati-konsultacija">Privati konsultacija</a></div>
     <div><h4>Parduotuvė</h4><a href="#level-up-edit">Level Up Edit</a><a href="#stiliaus-gidai">Stiliaus gidai</a><a href="#online-mokymai">Online mokymai</a><a href="#renginiai">Renginiai</a><a href="#dovanu-kuponas">Dovanų kuponas</a></div>
     <div><h4>Informacija</h4><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#kontaktai">Kontaktai</a><a href="#privatumo-politika">Privatumo politika</a><a href="#taisykles">Taisyklės ir sąlygos</a><a href="https://www.instagram.com/auguste_bruze/">Instagram</a></div>
   </div>
-  <div class="legal"><span>© 2026 LEVEL UP · Augustė Beatričė Bučytė, IV pažymėjimo Nr. 1077566, Vėluvos g. 47, Klaipėda · info@levelup.lt · +370 643 40908</span><span>Sukurta su meile stiliui</span></div>
+  <div class="legal"><span>© 2026 LEVEL UP · Augustė Beatričė Bučytė, IV pažymėjimo Nr. 1077566 · Studija: Vilniaus g. 27, Vilnius · info@levelup.lt · +370 643 40908</span><span>Sukurta su meile stiliui</span></div>
 </div></footer>
 <div class="toast" id="toast" hidden></div>
 
@@ -513,40 +594,40 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 /* ---------- services ---------- */
 const S={
  "spalvine-analize":{name:"Spalvinė analizė",img:"spalvos",eur:155,unit:"su elektroniniu kolorito gidu",
-  short:"Atspalviai, kurie tau tinka labiausiai ir tarpusavyje dera.",
-  lead:"Asmeninė spalvinė analizė padeda suprasti, kokie atspalviai tau tinkamiausi ir tarpusavyje geriausiai dera. Juos žinodama lengviau išsirinksi rūbus, avalynę ir aksesuarus, ir nebešvaistysi pinigų klaidingiems pirkiniams.",
-  how:"Susitikimo metu naudodama specialias drapiruotes nustatysiu tavo spalvinio kolorito tipą. Susipažinsi su spalvų teorija: šiltomis, šaltomis ir neutraliomis spalvomis, jų poveikiu ir kaip jas atskirti. Aptarsime kontrastus aprangoje. Paslauga vyksta gyvai arba nuotoliu.",
+  short:"Atspalviai, kurie Tau tinka labiausiai ir tarpusavyje dera.",
+  lead:"Asmeninė spalvinė analizė padeda suprasti, kokie atspalviai Tau tinkamiausi ir tarpusavyje geriausiai dera. Juos žinodama lengviau išsirinksi rūbus, avalynę ir aksesuarus, ir nebešvaistysi pinigų klaidingiems pirkiniams.",
+  how:"Susitikimo metu naudodama specialias drapiruotes nustatysiu Tavo spalvinio kolorito tipą. Susipažinsi su spalvų teorija: šiltomis, šaltomis ir neutraliomis spalvomis, jų poveikiu ir kaip jas atskirti. Aptarsime kontrastus aprangoje. Paslauga vyksta gyvai arba nuotoliu.",
   get:["Aiškiai žinosi savo kolorito tipą ir atskirsi tinkančias spalvas","Mokėsi pasirinkti rūbus ir juos derinti tarpusavyje","Žinosi, kokių atspalvių dažus rinktis plaukams","Derinsi makiažo atspalvius prie savęs ir aprangos","Kolorito gidas atkeliaus į el. paštą automatiškai"]},
  "figuros-tipo-analize":{name:"Figūros tipo analizė",img:"styling",eur:65,unit:"1 valanda, su figūros gidu",
-  short:"Siluetai ir kirpimai, kurie pabrėžia tavo privalumus.",
-  lead:"Asmeninė konsultacija, kurios metu nustatomas tavo kūno tipas, įvertinamos proporcijos ir pateikiamos individualios stiliaus rekomendacijos.",
-  how:"Konsultacija trunka 1 valandą. Ji gali vykti ir nuotoliu, iš tavo atsiųstų nuotraukų. Į kainą įeina individualus figūros gidas.",
-  get:["Žinosi savo kūno tipą ir proporcijas","Suprasi, kokie siluetai ir kirpimai tau tinka","Mokėsi išryškinti savo privalumus","Apsipirksi užtikrinčiau ir greičiau"]},
+  short:"Siluetai ir kirpimai, kurie pabrėžia Tavo privalumus.",
+  lead:"Asmeninė konsultacija, kurios metu nustatomas Tavo kūno tipas, įvertinamos proporcijos ir pateikiamos individualios stiliaus rekomendacijos.",
+  how:"Konsultacija trunka 1 valandą. Ji gali vykti ir nuotoliu, iš Tavo atsiųstų nuotraukų. Į kainą įeina individualus figūros gidas.",
+  get:["Žinosi savo kūno tipą ir proporcijas","Suprasi, kokie siluetai ir kirpimai Tau tinka","Mokėsi išryškinti savo privalumus","Apsipirksi užtikrinčiau ir greičiau"]},
  "asmeninis-apsipirkimas":{name:"Asmeninis apsipirkimas",img:"hero",eur:340,unit:"parduotuvėse arba nuotoliu",
   short:"Kartu išrenkame drabužius, kurie tinka ir dera tarpusavyje.",
-  lead:"Kartu einame į tavo pasirinktas parduotuves arba apsiperkame nuotoliu. Parodau tau pritaikytus derinius ir išmokau, kaip juos kurti pačiai.",
-  how:"Gyvai: susitinkame parduotuvėse. Nuotoliu: atsiunčiu tau parinktų drabužių, avalynės ir aksesuarų nuorodas, o stiliaus klausimus aptariame video skambučiu.",
-  get:["Aptarsime tavo stiliaus braižą","Pamatysi individualiai pritaikytus derinius įvairioms progoms","Žinosi, kas tau tinka, o ko nesirinkti","Išmoksi derinimo subtilybių ir įvaizdžio triukų"]},
+  lead:"Kartu einame į Tavo pasirinktas parduotuves arba apsiperkame nuotoliu. Parodau Tau pritaikytus derinius ir išmokau, kaip juos kurti pačiai.",
+  how:"Gyvai: susitinkame parduotuvėse. Nuotoliu: atsiunčiu Tau parinktų drabužių, avalynės ir aksesuarų nuorodas, o stiliaus klausimus aptariame video skambučiu.",
+  get:["Aptarsime Tavo stiliaus braižą","Pamatysi individualiai pritaikytus derinius įvairioms progoms","Žinosi, kas Tau tinka, o ko nesirinkti","Išmoksi derinimo subtilybių ir įvaizdžio triukų"]},
  "spintos-revizija":{name:"Spintos revizija",img:"mirror",eur:340,unit:"3 valandos",
   short:"Tvarkinga spinta, nauji deriniai ir aiškus pirkinių sąrašas.",
-  lead:"Analizuojame tavo drabužių ir aksesuarų modelius, spalvas ir stilių. Mylimiems drabužiams suteiksime antrą gyvenimą, nes iš jų sukursime naujus komplektus.",
-  how:"Revizija vyksta tavo namuose arba nuotoliu: atsiunti nuotraukas ir atsakai į klausimyną, o išvadas gauni el. paštu per dvi savaites. Registruodamasi pažymėk, ko norėtum išgerti.",
-  get:["Sužinosi pagrindines savo pirkinių klaidas","Nereikalingi daiktai paliks spintą","Pamatysi, kas iš turimų drabužių tampa tavo stiliaus dalimi","Gausi pirkinių sąrašą funkcionaliam garderobui"]},
+  lead:"Analizuojame Tavo drabužių ir aksesuarų modelius, spalvas ir stilių. Mylimiems drabužiams suteiksime antrą gyvenimą, nes iš jų sukursime naujus komplektus.",
+  how:"Revizija vyksta Tavo namuose arba nuotoliu: atsiunti nuotraukas ir atsakai į klausimyną, o išvadas gauni el. paštu per dvi savaites. Registruodamasi pažymėk, ko norėtum išgerti.",
+  get:["Sužinosi pagrindines savo pirkinių klaidas","Nereikalingi daiktai paliks spintą","Pamatysi, kas iš turimų drabužių tampa Tavo stiliaus dalimi","Gausi pirkinių sąrašą funkcionaliam garderobui"]},
  "ivaizdzio-krypties-nustatymas":{name:"Įvaizdžio krypties nustatymas",img:"portrait",eur:120,unit:"konsultacija",
   short:"Kai nežinai savo stiliaus krypties ir nori aiškaus plano.",
-  lead:"Analizuojame tavo drabužių ir aksesuarų modelius, spalvas bei stilių ir parenkame, kas geriausiai pabrėžtų tavo stilių ir atspindėtų tinkamą įvaizdį.",
-  how:"Po konsultacijos tiksliai suprasi, koks įvaizdis tau tinka geriausiai, ir atrasi savo asmeninį stilių.",
-  get:["Pamatysi, kokie drabužiai gali tapti tavo stiliaus dalimi","Sužinosi pagrindines klaidas kuriant derinius","Suprasi, koks stilius tinka būtent tau","Išmoksi kurti derinius, atspindinčius tave"]},
+  lead:"Analizuojame Tavo drabužių ir aksesuarų modelius, spalvas bei stilių ir parenkame, kas geriausiai pabrėžtų Tavo stilių ir atspindėtų tinkamą įvaizdį.",
+  how:"Po konsultacijos tiksliai suprasi, koks įvaizdis Tau tinka geriausiai, ir atrasi savo asmeninį stilių.",
+  get:["Pamatysi, kokie drabužiai gali tapti Tavo stiliaus dalimi","Sužinosi pagrindines klaidas kuriant derinius","Suprasi, koks stilius tinka būtent Tau","Išmoksi kurti derinius, atspindinčius Tave"]},
  "privati-konsultacija":{name:"Privati įvaizdžio konsultacija",img:"portrait",eur:150,unit:"asmeninis pokalbis",
-  short:"Objektyvi profesionalės nuomonė apie tavo įvaizdį.",
+  short:"Objektyvi profesionalės nuomonė apie Tavo įvaizdį.",
   lead:"Asmeninis pokalbis su LEVEL UP įkūrėja ir įvaizdžio eksperte Auguste Beatriče. Skirta norinčioms lavinti estetikos pojūtį ir sužinoti, kaip ištaisyti daromas klaidas įvaizdyje.",
-  how:"Susitinkame gyvai arba per Google Meet. Atsineši savo klausimus, o aš atvirai įvertinu tavo įvaizdį ir pasiūlau konkrečius žingsnius.",
-  get:["Objektyvus tavo įvaizdžio įvertinimas","Atsakymai į tau rūpimus stiliaus klausimus","Konkretūs patarimai, ką keisti pirmiausia","Kryptis tolesniems pokyčiams"]}
+  how:"Susitinkame gyvai arba per Google Meet. Atsineši savo klausimus, o aš atvirai įvertinu Tavo įvaizdį ir pasiūlau konkrečius žingsnius.",
+  get:["Objektyvus Tavo įvaizdžio įvertinimas","Atsakymai į Tau rūpimus stiliaus klausimus","Konkretūs patarimai, ką keisti pirmiausia","Kryptis tolesniems pokyčiams"]}
 };
 const IND=Object.keys(S);
 const PK={
  "stiliaus-formavimas":{name:"Stiliaus formavimas",eur:590,inc:["asmeninis-apsipirkimas","spintos-revizija"],img:"styling",
-  lead:"Tvarkinga spinta ir nauji, tau tinkantys drabužiai. Paketas tiems, kas nori atnaujinti garderobą su aiškiu planu."},
+  lead:"Tvarkinga spinta ir nauji, Tau tinkantys drabužiai. Paketas tiems, kas nori atnaujinti garderobą su aiškiu planu."},
  "ivaizdzio-formavimas":{name:"Įvaizdžio formavimas",eur:850,inc:IND,img:"mirror",
   lead:"Visos individualios konsultacijos viename pakete: nuo spalvų ir figūros iki naujo garderobo. Harmoningas įvaizdis nuo galvos iki kojų."},
  "vip-paketas":{name:"VIP paketas",eur:1350,pre:true,inc:IND,img:"portrait",
@@ -644,11 +725,11 @@ function startCap(){clearInterval(capTimer);const el=document.querySelector('.ca
 /* ---------- digital products ---------- */
 const DG=[
  {k:"stiliaus-vadovas",n:"Asmeninio stiliaus vadovas",c:"Stiliaus gidai",eur:29,d:"Įrankiai, kaip kurti savo aprangos stilių ir užduoti teisingus klausimus keičiantis poreikiams.",col:"#4D0E12"},
- {k:"kolorito-gidas",n:"Kolorito gidas",c:"Kolorito gidai",eur:25,d:"Tavo spalvų paletė, deriniai, papuošalai, plaukų ir makiažo atspalviai viename PDF.",col:"#A5BCD6"},
- {k:"figuros-gidas",n:"Figūros gidas",c:"Figūros gidai",eur:19,d:"Siluetai, kirpimai ir deriniai, kurie pabrėžia tavo figūros privalumus.",col:"#231815"},
+ {k:"kolorito-gidas",n:"Kolorito gidas",c:"Kolorito gidai",eur:25,vl:"Pasirink savo koloritą",v:[["Šviesus pavasaris",["#f6d8a8","#f3a98c","#9fd3c7","#f7e7b4"]],["Šiltas pavasaris",["#f2b05e","#e9724c","#a8c66c","#f6d186"]],["Šviesi vasara",["#cfd8e8","#e8c4d0","#b9d3c9","#efe3ea"]],["Šalta vasara",["#8fa3c7","#c58fa8","#7fa7a3","#dfe3ee"]],["Švelni vasara",["#b7a9b8","#c9b2a6","#9fb0a8","#e2d9d4"]],["Švelnus ruduo",["#b9a17c","#c48f6a","#8f9a72","#e3d3b4"]],["Šiltas ruduo",["#c8742f","#9c5a2b","#7b7a3a","#e2b05a"]],["Gilus ruduo",["#6e3b22","#8c2f2b","#3f4b2f","#b9782f"]],["Šalta žiema",["#1f2a4a","#b0174a","#0d6b6b","#f2f2f4"]],["Ryški žiema",["#111111","#d1003f","#1239a6","#ffffff"]]],d:"Tavo spalvų paletė, deriniai, papuošalai, plaukų ir makiažo atspalviai viename PDF.",col:"#A5BCD6"},
+ {k:"figuros-gidas",n:"Figūros gidas",c:"Figūros gidai",eur:19,vl:"Pasirink savo figūros tipą",v:[["Smėlio laikrodis","hour"],["Kriaušė","pear"],["Obuolys","apple"],["Stačiakampis","rect"],["Apverstas trikampis","tri"]],d:"Siluetai, kirpimai ir deriniai, kurie pabrėžia Tavo figūros privalumus.",col:"#231815"},
  {k:"kapsules-gidas",n:"Kapsulinės spintos gidas",c:"Stiliaus gidai",eur:19,d:"Kaip iš 10–15 daiktų sukurti dešimtis derinių kiekvienai dienai.",col:"#231815"}
 ];
-const EV=[["Spalvinės analizės seminaras","Grupinis seminaras apie spalvų teoriją ir tau tinkančius atspalvius.","spalvos"],["Stiliaus vakaras su draugėmis","Privatus vakarėlis: spalvos, deriniai ir taurė putojančio.","hero"],["Kapsulinės spintos dirbtuvės","Praktinis užsiėmimas: kaip derinti tai, ką jau turi.","styling"]];
+const EV=[["Spalvinės analizės seminaras","Grupinis seminaras apie spalvų teoriją ir Tau tinkančius atspalvius.","spalvos"],["Stiliaus vakaras su draugėmis","Privatus vakarėlis: spalvos, deriniai ir taurė putojančio.","hero"],["Kapsulinės spintos dirbtuvės","Praktinis užsiėmimas: kaip derinti tai, ką jau turi.","styling"]];
 const CR=[["Spalvų ABC","Atrask savo spalvų paletę ir išmok ją naudoti aprangoje.","6 pamokos"],["Kapsulinė spinta","Daugiau derinių iš mažiau drabužių.","8 pamokos"],["Įvaizdis darbe","Kaip apranga padeda siekti profesinių tikslų.","5 pamokos"]];
 
 const app=document.getElementById('app');
@@ -700,7 +781,7 @@ const P={
  </div></section>
  <section class="band grey"><div class="wrap">
   <div class="tabs" role="tablist"><button class="tab on" data-tab="m">Moterims</button><button class="tab" data-tab="v">Vyrams</button></div>
-  <div id="tab-m"><div class="head"><div><h2>Individualios konsultacijos</h2><p style="margin-top:10px">Pasirink, kuri atitinka tavo poreikius geriausiai.</p></div><a class="more" href="#konsultacijos">Visos konsultacijos →</a></div>${indCards()}</div>
+  <div id="tab-m"><div class="head"><div><h2>Individualios konsultacijos</h2><p style="margin-top:10px">Pasirink, kuri atitinka Tavo poreikius geriausiai.</p></div><a class="more" href="#konsultacijos">Visos konsultacijos →</a></div>${indCards()}</div>
   <div id="tab-v" hidden><div class="head"><div><h2>Konsultacijos vyrams</h2><p style="margin-top:10px">Tos pačios paslaugos, pritaikytos vyrų garderobui.</p></div></div>
    <div class="list">${[["Įvaizdžio formavimas vyrams","Harmoningas įvaizdis: braižas, drabužiai, kirpimas ir kitos detalės."],["Stiliaus formavimas vyrams","Aprangos stilius, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Spintos revizija vyrams","Spintos sutvarkymas, nauji deriniai ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([a,b])=>`<a href="#vyrams"><h3>${a}</h3><p>${b}</p><span class="more">Plačiau →</span></a>`).join('')}</div></div>
  </div></section>
@@ -712,8 +793,8 @@ const P={
   <div class="head"><div><h2>Stiliaus gidai</h2><p style="margin-top:10px">Skaitmeniniai gidai PDF formatu. Apmoki ir iškart gauni į el. paštą.</p></div><a class="more" href="#stiliaus-gidai">Visi gidai →</a></div>
   <div class="dg">${DG.slice(0,3).map(dgCard).join('')}</div>
  </div></section>
- <section class="band grey"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Jus sėkmingą!</div><div>
-  <h2 style="margin-bottom:28px">Įvaizdis tau padės pasiekti</h2>
+ <section class="band grey"><div class="wrap side"><div class="vtext">Geras įvaizdis daro Tave sėkmingą!</div><div>
+  <h2 style="margin-bottom:28px">Įvaizdis Tau padės pasiekti</h2>
   <ul class="benefits light">${["pasitikėjimą savimi","norimą statusą","harmoningą išvaizdą","patikimumą, pagarbą ir pasitikėjimą","profesinę sėkmę","geresnius tarpusavio santykius","naujas galimybes"].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
  ${marq()}
  <section class="vx" id="vx" aria-label="Dovanų kuponas"><div class="vxs">
@@ -730,7 +811,7 @@ const P={
   <div class="revw"><button class="rva l" type="button" data-rev="-1" aria-label="Ankstesnis atsiliepimas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="revs" id="revs"><div class="revt">${(REV.map(([t,n],i)=>`<figure class="rev"><span class="st">★★★★★</span><b>„${RHL[i][0]}“</b><blockquote>${t}</blockquote><figcaption><i>${n.split(' ').map(w=>w[0]).join('')}</i><span>${n}${RHL[i][1]?`<small>${RHL[i][1]}</small>`:''}</span></figcaption></figure>`).join('')).repeat(3)}</div></div>
   <button class="rva r" type="button" data-rev="1" aria-label="Kitas atsiliepimas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
- </div></section>`,
+ </div></section>${studio()}`,
  konsultacijos:()=>`<section class="band"><div class="wrap">${crumb('Individualios konsultacijos')}
   <h1 style="margin-bottom:16px">Individualios konsultacijos</h1><p class="lead" style="margin-bottom:40px">Kiekviena konsultacija – atskiras žingsnis. Arba rinkis paketą ir sutaupyk.</p>
   <div class="list">${IND.map(k=>`<a href="#${k}"><h3>${S[k].name}</h3><p>${S[k].short}</p><span class="price">${eur(S[k].eur)}</span></a>`).join('')}</div>
@@ -740,28 +821,28 @@ const P={
    <p class="lead">Kruopščiai atrinkta drabužių kolekcija, paremta kapsulinės spintos principu. Kiekvienas drabužis turi savo vietą garderobe ir padeda kurti vientisą, lengvai pritaikomą asmeninį stilių.</p>
    <div class="stats"><div><b>${Object.keys(G).length}</b><span>daiktai</span></div><div><b>${NCOMBO.toLocaleString('lt-LT')}</b><span>deriniai</span></div><div><b>1</b><span>vientisas stilius</span></div></div></div>
   ${capsule('cap')}</div></section>
- <section class="band"><div class="wrap">
-  <div class="head"><div><h2>Rudens / žiemos kolekcija</h2></div><a class="more" href="#stiliaus-gidai">Ieškai skaitmeninių gidų? →</a></div>
-  <div class="shop">${Object.entries(G).map(([k,g])=>`<article class="prod"><a class="pl" href="#preke/${k}" aria-label="${g.n}"></a><div class="pimg"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></div><h3>${g.n}</h3><p class="sz">${SZ[g.t]?'Dydžiai: '+SZ[g.t].join(', '):'Vienas dydis'}</p><div class="pp"><b>${prc(g)}</b>${SZ[g.t]?`<a class="btn sm" href="#preke/${k}">Rinktis dydį</a>`:`<button class="btn sm" data-add="g:${k}">Į krepšelį</button>`}</div></article>`).join('')}</div>
-  ${sample('Demo: prekės ir kainos yra pavyzdžiai, kad matytųsi, kaip atrodytų parduotuvė.')}
- 
+ <section class="shopx"><div class="wrap">
+  <div class="sxh"><div><div class="sxk">LEVEL UP EDIT</div><h2>Rudens / žiemos kolekcija</h2><p>Kiekvienas daiktas sukurtas derėti su kitais. Užvesk ant prekės ir pamatyk, kaip ją derinti.</p></div><span class="sxc" id="sxc">${prek(Object.keys(G).length)}</span></div>
+  <div class="sxf">${[['all','Visos'],['top','Viršus'],['bot','Apačia'],['out','Viršutiniai drabužiai'],['shoe','Avalynė'],['bag','Rankinės'],['pre','Išankstinis užsakymas']].map(([v,l],i)=>`<button type="button" class="${i?'':'on'}" data-sf="${v}">${l}</button>`).join('')}</div>
+  <div class="shop2" id="shop2">${Object.keys(G).map((k,ix)=>(ix===8?promo(0):ix===16?promo(1):'')+pcard(k)).join('')}</div>
+  <p class="sample" style="color:#7a6d60">Demo: prekės, kainos ir likučiai yra pavyzdžiai. Nuotraukas ant modelio įkelsime, kai jų bus daugiau.</p>
  </div></section>`,
  "stiliaus-gidai":()=>`<section class="band"><div class="wrap">${crumb('Stiliaus gidai')}
-  <h1>Stiliaus gidai</h1><p class="lead">Skaitmeniniai produktai PDF formatu. Apmoki, ir gidas iškart atkeliauja į tavo el. paštą – nereikia laukti.</p>
+  <h1>Stiliaus gidai</h1><p class="lead">Skaitmeniniai produktai PDF formatu. Apmoki, ir gidas iškart atkeliauja į Tavo el. paštą – nereikia laukti.</p>
   <div class="filt">${['Visi','Stiliaus gidai','Kolorito gidai','Figūros gidai'].map((c,i)=>`<button class="tab${i?'':' on'}" data-f="${c}">${c}</button>`).join('')}</div>
   <div class="dg" id="dgl">${DG.map(dgCard).join('')}</div>
   ${sample('Demo: gidų kainos yra pavyzdžiai.')}
  </div></section>
  <section class="band grey"><div class="wrap cols">
-  <div><h2>Buvai konsultacijoje?</h2><p style="margin-top:16px">Įvesk kodą, kurį gavai susitikimo metu, ir tau skirtas gidas automatiškai atkeliaus į el. paštą.</p>
+  <div><h2>Buvai konsultacijoje?</h2><p style="margin-top:16px">Įvesk kodą, kurį gavai susitikimo metu, ir Tau skirtas gidas automatiškai atkeliaus į el. paštą.</p>
    <form id="codef" class="inline"><label>Kodas<input id="code" placeholder="Pvz. LEVELUP-DEMO" autocomplete="off"></label><label>El. paštas<input id="cmail" type="email" required placeholder="vardas@pastas.lt"></label><button class="btn" type="submit">Gauti gidą</button></form><div id="codeok"></div></div>
-  <div><h2>Kaip tai veikia</h2><ol class="steps"><li><b>Apmoki arba įvedi kodą</b>Mokėjimas patvirtinamas automatiškai.</li><li><b>Gauni laišką</b>Užsakymo patvirtinimas iškart į el. paštą.</li><li><b>Atsisiunti savo gidą</b>Saugi, tik tau skirta nuoroda į būtent tą PDF, kurį įsigijai.</li></ol></div>
+  <div><h2>Kaip tai veikia</h2><ol class="steps"><li><b>Apmoki arba įvedi kodą</b>Mokėjimas patvirtinamas automatiškai.</li><li><b>Gauni laišką</b>Užsakymo patvirtinimas iškart į el. paštą.</li><li><b>Atsisiunti savo gidą</b>Saugi, tik Tau skirta nuoroda į būtent tą PDF, kurį įsigijai.</li></ol></div>
  </div></section>`,
  renginiai:()=>`<section class="band"><div class="wrap">${crumb('Renginiai')}
   <h1>Renginiai</h1><p class="lead" style="margin-bottom:40px">Seminarai, stiliaus vakarai ir dirbtuvės. Po renginio dalyviai automatiškai gauna asmeninį nuolaidos kodą.</p>
   <div class="ev">${EV.map(([a,b,img])=>`<article class="evc"><img src="img/${img}.webp" alt=""><div><span class="tag light">Pavyzdys</span><h3>${a}</h3><p>${b}</p><a class="btn sm" href="#registracija">Registruotis</a></div></article>`).join('')}</div>
   ${sample('Demo: renginiai yra pavyzdžiai. Tikri renginiai su datomis bus skelbiami čia.')}
-  <div class="ok" style="margin-top:32px"><b>Organizuoji vakarėlį ar komandos renginį?</b> Parašyk, ir sukursime stiliaus programą tavo grupei. <a href="#kontaktai">Klausti →</a></div>
+  <div class="ok" style="margin-top:32px"><b>Organizuoji vakarėlį ar komandos renginį?</b> Parašyk, ir sukursime stiliaus programą Tavo grupei. <a href="#kontaktai">Klausti →</a></div>
  </div></section>`,
  "online-mokymai":()=>`<section class="band"><div class="wrap">${crumb('Online mokymai')}
   <h1>Online mokymai</h1><p class="lead" style="margin-bottom:40px">Mokykis stiliaus savo tempu: vaizdo pamokos, užduotys ir gidai vienoje vietoje. Prieiga atsiranda iškart po apmokėjimo.</p>
@@ -771,7 +852,7 @@ const P={
  apie:()=>`<section class="band"><div class="wrap split">
   <img src="img/portrait.webp" alt="Augustė Beatričė">
   <div>${crumb('Apie mane')}<h1 style="margin-bottom:24px">Augustė Beatričė</h1>
-  <p class="lead" style="margin-top:0">Labas! Esu asmeninio stiliaus ir įvaizdžio konsultantė bei LEVEL UP įkūrėja. Nekantrauju padėti tau jaustis geriausia savo versija.</p>
+  <p class="lead" style="margin-top:0">Labas! Esu asmeninio stiliaus ir įvaizdžio konsultantė bei LEVEL UP įkūrėja. Nekantrauju padėti Tau jaustis geriausia savo versija.</p>
   <p>Mano kelionė prasidėjo dailės mokykloje, kur pamilau spalvas, linijas ir estetiką. 2018 m. baigiau kūrybinių industrijų studijas, tuo pat metu nuotoliu mokiausi stiliaus kūrimo JAV, Australijoje ir Londone. Patirties sėmiausi ir dirbdama modeliu.</p>
   <p>2020 m. gavau stiliaus ir įvaizdžio kūrimo sertifikatą ir įkūriau LEVEL UP. 2021 m. baigiau Grimo akademiją, tad stilių papildė platesnis įvaizdžio supratimas.</p>
   <a class="btn" href="https://www.instagram.com/auguste_bruze/">Sekti Instagram</a></div>
@@ -781,7 +862,7 @@ const P={
   <div class="list" style="margin-top:40px">${[["Įvaizdžio formavimas vyrams","Drabužiai, kirpimas ir kitos įvaizdžio detalės vienoje visumoje."],["Stiliaus formavimas vyrams","Aprangos stilius, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Spintos revizija vyrams","Spintos peržiūra, nauji deriniai ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([a,b])=>`<a href="#registracija"><h3>${a}</h3><p>${b}</p><span class="more">Registruotis →</span></a>`).join('')}</div>
  </div></section>${cta("Turi klausimų?","Parašyk, ir pasiūlysiu tinkamiausią variantą.")}`,
  duk:()=>`<section class="band"><div class="wrap narrow">${crumb('D.U.K.')}<h1 style="margin-bottom:40px">Dažniausi klausimai</h1>
-  ${[["Kuo skiriasi stiliaus formavimas nuo įvaizdžio formavimo?","Stiliaus formavimas (590 €) – asmeninis apsipirkimas ir spintos revizija. Įvaizdžio formavimas (850 €) apima visas šešias individualias konsultacijas: spalvinę ir figūros analizę, įvaizdžio kryptį, privačią konsultaciją, apsipirkimą ir spintos reviziją."],["Kada gausiu nupirktą stiliaus gidą?","Iškart. Apmokėjus laiškas su saugia atsisiuntimo nuoroda atkeliauja automatiškai."],["Gavau kodą konsultacijoje. Ką su juo daryti?","Įvesk jį puslapyje „Stiliaus gidai“, ir tau skirtas gidas atkeliaus į el. paštą."],["Ar galiu klausti po konsultacijos?","Taip. Klausimus rašyk el. paštu, atsakysiu per 24 valandas."],["Kaip vyksta spintos revizija nuotoliu?","Atsiunti drabužių, aksesuarų ir avalynės nuotraukas, atsakai į kelis klausimus. Rezultatus gausi el. paštu per dvi savaites."],["Kaip vyksta nuotolinės konsultacijos?","Per Google Meet tau patogiu laiku. Visą informaciją gausi el. paštu po registracijos."]].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
+  ${[["Kuo skiriasi stiliaus formavimas nuo įvaizdžio formavimo?","Stiliaus formavimas (590 €) – asmeninis apsipirkimas ir spintos revizija. Įvaizdžio formavimas (850 €) apima visas šešias individualias konsultacijas: spalvinę ir figūros analizę, įvaizdžio kryptį, privačią konsultaciją, apsipirkimą ir spintos reviziją."],["Kada gausiu nupirktą stiliaus gidą?","Iškart. Apmokėjus laiškas su saugia atsisiuntimo nuoroda atkeliauja automatiškai."],["Gavau kodą konsultacijoje. Ką su juo daryti?","Įvesk jį puslapyje „Stiliaus gidai“, ir Tau skirtas gidas atkeliaus į el. paštą."],["Ar galiu klausti po konsultacijos?","Taip. Klausimus rašyk el. paštu, atsakysiu per 24 valandas."],["Kaip vyksta spintos revizija nuotoliu?","Atsiunti drabužių, aksesuarų ir avalynės nuotraukas, atsakai į kelis klausimus. Rezultatus gausi el. paštu per dvi savaites."],["Kaip vyksta nuotolinės konsultacijos?","Per Google Meet Tau patogiu laiku. Visą informaciją gausi el. paštu po registracijos."]].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
  </div></section>${cta("Neradai atsakymo?","Parašyk, mielai atsakysiu.")}`,
  "dovanu-kuponas":()=>`<section class="band"><div class="wrap gift">
   <figure class="vphoto"><img src="img/voucher.webp" alt="LEVEL UP dovanų kuponas: kreminė kortelė su auksiniu logotipu"><figcaption>Dovanų kuponas · <span id="vsum"></span></figcaption></figure>
@@ -794,12 +875,12 @@ const P={
  kontaktai:()=>`<section class="band"><div class="wrap cols">
   <div>${crumb('Kontaktai')}<h1>Susisiekime</h1>
   <p class="lead">Klausk drąsiai, atsakau per 24 valandas.</p>
-  <p style="font-size:20px;margin-top:28px">info@levelup.lt<br>+370 643 40908</p><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Vėluvos g. 47, Klaipėda</div></div>
+  <p style="font-size:20px;margin-top:28px">info@levelup.lt<br>+370 643 40908</p><p style="margin-top:18px"><b style="font-weight:500">LEVEL UP studija</b><br>Vilniaus g. 27, Vilnius · būtina išankstinė registracija</p><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Vėluvos g. 47, Klaipėda</div></div>
   ${form(false)}
- </div></section>`,
+ </div></section>${studio()}`,
  registracija:()=>`<section class="band"><div class="wrap cols">
   <div>${crumb('Registracija ir pirkimas')}<h1>Registracija</h1>
-  <p class="lead">Pasirink konsultaciją arba paketą ir parašyk, kada tau patogu. Susisieksiu ir suderinsime laiką.</p>
+  <p class="lead">Pasirink konsultaciją arba paketą ir parašyk, kada Tau patogu. Susisieksiu ir suderinsime laiką.</p>
   <img src="img/spalvos.webp" alt="Spalvinės analizės seminaras" style="width:100%;margin-top:24px;aspect-ratio:16/11;object-fit:cover"></div>
   ${form(true)}
  </div></section>`,
@@ -807,7 +888,7 @@ const P={
  taisykles:()=>legal("Taisyklės ir sąlygos",["Paslaugų užsakymas ir apmokėjimas","Skaitmeninių produktų pristatymas","Registracijos atšaukimas ir perkėlimas","Dovanų kuponų galiojimas","Atsakomybė"])
 };
 P.paslaugos=P.konsultacijos;
-function dgCard(p){return `<article class="dgc" data-c="${p.c}"><div class="cov" style="background:${p.col}"><img src="img/logo.svg" alt=""><span>${p.c}</span><b>${p.n}</b><i>PDF</i></div><div class="dgb"><h3>${p.n}</h3><p>${p.d}</p><div class="pp"><b>${eur(p.eur)}</b><button class="btn sm" data-add="d:${p.k}">Į krepšelį</button></div></div></article>`}
+function dgCard(p){return `<article class="dgc" data-c="${p.c}"><div class="cov" style="background:${p.col}"><img src="img/logo.svg" alt=""><span>${p.c}</span><b>${p.n}</b><i>PDF</i></div><div class="dgb"><h3>${p.n}</h3><p>${p.d}</p>${p.v?`<p class="vcount">${p.v.length} skirtingi gidai · rinkis savąjį</p>`:''}<div class="pp"><b>${eur(p.eur)}</b>${p.v?`<button class="btn sm" data-pick="${p.k}">Rinktis gidą</button>`:`<button class="btn sm" data-add="d:${p.k}">Į krepšelį</button>`}</div></div></article>`}
 function legal(t,parts){return `<section class="band"><div class="wrap narrow">${crumb(t)}<h1 style="margin-bottom:24px">${t}</h1><p class="ok">Demo: tikras tekstas bus įkeltas paleidžiant svetainę. Puslapis turės tokias dalis:</p><ul class="ticks">${parts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Adresas: Vėluvos g. 47, Klaipėda<br>A. s.: LT687300010137070599<br>El. paštas: info@levelup.lt, tel. +370 643 40908</div></div></section>`}
 function form(reg){return `<form id="cf">
   ${reg?`<label>Konsultacija arba paketas<select id="f-svc">${IND.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${S[k].name} · ${eur(S[k].eur)}</option>`).join('')}${Object.keys(PK).filter(k=>!PK[k].pre).map(k=>`<option value="${k}"${k===chosen?' selected':''}>Paketas: ${PK[k].name} · ${eur(PK[k].eur)}</option>`).join('')}<option value="vyrams">Paslaugos vyrams</option></select></label>
@@ -826,7 +907,7 @@ function svc(k){const s=ALL[k],isP=!!PK[k];return `<section class="svc-hero${isP
  </div><img src="img/${s.img}.webp" alt="${s.name}"></section>
  <section class="band"><div class="wrap cols">
   ${isP?`<div><h2>Kas įeina</h2><ul class="ticks">${s.inc.map(x=>`<li><a href="#${x}">${S[x].name}</a> <span style="color:var(--soft)">· ${eur(S[x].eur)}</span></li>`).join('')}${(s.extra||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  <div><h2>Kaip vyksta</h2><p style="margin-top:16px">Pradedame nuo pokalbio apie tavo tikslus, tada konsultacijos vyksta viena po kitos tau patogiu tempu. Po kiekvienos gauni gidus ir atmintines el. paštu.</p></div>`
+  <div><h2>Kaip vyksta</h2><p style="margin-top:16px">Pradedame nuo pokalbio apie Tavo tikslus, tada konsultacijos vyksta viena po kitos Tau patogiu tempu. Po kiekvienos gauni gidus ir atmintines el. paštu.</p></div>`
   :`<div><h2>Kaip tai vyksta</h2><p style="margin-top:16px">${s.how}</p></div><div><h2>Ką gausi</h2><ul class="ticks">${s.get.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
  </div></section>
  ${isP?'':packs()}
@@ -836,7 +917,7 @@ function svc(k){const s=ALL[k],isP=!!PK[k];return `<section class="svc-hero${isP
 const SZ={top:['XS','S','M','L','XL'],bot:['XS','S','M','L','XL'],out:['XS','S','M','L'],shoe:['36','37','38','39','40','41']};
 const TXT={top:'Lengvai derinamas viršus, kurį apsivilksi ir kasdien, ir į susitikimą. Tinka prie visų kolekcijos kelnių ir sijonų.',bot:'Patogaus kirpimo apačia, kuri tampa visos kapsulės pagrindu. Derinasi su kiekvienu kolekcijos viršumi.',out:'Viršutinis drabužis, kuris užbaigia derinį ir tarnaus ne vieną sezoną.',shoe:'Patogi avalynė, kuri tiks ir prie kelnių, ir prie sijonų.',bag:'Rankinė, kuri tinka prie viso LEVEL UP EDIT kolekcijos derinių.'};
 const FREE=150,COUPONS={LEVELUP10:.10,DRAUGEI15:.15};
-const item=id=>{const [t,k]=id.split(':');if(t==='g'&&G[k])return{n:G[k].n,eur:G[k].eur,img:gimg(k),dig:false,href:'#preke/'+k};const d=DG.find(x=>x.k===k);return d?{n:d.n,eur:d.eur,img:'',dig:true,href:'#stiliaus-gidai'}:null};
+const item=id=>{const [t,k]=id.split(':');if(t==='g'&&G[k])return{n:G[k].n,eur:G[k].eur,img:gimg(k),dig:false,pre:ST[k]==='pre',href:'#preke/'+k};const d=DG.find(x=>x.k===k);return d?{n:d.n,eur:d.eur,img:'',dig:true,href:'#stiliaus-gidai'}:null};
 let CART=[];try{CART=JSON.parse(localStorage.getItem('lu-cart')||'[]').filter(l=>item(l.id))}catch(e){CART=[]}
 const saveCart=()=>{try{localStorage.setItem('lu-cart',JSON.stringify(CART))}catch(e){}};
 const cartSum=()=>CART.reduce((a,l)=>a+item(l.id).eur*l.qty,0);
@@ -852,7 +933,7 @@ function paintCart(bump){const n=cartQty(),b=document.getElementById('cartn'),cb
   const s=cartSum(),left=Math.max(FREE-s,0);
   foot.innerHTML=`${physical()?`<div class="fs">${left?`Iki nemokamo pristatymo trūksta <b>${eur(left)}</b>`:'Tau pristatymas nemokamas ✓'}<div class="bar2"><i style="width:${Math.min(s/FREE*100,100)}%"></i></div></div>`:''}
    <div class="tot"><span>Tarpinė suma</span><b>${eur(s)}</b></div><a class="btn full" href="#atsiskaitymas" data-close>Į atsiskaitymą</a><button class="btn ghost full" type="button" data-close>Tęsti apsipirkimą</button>`}
-function lineHTML(l,i,ctl){const it=item(l.id);return `<div class="ln"><a class="th${it.dig?' dg':''}" href="${it.href}" data-close>${it.dig?'PDF':`<img src="${it.img}" alt="">`}</a><div><b>${it.n}</b><small>${it.dig?'Skaitmeninis gidas · atkeliaus el. paštu':l.size?'Dydis: '+l.size:'Vienas dydis'}${ctl?'':' · '+l.qty+' vnt.'}</small>${ctl?`<div>${it.dig?'':`<span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Mažiau">−</button><span>${l.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="Daugiau">+</button></span>`}<button class="rm" type="button" data-rm="${i}">Pašalinti</button></div>`:''}</div><span class="pr">${eur(it.eur*l.qty)}</span></div>`}
+function lineHTML(l,i,ctl){const it=item(l.id);return `<div class="ln"><a class="th${it.dig?' dg':''}" href="${it.href}" data-close>${it.dig?'PDF':`<img src="${it.img}" alt="">`}</a><div><b>${it.n}</b><small>${it.dig?(l.size?l.size+' · ':'')+'PDF · atkeliaus el. paštu':(l.size?'Dydis: '+l.size:'Vienas dydis')+(it.pre?' · <span class="preb">Išankstinis užsakymas</span>':'')}${ctl?'':' · '+l.qty+' vnt.'}</small>${ctl?`<div>${it.dig?'':`<span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Mažiau">−</button><span>${l.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="Daugiau">+</button></span>`}<button class="rm" type="button" data-rm="${i}">Pašalinti</button></div>`:''}</div><span class="pr">${eur(it.eur*l.qty)}</span></div>`}
 function openCart(){const d=document.getElementById('drw');d.classList.add('open');d.setAttribute('aria-hidden','false')}
 function closeCart(){const d=document.getElementById('drw');d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 document.addEventListener('click',e=>{
@@ -865,24 +946,32 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 function prodPage(k){const g=G[k],sz=SZ[g.t];const mates=SLOTS.filter(s=>s!==g.t).map(s=>OPTS[s][(OPTS[g.t].indexOf(k))%OPTS[s].length]);
  return `<section class="band"><div class="wrap">${crumb('<a href="#level-up-edit">Level Up Edit</a> / '+g.n)}
-  <div class="pdp"><div class="pdi"><img src="${gimg(k)}" alt="${g.n}"></div>
+  <div class="pdp"><div class="pdi">${ST[k]?`<span class="pcb ${ST[k]}">${ST[k]==='pre'?'Išankstinis užsakymas':'Netrukus'}</span>`:''}<img id="pdimg" src="${gimg(k)}" alt="${g.n}">${LOOK[k]?`<div class="pdth"><button type="button" class="on" data-im="${gimg(k)}"><img src="${gimg(k)}" alt=""></button>${LOOK[k].map(l=>`<button type="button" data-im="img/${l}.webp"><img src="img/${l}.webp" alt=""></button>`).join('')}</div>`:''}</div>
   <div><div class="kick">LEVEL UP EDIT · Rudens / žiemos kolekcija</div><h1 style="margin-top:10px">${g.n}</h1><div class="pz">${prc(g)}</div>
    <p style="color:var(--soft)">${TXT[g.t]}</p>
-   ${sz?`<div class="opt"><span><b style="color:var(--ink);font-weight:500">Dydis</b><a href="#duk" style="color:var(--soft)">Dydžių lentelė</a></span><div class="sizes" id="sizes">${sz.map(x=>`<button type="button">${x}</button>`).join('')}</div><div class="szerr" id="szerr"></div></div>`:''}
-   <div class="buyrow"><span class="qty" id="pq"><button type="button" data-pd="-1" aria-label="Mažiau">−</button><span>1</span><button type="button" data-pd="1" aria-label="Daugiau">+</button></span><button class="btn gold" id="padd" data-k="${k}" type="button">Į krepšelį</button></div>
-   <div class="perks"><span>Nemokamas pristatymas nuo ${eur(FREE)}</span><span>Išsiunčiame per 1–2 darbo dienas</span><span>14 dienų grąžinimas</span></div>
+   ${sz?`<div class="opt"><span><b style="color:var(--ink);font-weight:500">Dydis</b><a href="#duk" style="color:var(--soft)">Dydžių lentelė</a></span><div class="sizes" id="sizes">${sz.map(x=>`<button type="button" class="${soldOut(k,x)?'so':''}" title="${soldOut(k,x)?'Šiuo metu nėra':''}">${x}</button>`).join('')}</div><div class="szerr" id="szerr"></div></div>`:''}
+   ${ST[k]==='pre'?`<div class="stk pre"><b>Išankstinis užsakymas</b>Šios prekės dar nėra sandėlyje. Užsakyk dabar, ir išsiųsime ją per 2–3 savaites, kai tik atkeliaus.</div>`:ST[k]==='out'?`<div class="stk out"><b>Šiuo metu išparduota</b>Palik el. paštą, ir pranešime vos tik prekė vėl atsiras.</div>`:''}
+   <div class="ntf" id="ntf" hidden></div>
+   <div class="buyrow"><span class="qty" id="pq"><button type="button" data-pd="-1" aria-label="Mažiau">−</button><span>1</span><button type="button" data-pd="1" aria-label="Daugiau">+</button></span><button class="btn gold" id="padd" data-k="${k}" data-st="${ST[k]||''}" type="button">${ST[k]==='pre'?'Užsakyti iš anksto':ST[k]==='out'?'Pranešk, kai atsiras':'Į krepšelį'}</button></div>
+   <div class="perks"><span>Nemokamas pristatymas nuo ${eur(FREE)}</span><span>${ST[k]==='pre'?'Išsiunčiame per 2–3 savaites':'Išsiunčiame per 1–2 darbo dienas'}</span><span>14 dienų grąžinimas</span></div>
    <details><summary>Aprašymas ir sudėtis</summary><p>Demo: čia bus tikslus aprašymas, audinio sudėtis, priežiūra ir modelio išmatavimai.</p></details>
-   <details><summary>Pristatymas</summary><p>Omniva ir LP Express paštomatai 2,99 €, kurjeris 5,99 €, atsiėmimas studijoje Klaipėdoje nemokamai. Užsakymams nuo ${eur(FREE)} pristatymas nemokamas.</p></details>
+   <details><summary>Pristatymas</summary><p>Omniva ir LP Express paštomatai 2,99 €, kurjeris 5,99 €, atsiėmimas studijoje Vilniuje nemokamai. Užsakymams nuo ${eur(FREE)} pristatymas nemokamas.</p></details>
    <details><summary>Grąžinimas</summary><p>Nenešiotą prekę su etiketėmis gali grąžinti per 14 dienų. Pinigus grąžiname per 5 darbo dienas.</p></details>
   </div></div></div></section>
  <section class="band grey"><div class="wrap"><div class="head"><div><h2>Derinasi su</h2><p style="margin-top:10px">Daiktai iš tos pačios kapsulės, sukurti vienas kitam.</p></div><a class="more" href="#level-up-edit">Visa kolekcija →</a></div>
   <div class="shop">${mates.slice(0,3).map(m=>`<article class="prod"><a class="pl" href="#preke/${m}" aria-label="${G[m].n}"></a><div class="pimg"><img src="${gimg(m)}" alt="${G[m].n}" loading="lazy"></div><h3>${G[m].n}</h3><div class="pp"><b>${prc(G[m])}</b><a class="btn sm" href="#preke/${m}">Peržiūrėti</a></div></article>`).join('')}</div></div></section>`}
-function initProd(){const a=document.getElementById('padd');if(!a)return;let size='',q=1;const sz=document.getElementById('sizes'),qe=document.querySelector('#pq span');
- if(sz)sz.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{size=b.textContent;sz.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sz.classList.remove('err');document.getElementById('szerr').textContent=''}));
+function initProd(){
+ const sx=document.getElementById('shop2');if(sx){document.querySelectorAll('[data-sf]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.sf;document.querySelectorAll('[data-sf]').forEach(x=>x.classList.toggle('on',x===b));let n=0;sx.querySelectorAll('.pc').forEach(c=>{const ok=f==='all'||c.dataset.t===f||(f==='pre'&&c.dataset.st==='pre');c.hidden=!ok;if(ok)n++});sx.querySelectorAll('.promo').forEach(p=>p.hidden=f!=='all');document.getElementById('sxc').textContent=prek(n)}))}
+ const a=document.getElementById('padd');if(!a)return;let size='',q=1;const k=a.dataset.k,st=a.dataset.st,sz=document.getElementById('sizes'),qe=document.querySelector('#pq span'),nt=document.getElementById('ntf');
+ const label=()=>{const so=size&&soldOut(k,size);a.textContent=st==='out'||so?'Pranešk, kai atsiras':st==='pre'?'Užsakyti iš anksto':'Į krepšelį';a.classList.toggle('ghost',!!(st==='out'||so))};
+ const notify=()=>{nt.hidden=false;nt.innerHTML=`<form class="ntff"><label>Pranešime, kai <b>${G[k].n}${size?' ('+size+')':''}</b> vėl bus sandėlyje<span><input type="email" required placeholder="Tavo el. paštas"><button class="btn" type="submit">Pranešti man</button></span></label></form>`;
+  nt.querySelector('input').focus();nt.querySelector('form').onsubmit=e=>{e.preventDefault();nt.innerHTML=`<p class="ok" style="margin:0">Ačiū! Kai tik ${G[k].n.toLowerCase()}${size?' ('+size+')':''} atsiras, gausi laišką.</p>`}};
+ document.querySelectorAll('[data-im]').forEach(b=>b.addEventListener('click',()=>{const im=document.getElementById('pdimg');im.style.opacity=0;setTimeout(()=>{im.src=b.dataset.im;im.classList.toggle('ph',!b.dataset.im.includes('/c/'));im.style.opacity=1},180);document.querySelectorAll('[data-im]').forEach(x=>x.classList.toggle('on',x===b))}));
+ if(sz)sz.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{size=b.textContent;sz.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sz.classList.remove('err');document.getElementById('szerr').textContent=soldOut(k,size)?'Šio dydžio šiuo metu nėra. Galime Tau pranešti, kai atsiras.':'';nt.hidden=true;label()}));
  document.querySelectorAll('[data-pd]').forEach(b=>b.addEventListener('click',()=>{q=Math.max(1,Math.min(9,q+ +b.dataset.pd));qe.textContent=q}));
- a.addEventListener('click',()=>{if(sz&&!size){sz.classList.add('err');document.getElementById('szerr').textContent='Pasirink dydį';return}cartAdd('g:'+a.dataset.k,size,q)})}
+ a.addEventListener('click',()=>{if(st==='out'){notify();return}if(sz&&!size){sz.classList.add('err');document.getElementById('szerr').textContent='Pasirink dydį';return}if(size&&soldOut(k,size)){notify();return}cartAdd('g:'+k,size,q)})}
 const LOCK=['Klaipėda, Akropolis','Klaipėda, Maxima Taikos pr.','Vilnius, Akropolis','Vilnius, Panorama','Kaunas, Mega','Šiauliai, Saulės miestas'];
-const SHIP={omniva:['Omniva paštomatas','1–2 d. d.',2.99],lp:['LP Express paštomatas','1–2 d. d.',2.99],dpd:['DPD kurjeris į namus','1–3 d. d.',5.99],pick:['Atsiėmimas studijoje Klaipėdoje','Suderinsime laiką',0]};
+const SHIP={omniva:['Omniva paštomatas','1–2 d. d.',2.99],lp:['LP Express paštomatas','1–2 d. d.',2.99],dpd:['DPD kurjeris į namus','1–3 d. d.',5.99],pick:['Atsiėmimas studijoje Vilniuje','Suderinsime laiką',0]};
 let CO={ship:'omniva',pay:'bank',bank:'Swedbank',cpn:''};
 P.atsiskaitymas=()=>{if(!CART.length)return `<section class="band"><div class="wrap narrow">${crumb('Krepšelis')}<div class="empty"><b>Krepšelis tuščias</b>Pirmiausia išsirink prekių.</div><div class="row" style="justify-content:center"><a class="btn" href="#level-up-edit">Į parduotuvę</a><a class="btn ghost" href="#stiliaus-gidai">Stiliaus gidai</a></div></div></section>`;
  const ph=physical();
@@ -890,7 +979,7 @@ P.atsiskaitymas=()=>{if(!CART.length)return `<section class="band"><div class="w
  <form id="cof" novalidate>
   <fieldset><legend><i>1</i>Kontaktai</legend><div class="g2"><label>Vardas<input name="v" required autocomplete="given-name"></label><label>Pavardė<input name="p" required autocomplete="family-name"></label></div><div class="g2"><label>El. paštas<input name="m" type="email" required autocomplete="email" placeholder="vardas@pastas.lt"></label><label>Telefonas<input name="t" type="tel" required autocomplete="tel" placeholder="+370"></label></div></fieldset>
   ${ph?`<fieldset><legend><i>2</i>Pristatymas</legend><div class="ch">${Object.entries(SHIP).map(([k,[n,d,p]])=>`<label><input type="radio" name="ship" value="${k}"${CO.ship===k?' checked':''}><span>${n}<small>${d}</small></span><em>${shipCost(k)?eur(shipCost(k)):'Nemokamai'}</em></label>`).join('')}</div>
-   <div class="sub" id="shipx"></div></fieldset>`:`<fieldset><legend><i>2</i>Pristatymas</legend><p class="ok" style="margin:0">Krepšelyje tik skaitmeniniai gidai, todėl pristatymo nereikia. Gidai atkeliaus į tavo el. paštą iškart po apmokėjimo.</p></fieldset>`}
+   <div class="sub" id="shipx"></div></fieldset>`:`<fieldset><legend><i>2</i>Pristatymas</legend><p class="ok" style="margin:0">Krepšelyje tik skaitmeniniai gidai, todėl pristatymo nereikia. Gidai atkeliaus į Tavo el. paštą iškart po apmokėjimo.</p></fieldset>`}
   <fieldset><legend><i>3</i>Mokėjimas</legend><div class="ch">
    <label><input type="radio" name="pay" value="bank"${CO.pay==='bank'?' checked':''}><span>Elektroninė bankininkystė<small>Apmokėjimas per savo banką</small></span><em></em></label>
    <label><input type="radio" name="pay" value="card"${CO.pay==='card'?' checked':''}><span>Mokėjimo kortelė<small>Visa, Mastercard, Apple Pay, Google Pay</small></span><em></em></label></div>
@@ -909,7 +998,7 @@ function totals(){const s=cartSum(),d=Math.round(s*(COUPONS[CO.cpn]||0)*100)/100
 const eur2=n=>n.toLocaleString('lt-LT',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 function initCo(){const f=document.getElementById('cof');if(!f)return;
  const upd=()=>{const T=totals();document.getElementById('rows').innerHTML=`<div><span>Tarpinė suma</span><span>${eur2(T.s)}</span></div>${T.d?`<div><span>Nuolaida (${CO.cpn})</span><span>−${eur2(T.d)}</span></div>`:''}${physical()?`<div><span>Pristatymas</span><span>${T.sh?eur2(T.sh):'Nemokamai'}</span></div>`:''}`;document.getElementById('grand').textContent=eur2(T.t);document.getElementById('paybtn').textContent='Apmokėti '+eur2(T.t)};
- const shipx=()=>{const x=document.getElementById('shipx');if(!x)return;x.innerHTML=CO.ship==='omniva'||CO.ship==='lp'?`<label>Pasirink paštomatą<select name="lock">${LOCK.map(l=>`<option>${l}</option>`).join('')}</select></label>`:CO.ship==='dpd'?`<label>Adresas<input name="adr" required placeholder="Gatvė, namo nr., butas" autocomplete="street-address"></label><div class="g2"><label>Miestas<input name="city" required autocomplete="address-level2"></label><label>Pašto kodas<input name="zip" required placeholder="LT-" autocomplete="postal-code"></label></div>`:`<p class="fs" style="margin:0">Studija: Vėluvos g. 47, Klaipėda. Kai užsakymas bus paruoštas, parašysime ir suderinsime laiką.</p>`};
+ const shipx=()=>{const x=document.getElementById('shipx');if(!x)return;x.innerHTML=CO.ship==='omniva'||CO.ship==='lp'?`<label>Pasirink paštomatą<select name="lock">${LOCK.map(l=>`<option>${l}</option>`).join('')}</select></label>`:CO.ship==='dpd'?`<label>Adresas<input name="adr" required placeholder="Gatvė, namo nr., butas" autocomplete="street-address"></label><div class="g2"><label>Miestas<input name="city" required autocomplete="address-level2"></label><label>Pašto kodas<input name="zip" required placeholder="LT-" autocomplete="postal-code"></label></div>`:`<p class="fs" style="margin:0">Studija: Vilniaus g. 27, Vilnius. Kai užsakymas bus paruoštas, parašysime ir suderinsime laiką.</p>`};
  const payx=()=>{document.getElementById('payx').innerHTML=CO.pay==='bank'?`<div class="banks">${['Swedbank','SEB','Luminor','Šiaulių','Revolut'].map(b=>`<button type="button" class="${b===CO.bank?'on':''}">${b}</button>`).join('')}</div>`:`<p class="fs" style="margin:0">Kortelės duomenis suvesi saugiame mokėjimo partnerio lange.</p>`;
   document.querySelectorAll('.banks button').forEach(b=>b.addEventListener('click',()=>{CO.bank=b.textContent;payx()}))};
  f.querySelectorAll('[name=ship]').forEach(r=>r.addEventListener('change',()=>{CO.ship=r.value;shipx();upd()}));
@@ -925,7 +1014,7 @@ function initCo(){const f=document.getElementById('cof');if(!f)return;
   setTimeout(()=>{ov.firstChild.lastChild.textContent='Mokėjimas patvirtintas';},1100);
   setTimeout(()=>{ov.remove();window.LAST=order;CART=[];CO.cpn='';saveCart();paintCart();location.hash='#uzsakymas'},1800)})}
 P.uzsakymas=()=>{const o=window.LAST;if(!o)return P.atsiskaitymas();
- const steps=[`Patvirtinimo laiškas išsiųstas į ${esc(o.mail)}`];if(o.dig)steps.push('Skaitmeniniai gidai (PDF) jau tavo el. pašte');if(o.ph)steps.push(`Siuntą paruošime per 1–2 darbo dienas: ${esc(o.ship)}`);steps.push('Kai siunta iškeliaus, atsiųsime sekimo nuorodą');
+ const steps=[`Patvirtinimo laiškas išsiųstas į ${esc(o.mail)}`];if(o.dig)steps.push('Skaitmeniniai gidai (PDF) jau Tavo el. pašte');if(o.ph)steps.push(`Siuntą paruošime per 1–2 darbo dienas: ${esc(o.ship)}`);steps.push('Kai siunta iškeliaus, atsiųsime sekimo nuorodą');
  return `<section class="band"><div class="wrap"><div class="okp"><div class="mk">✓</div><div class="kick">Užsakymas ${o.no}</div><h1 style="margin-top:10px">Ačiū, ${esc(o.name)}!</h1><p class="lead" style="margin:16px auto 0">Tavo užsakymas priimtas ir apmokėtas (${esc(o.pay)}).</p>
  <ol class="flow">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <div class="sum" style="position:static;text-align:left;margin-top:32px">${o.lines.map((l,i)=>lineHTML(l,i,false)).join('')}<div class="grand"><span>Sumokėta</span><b>${eur2(o.T.t)}</b></div></div>
@@ -961,6 +1050,50 @@ function initVx(){const sec=document.getElementById('vx');if(!sec)return;const s
  const loop=()=>{if(!document.body.contains(sec)){running=false;return}const t=tgt();if(cur<0)cur=t;const d=t-cur;cur+=d*.09;if(Math.abs(d)<.0005){cur=t;paint(cur);running=false;return}paint(cur);vxRaf=requestAnimationFrame(loop)};
  const on=()=>{if(!document.body.contains(sec)){window.removeEventListener('scroll',on);return}if(!running){running=true;vxRaf=requestAnimationFrame(loop)}};
  window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);cur=tgt();paint(cur)}
+
+/* ---------- guide picker, studio, newsletter, shop prompts ---------- */
+const FIG={hour:'M30 8h40l-12 42 12 42H30l12-42z',pear:'M38 8h24l-4 36 22 48H20l22-48z',apple:'M36 8h28l14 40-14 44H36L22 48z',rect:'M32 8h36v84H32z',tri:'M18 8h64L60 92H40z'};
+const vcov=(p,v)=>p.k==='figuros-gidas'?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${FIG[v[1]]}" fill="none" stroke="#D1B070" stroke-width="2.5" stroke-linejoin="round"/></svg>`:`<span class="sw">${v[1].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
+function pickGuide(k){const p=DG.find(x=>x.k===k);let sel='';const box=document.createElement('div');box.className='modal';
+ box.innerHTML=`<div class="mbox gp" role="dialog" aria-label="${p.n}"><button class="x" aria-label="Uždaryti">×</button><div class="kick">${p.c} · PDF</div><h3 style="font-size:32px;margin-top:6px">${p.n}</h3><p style="color:var(--soft);margin-top:6px">${p.vl}. Nežinai savojo? <a href="#${k==='kolorito-gidas'?'spalvine-analize':'figuros-tipo-analize'}" data-x>Sužinok konsultacijoje</a></p>
+ <div class="gpv">${p.v.map(v=>`<button type="button" data-v="${v[0]}"><span class="gc${k==='figuros-gidas'?' fg':''}">${vcov(p,v)}</span><b>${v[0]}</b></button>`).join('')}</div><div class="szerr" id="gperr"></div>
+ <div class="gpf"><b class="pz2">${eur(p.eur)}</b><button class="btn gold" type="button" id="gpadd">Į krepšelį</button></div><p class="sample" style="margin-top:10px">Demo: viršeliai laikini, tikrus įkelsime, kai juos atsiųsi.</p></div>`;
+ document.body.appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));const close=()=>box.remove();box.querySelector('.x').onclick=close;box.onclick=e=>{if(e.target===box||e.target.closest('[data-x]'))close()};
+ box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sel=b.dataset.v;box.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('#gperr').textContent=''});
+ box.querySelector('#gpadd').onclick=()=>{if(!sel){box.querySelector('#gperr').textContent=p.vl;return}close();cartAdd('d:'+k,sel,1)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();pickGuide(b.dataset.pick)}});
+const studio=()=>`<section class="band studio"><div class="wrap stg">
+ <div><div class="kick">Kaip mus rasti</div><h2 style="margin-top:8px">LEVEL UP studija</h2>
+  <p class="addr"><b>Vilniaus g. 27, Vilnius</b><span>Būtina išankstinė registracija</span></p>
+  <p style="color:var(--soft);margin-top:14px">Studijoje vyksta spalvinė ir figūros analizė, privačios konsultacijos ir renginiai. Laiką suderinsime iš anksto.</p>
+  <div class="row"><a class="btn" href="#registracija">Registruotis</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Vilniaus+g.+27,+Vilnius" target="_blank" rel="noopener">Atidaryti žemėlapį</a></div>
+  <div class="vid"><span class="play">▶</span><div><b>Kaip atvykti į studiją</b><span>Video netrukus</span></div></div></div>
+ <div class="map"><iframe title="LEVEL UP studija žemėlapyje" src="https://maps.google.com/maps?q=Vilniaus%20g.%2027%2C%20Vilnius&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>`;
+const promo=i=>{const P2=[['Ar žinai, kokios spalvos Tau tinka?','Spalvinė analizė padės rinktis drabužius, kurie Tave pagražina.','spalvine-analize','Spalvinė analizė',['#f2b05e','#c58fa8','#1239a6','#7b7a3a','#4D0E12']],['Ar žinai, kokie siluetai tinka Tavo figūros tipui?','Figūros tipo analizė parodys, kurie kirpimai pabrėžia Tavo privalumus.','figuros-tipo-analize','Figūros tipo analizė',null]][i];
+ return `<a class="promo" href="#${P2[2]}"><span class="pv">${P2[4]?P2[4].map(c=>`<i style="background:${c}"></i>`).join(''):`<svg viewBox="0 0 100 100"><path d="${FIG.hour}" fill="none" stroke="#F5EFC6" stroke-width="2.5"/></svg>`}</span><span class="pt"><b>${P2[0]}</b><span>${P2[1]}</span></span><span class="pb">${P2[3]} · ${eur(S[P2[2]].eur)} →</span></a>`};
+COUPONS.LEVELUP5=.05;
+function newsletter(){let seen=false;try{seen=localStorage.getItem('lu-nl')}catch(e){}if(seen)return;let shown=false;
+ const show=()=>{if(shown)return;shown=true;window.removeEventListener('scroll',sc);const n=document.createElement('div');n.className='nl';n.setAttribute('role','dialog');n.setAttribute('aria-label','Naujienlaiškis');
+  n.innerHTML=`<button class="x" type="button" aria-label="Uždaryti">×</button><img src="img/logo.svg" alt=""><b>Gauk 5 % nuolaidą</b><p>Prenumeruok LEVEL UP naujienlaiškį: stiliaus patarimai, naujos prekės ir renginiai pirmiausia Tau.</p><form><input type="email" required placeholder="Tavo el. paštas" aria-label="El. paštas"><button class="btn" type="submit">Prenumeruoti</button></form><small>Galėsi atsisakyti bet kada. <a href="#privatumo-politika">Privatumo politika</a></small>`;
+  document.body.appendChild(n);requestAnimationFrame(()=>n.classList.add('on'));const done=()=>{try{localStorage.setItem('lu-nl','1')}catch(e){}};
+  const close=()=>{n.classList.remove('on');setTimeout(()=>n.remove(),500);done()};n.querySelector('.x').onclick=close;
+  n.querySelector('form').onsubmit=e=>{e.preventDefault();done();n.querySelector('form').outerHTML=`<div class="nlok">Ačiū! Tavo nuolaidos kodas: <b>LEVELUP5</b><span>Įvesk jį atsiskaitymo metu. Kodą išsiuntėme ir el. paštu.</span></div>`;n.querySelector('p').remove();n.querySelector('small').remove();setTimeout(close,7000)}};
+ const sc=()=>{if(scrollY>document.documentElement.scrollHeight*.35)show()};window.addEventListener('scroll',sc,{passive:true});setTimeout(show,25000)}
+
+const prek=n=>n+(n%10===1&&n%100!==11?' prekė':n%10===0||(n%100>10&&n%100<20)?' prekių':' prekės');
+const ST={knit:'pre',trench:'pre',leather:'pre',boots:'pre',burgundy:'pre',creamjeans:'pre',blazer:'out',pumps:'out'};
+const LOOK={zip:['look-1','look-3','look-2'],leggings:['look-3','look-2'],boots:['look-2','look-3'],whitetee:['look-3']};
+const wishGet=()=>{try{return JSON.parse(localStorage.getItem('lu-wish')||'[]')}catch(e){return[]}};
+function pcard(k){const g=G[k],m=SLOTS.filter(s=>s!==g.t).map(s=>OPTS[s][(OPTS[g.t].indexOf(k)+1)%OPTS[s].length]).filter(x=>G[x].t!=='bag').slice(0,2);const w=wishGet().includes(k);
+ return `<article class="pc" data-t="${g.t}" data-st="${ST[k]||''}"><a class="pci" href="#preke/${k}" aria-label="${g.n}">
+  <span class="p1"><img src="${gimg(k)}" alt="${g.n}" loading="lazy"></span>
+  ${LOOK[k]?`<span class="p2 ph"><img src="img/${LOOK[k][0]}.webp" alt="" loading="lazy"></span>`:`<span class="p2 lay"><img class="a" src="${gimg(k)}" alt="" loading="lazy">${m.map((x,i)=>`<img class="m m${i}" src="${gimg(x)}" alt="" loading="lazy">`).join('')}<em>Kaip derinti</em></span>`}
+  <span class="pcbs">${g.old?`<span class="pcb off">−${off(g)}%</span>`:''}${ST[k]==='pre'?'<span class="pcb pre">Išankstinis užsakymas</span>':ST[k]==='out'?'<span class="pcb out">Netrukus</span>':''}</span>
+  <span class="qk">Peržiūrėti</span></a>
+  <button class="wish${w?' on':''}" type="button" data-wish="${k}" aria-label="Įsiminti" aria-pressed="${w}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+  <div class="pct"><span class="br">LEVEL UP EDIT</span><a href="#preke/${k}" class="nm">${g.n}</a><span class="pr">${g.old?`<s>${eur(g.old)}</s> `:''}${eur(g.eur)}</span>${SZ[g.t]?`<span class="szs">${SZ[g.t].join(' · ')}</span>`:''}</div></article>`}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(!w)return;e.preventDefault();const k=w.dataset.wish;let l=wishGet();l=l.includes(k)?l.filter(x=>x!==k):[...l,k];try{localStorage.setItem('lu-wish',JSON.stringify(l))}catch(err){}w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'));if(w.classList.contains('on'))toast('Įsiminta: '+G[k].n)});
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function buy(k){const p=DG.find(x=>x.k===k);const box=document.createElement('div');box.className='modal';box.innerHTML=`<div class="mbox" role="dialog" aria-label="Pirkimas"><button class="x" aria-label="Uždaryti">×</button><h3>${p.n}</h3><p style="color:var(--soft)">${eur(p.eur)} · PDF</p>
   <form id="bf"><label>El. paštas, kur atsiųsti gidą<input id="bmail" type="email" required placeholder="vardas@pastas.lt"></label><button class="btn" type="submit">Apmokėti ${eur(p.eur)}</button></form><ol class="flow" id="flow"></ol><p class="sample">Demo: mokėjimas ir laiškas tik imituojami.</p></div>`;
@@ -981,7 +1114,7 @@ function reveal(){
   t.forEach(el=>{if(el.closest('.vhero'))return;el.classList.add('rv');rvObs.observe(el)});
 }
 function render(){
-  clearInterval(capTimer);
+  clearInterval(capTimer);try{closeCart()}catch(e){}document.querySelectorAll('.modal').forEach(m=>m.remove());
   const id=(location.hash||'#pradzia').slice(1);
   const page=ALL[id]?()=>svc(id):id.startsWith('preke/')&&G[id.slice(6)]?()=>prodPage(id.slice(6)):P[id]||P.pradzia;
   app.innerHTML=page();
@@ -1010,7 +1143,7 @@ document.getElementById('menu').addEventListener('click',e=>{const n=document.ge
  acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
  if(y<120||acc<-8)h.classList.remove('hide');else if(acc>12)h.classList.add('hide')},{passive:true})})();
 window.addEventListener('hashchange',render);
-render();paintCart();
+render();paintCart();newsletter();
 }
 </script>
 
