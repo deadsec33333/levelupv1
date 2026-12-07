@@ -8,7 +8,7 @@
 <title>LEVEL UP demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Libre+Caslon+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed and elegant: a stylist's own studio
    IDEA a fashion lookbook / editorial magazine: big photos, serif titles, thin gold rules
@@ -560,6 +560,90 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 .stk{margin-top:18px;border-left:2px solid #A5BCD6;padding:10px 14px;font-size:14px;color:var(--soft);background:rgba(245,239,198,.04)}.stk b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}.stk.out{border-color:#4D0E12}
 .ntf{margin-top:14px}.ntff label{color:var(--ink)}.ntff span{display:flex;gap:8px;margin-top:6px}.ntff input{flex:1;min-width:0}
 .preb{color:#e6dcb4;font-style:italic}
+
+/* ---------- editorial service page ---------- */
+.mag{--mi:#231815;--mb:#4D0E12;background:#F5EFC6;color:var(--mi);padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(56px,7vw,96px);overflow:hidden}
+.mag a{color:inherit}
+.mag .mw{max-width:1240px;margin:0 auto}
+.mag-top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #231815;padding-bottom:10px;font:500 11px/1.4 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.mag-top i{font:italic 400 17px/1 'Bodoni Moda',serif;letter-spacing:0;text-transform:none}
+.mag-top .crumb{margin:0;color:var(--mi);font-size:11px;letter-spacing:.14em}.mag-top .crumb a{color:var(--mi);text-decoration:none}
+.mag-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,56px)}
+.mag-h{font-family:'Bodoni Moda',serif;font-weight:400;line-height:.86;margin:0;color:var(--mi)}
+.mag-h em{display:block;font-style:italic;font-size:clamp(64px,10.5vw,148px);letter-spacing:-.035em;margin-bottom:.2em}
+.mag-h span{display:block;text-transform:uppercase;font-size:clamp(38px,6.4vw,92px);letter-spacing:-.02em;line-height:1.05}
+.mag-by{margin:22px 0 0;font:500 11px/1.5 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.mag-by b{font-weight:600}
+.mag-deck{font:italic 400 clamp(20px,1.9vw,25px)/1.4 'Bodoni Moda',serif;margin:26px 0 0;max-width:30ch;border-left:2px solid var(--mb);padding-left:18px}
+.mag-num{position:relative;width:clamp(150px,16vw,210px);aspect-ratio:1;margin:0 0 18px auto}
+.mag-num svg{position:absolute;inset:0;width:100%;height:100%;animation:magspin 40s linear infinite}
+.mag-num text{font:500 9.5px Jost,sans-serif;letter-spacing:.32em;fill:var(--mi)}
+.mag-num b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(84px,9vw,124px)/1 'Bodoni Moda',serif;color:var(--mi)}
+@keyframes magspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.mag-num svg{animation:none}}
+.mag-ph{position:relative}
+.mag-ph .m1{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.mag-ph .m2{position:absolute;width:42%;aspect-ratio:3/4;object-fit:cover;left:-16%;bottom:-9%;border:8px solid #F5EFC6;box-shadow:0 18px 40px rgba(35,24,21,.18)}
+.mag-ph .vc{position:absolute;right:-26px;top:0;writing-mode:vertical-rl;font:500 10px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.mag-g .mag-cols{margin-top:clamp(40px,5vw,64px)}
+.mag-cols{column-count:2;column-gap:36px;column-rule:1px solid rgba(35,24,21,.25);font:400 16px/1.72 'Libre Caslon Text',Georgia,serif;text-align:left}
+.mag-cols p{margin:0 0 1em}
+.mag-cols .dc::first-letter{float:left;font:400 5.6em/.78 'Bodoni Moda',serif;margin:.06em .1em 0 0;color:var(--mb)}
+.mag-cols h4{font:600 11px/1.4 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:1.6em 0 .6em;break-after:avoid}
+.mag-q{margin:clamp(56px,7vw,96px) auto 0;max-width:900px;text-align:center;padding:36px 0;border-top:1px solid var(--mi);border-bottom:1px solid var(--mi);font:italic 400 clamp(30px,4vw,56px)/1.15 'Bodoni Moda',serif;color:var(--mb)}
+.mag-q::before{content:"“";display:block;font-size:2.4em;line-height:.6;margin-bottom:6px}
+.mag-q cite{display:block;margin-top:18px;font:500 11px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mi);font-style:normal}
+.mag-get{margin-top:clamp(56px,7vw,96px)}
+.mag-get h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:0 0 30px;color:var(--mi)}
+.mag-get h3 em{font-style:italic}
+.mag-get ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));column-gap:20px;border-top:1px solid var(--mi)}
+.mag-get li{padding:22px 24px 26px 0;border-bottom:1px solid rgba(35,24,21,.25);font:400 16px/1.55 'Libre Caslon Text',Georgia,serif}
+.mag-get li i{display:block;font:italic 400 46px/1 'Bodoni Moda',serif;color:var(--mb);margin-bottom:10px}
+.mag-buy{margin-top:clamp(56px,7vw,96px);background:#4D0E12;color:#F5EFC6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px)}
+.mag-buy .pr{font:300 clamp(48px,6vw,80px)/1 Jost,sans-serif;letter-spacing:-.02em}
+.mag-buy p{margin:0;font:italic 400 20px/1.4 'Bodoni Moda',serif}
+.mag-buy small{display:block;font:500 11px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-style:normal;opacity:.8}
+.mag-buy .row{margin:0}
+.mag-buy .btn{background:#F5EFC6;color:#231815;border-color:#F5EFC6}.mag-buy .btn:hover{background:transparent;color:#F5EFC6}
+.mag-buy .btn.ghost{background:transparent;color:#F5EFC6;border-color:rgba(245,239,198,.6)}.mag-buy .btn.ghost:hover{background:#F5EFC6;color:#231815}
+.mag-nx{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:16px;border-top:1px solid var(--mi);font:500 11px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.mag-nx a{text-decoration:none}.mag-nx a b{display:block;margin-top:6px;font:italic 400 24px/1.1 'Bodoni Moda',serif;letter-spacing:0;text-transform:none}
+.mag-nx a:hover b{color:var(--mb)}.mag-nx a:last-child{text-align:right}
+.list .lnum{font:italic 400 18px 'Bodoni Moda',serif;color:var(--soft);margin-right:14px;vertical-align:.4em}
+@media(max-width:960px){.mag-g{grid-template-columns:minmax(0,1fr)}.mag-g .mag-cols{order:3}.mag-num{margin:0 0 -40px auto;position:relative;z-index:1}.mag-ph{margin:0 12px 0 16%}.mag-ph .vc{right:-20px}.mag-buy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mag-cols{column-count:1;text-align:left}.mag-top .crumb{display:none}.mag-ph{margin:0 18px 0 22%}}
+
+.mag-cols.one{column-count:1;max-width:62ch}
+.mag-sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid var(--mi)}
+.msh span{display:block;font:italic 400 clamp(56px,7vw,96px)/.9 'Bodoni Moda',serif;color:var(--mb)}
+.msh h3{font:400 clamp(28px,3vw,42px)/1.08 'Bodoni Moda',serif;margin:14px 0 0;color:var(--mi)}
+.msb>*+*{margin-top:28px}
+.msteps{display:grid;gap:0}
+.mst{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:20px;padding:22px 0;border-bottom:1px solid rgba(35,24,21,.25)}
+.mst:first-child{padding-top:0}
+.mst i{grid-row:span 3;font:italic 400 64px/.9 'Bodoni Moda',serif;color:var(--mb)}
+.mst h4{margin:0 0 10px;font:600 11px/1.4 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.mst p{margin:0 0 .8em;font:400 16px/1.7 'Libre Caslon Text',Georgia,serif}
+.mag-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));column-gap:24px;border-top:1px solid var(--mi)}
+.mag-ol li{padding:20px 0 24px;border-bottom:1px solid rgba(35,24,21,.25);font:400 16px/1.55 'Libre Caslon Text',Georgia,serif}
+.mag-ol li i{display:block;font:italic 400 42px/1 'Bodoni Moda',serif;color:var(--mb);margin-bottom:10px}
+.mag-where{margin-top:clamp(56px,7vw,96px);background:#231815;color:#F5EFC6;padding:clamp(28px,4vw,56px)}
+.mwh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid rgba(245,239,198,.3);padding-bottom:22px}
+.mwh h3{font:italic 400 clamp(32px,4vw,56px)/1 'Bodoni Moda',serif;margin:0;color:#F5EFC6}
+.mwh .dur{font:300 clamp(28px,3vw,40px)/1 Jost,sans-serif;text-align:right}
+.mwh .dur small{display:block;font:500 11px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px;opacity:.75}
+.mwr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;margin-top:26px}
+.mwr h4,.mwreg h4{margin:0 0 10px;font:600 11px/1.4 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F5EFC6}
+.mwr p,.mwreg p,.mwn{margin:0;font:400 15px/1.65 'Libre Caslon Text',Georgia,serif;color:#e6dcb4}
+.mwn{margin-top:26px;font-style:italic}
+.mwreg{margin-top:26px;padding-top:22px;border-top:1px solid rgba(245,239,198,.3);max-width:70ch}
+.mag-out{margin:clamp(56px,7vw,96px) auto 0;max-width:30ch;text-align:center;font:italic 400 clamp(26px,3.2vw,44px)/1.25 'Bodoni Moda',serif;color:var(--mi)}
+.mag-out span{display:inline-block;font-size:.4em;margin-left:.4em;vertical-align:.25em;color:var(--mb);font-style:normal}
+.fmt{display:inline-flex;margin-top:16px;border:1px solid rgba(245,239,198,.6)}
+.fmt button{background:transparent;color:#F5EFC6;border:0;padding:10px 20px;font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.fmt button.on{background:#F5EFC6;color:#4D0E12}
+@media(max-width:960px){.mag-sec{grid-template-columns:minmax(0,1fr);gap:8px}.mwh .dur{text-align:left}}
+@media(max-width:600px){.mag-ol li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:16px 0}.mag-ol li i{font-size:30px;margin:0}.mst{grid-template-columns:44px minmax(0,1fr)}.mst i{font-size:46px}}
 </style>
 
 <div class="demo"><b>Demo</b> · naujos svetainės maketas · adresas: <span id="url">levelup.lt/</span></div>
@@ -581,7 +665,7 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
  </div></div><div class="wrap">
   <div class="grid">
     <div><h4>LEVEL UP</h4><p style="max-width:32ch">Asmeninio stiliaus ir įvaizdžio konsultacijos Vilniuje ir nuotoliu. Įkūrėja Augustė Beatričė.</p><button class="ftopb" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Į viršų ↑</button></div>
-    <div><h4>Konsultacijos</h4><a href="#spalvine-analize">Spalvinė analizė</a><a href="#figuros-tipo-analize">Figūros tipo analizė</a><a href="#asmeninis-apsipirkimas">Asmeninis apsipirkimas</a><a href="#spintos-revizija">Spintos revizija</a><a href="#ivaizdzio-krypties-nustatymas">Įvaizdžio kryptis</a><a href="#privati-konsultacija">Privati konsultacija</a></div>
+    <div><h4>Konsultacijos</h4><a href="#spalvine-analize">Spalvinė analizė</a><a href="#figuros-tipo-analize">Figūros tipo analizė</a><a href="#asmeninis-apsipirkimas">Asmeninis apsipirkimas</a><a href="#spintos-revizija">Spintos revizija</a><a href="#privati-konsultacija">Privati konsultacija</a></div>
     <div><h4>Parduotuvė</h4><a href="#level-up-edit">Level Up Edit</a><a href="#stiliaus-gidai">Stiliaus gidai</a><a href="#online-mokymai">Online mokymai</a><a href="#renginiai">Renginiai</a><a href="#dovanu-kuponas">Dovanų kuponas</a></div>
     <div><h4>Informacija</h4><a href="#apie">Apie mane</a><a href="#duk">D.U.K.</a><a href="#kontaktai">Kontaktai</a><a href="#privatumo-politika">Privatumo politika</a><a href="#taisykles">Taisyklės ir sąlygos</a><a href="https://www.instagram.com/auguste_bruze/">Instagram</a></div>
   </div>
@@ -594,17 +678,17 @@ footer .legal{border-top:1px solid rgba(245,239,198,.18);padding-block:18px;font
 /* ---------- services ---------- */
 const S={
  "spalvine-analize":{name:"Spalvinė analizė",img:"spalvos",eur:155,unit:"su elektroniniu kolorito gidu",
-  short:"Atspalviai, kurie Tau tinka labiausiai ir tarpusavyje dera.",
+  short:"Pirmasis žingsnis Tavo asmeninio stiliaus link.",
   lead:"Asmeninė spalvinė analizė padeda suprasti, kokie atspalviai Tau tinkamiausi ir tarpusavyje geriausiai dera. Juos žinodama lengviau išsirinksi rūbus, avalynę ir aksesuarus, ir nebešvaistysi pinigų klaidingiems pirkiniams.",
   how:"Susitikimo metu naudodama specialias drapiruotes nustatysiu Tavo spalvinio kolorito tipą. Susipažinsi su spalvų teorija: šiltomis, šaltomis ir neutraliomis spalvomis, jų poveikiu ir kaip jas atskirti. Aptarsime kontrastus aprangoje. Paslauga vyksta gyvai arba nuotoliu.",
   get:["Aiškiai žinosi savo kolorito tipą ir atskirsi tinkančias spalvas","Mokėsi pasirinkti rūbus ir juos derinti tarpusavyje","Žinosi, kokių atspalvių dažus rinktis plaukams","Derinsi makiažo atspalvius prie savęs ir aprangos","Kolorito gidas atkeliaus į el. paštą automatiškai"]},
  "figuros-tipo-analize":{name:"Figūros tipo analizė",img:"styling",eur:65,unit:"1 valanda, su figūros gidu",
-  short:"Siluetai ir kirpimai, kurie pabrėžia Tavo privalumus.",
+  short:"Pažink savo proporcijas ir atrask Tau tinkamiausius drabužius.",
   lead:"Asmeninė konsultacija, kurios metu nustatomas Tavo kūno tipas, įvertinamos proporcijos ir pateikiamos individualios stiliaus rekomendacijos.",
   how:"Konsultacija trunka 1 valandą. Ji gali vykti ir nuotoliu, iš Tavo atsiųstų nuotraukų. Į kainą įeina individualus figūros gidas.",
   get:["Žinosi savo kūno tipą ir proporcijas","Suprasi, kokie siluetai ir kirpimai Tau tinka","Mokėsi išryškinti savo privalumus","Apsipirksi užtikrinčiau ir greičiau"]},
  "asmeninis-apsipirkimas":{name:"Asmeninis apsipirkimas",img:"hero",eur:340,unit:"parduotuvėse arba nuotoliu",
-  short:"Kartu išrenkame drabužius, kurie tinka ir dera tarpusavyje.",
+  short:"Pamiršk spontaniškus pirkinius – atrask drabužius, kurie atitinka Tavo stilių, poreikius ir kuria harmoningą garderobą.",
   lead:"Kartu einame į Tavo pasirinktas parduotuves arba apsiperkame nuotoliu. Parodau Tau pritaikytus derinius ir išmokau, kaip juos kurti pačiai.",
   how:"Gyvai: susitinkame parduotuvėse. Nuotoliu: atsiunčiu Tau parinktų drabužių, avalynės ir aksesuarų nuorodas, o stiliaus klausimus aptariame video skambučiu.",
   get:["Aptarsime Tavo stiliaus braižą","Pamatysi individualiai pritaikytus derinius įvairioms progoms","Žinosi, kas Tau tinka, o ko nesirinkti","Išmoksi derinimo subtilybių ir įvaizdžio triukų"]},
@@ -613,13 +697,8 @@ const S={
   lead:"Analizuojame Tavo drabužių ir aksesuarų modelius, spalvas ir stilių. Mylimiems drabužiams suteiksime antrą gyvenimą, nes iš jų sukursime naujus komplektus.",
   how:"Revizija vyksta Tavo namuose arba nuotoliu: atsiunti nuotraukas ir atsakai į klausimyną, o išvadas gauni el. paštu per dvi savaites. Registruodamasi pažymėk, ko norėtum išgerti.",
   get:["Sužinosi pagrindines savo pirkinių klaidas","Nereikalingi daiktai paliks spintą","Pamatysi, kas iš turimų drabužių tampa Tavo stiliaus dalimi","Gausi pirkinių sąrašą funkcionaliam garderobui"]},
- "ivaizdzio-krypties-nustatymas":{name:"Įvaizdžio krypties nustatymas",img:"portrait",eur:120,unit:"konsultacija",
-  short:"Kai nežinai savo stiliaus krypties ir nori aiškaus plano.",
-  lead:"Analizuojame Tavo drabužių ir aksesuarų modelius, spalvas bei stilių ir parenkame, kas geriausiai pabrėžtų Tavo stilių ir atspindėtų tinkamą įvaizdį.",
-  how:"Po konsultacijos tiksliai suprasi, koks įvaizdis Tau tinka geriausiai, ir atrasi savo asmeninį stilių.",
-  get:["Pamatysi, kokie drabužiai gali tapti Tavo stiliaus dalimi","Sužinosi pagrindines klaidas kuriant derinius","Suprasi, koks stilius tinka būtent Tau","Išmoksi kurti derinius, atspindinčius Tave"]},
  "privati-konsultacija":{name:"Privati įvaizdžio konsultacija",img:"portrait",eur:150,unit:"asmeninis pokalbis",
-  short:"Objektyvi profesionalės nuomonė apie Tavo įvaizdį.",
+  short:"Nežinai, nuo ko pradėti savo stiliaus pokyčius? Skirkime laiko Tavo įvaizdžiui ir atraskime, kokie sprendimai padėtų jį atskleisti.",
   lead:"Asmeninis pokalbis su LEVEL UP įkūrėja ir įvaizdžio eksperte Auguste Beatriče. Skirta norinčioms lavinti estetikos pojūtį ir sužinoti, kaip ištaisyti daromas klaidas įvaizdyje.",
   how:"Susitinkame gyvai arba per Google Meet. Atsineši savo klausimus, o aš atvirai įvertinu Tavo įvaizdį ir pasiūlau konkrečius žingsnius.",
   get:["Objektyvus Tavo įvaizdžio įvertinimas","Atsakymai į Tau rūpimus stiliaus klausimus","Konkretūs patarimai, ką keisti pirmiausia","Kryptis tolesniems pokyčiams"]}
@@ -743,7 +822,7 @@ const RHL=[["Dabar iš tiesų žinau, kas man tinka, o kas ne",""],["Rezultatai 
 const REV=[["Labai džiaugiuosi pasirinkusi LEVEL UP savo asmeninio stiliaus paieškoms. Dabar iš tiesų žinau ir suprantu, kokius drabužius pasirinkti, kas man tinka, o kas ne. Augustė dirba iš visos širdies, profesionaliai ir turi be galo daug žinių.","Laura K."],["Pasirinkau asmeninio stiliaus formavimo paslaugą ir jaučiuosi labai patenkinta. Rezultatai pranoko lūkesčius. Išmokau tinkamai rengtis, atlikti sau tinkantį makiažą ir sužinojau begales triukų, kaip kurti savo įvaizdį.","Monika V."],["Atstovauju savo pačios įkurtą verslą. Pastebėjau, kad mano stilius nieko nesako nei apie mano charakterį, nei pasiekimus. Augustė man sukūrė įvaizdį pagal mano asmenybę ir net verslo pobūdį. Dabar jaučiuosi taip, lyg galėčiau nuversti kalnus!","Gertrūda A."],["Išmėginau spintos reviziją online, rezultatu likau labai patenkinta. Patarimai ir derinių idėjos parinkti individualiai. Atradau naujų būdų, kaip derinti jau pabodusius drabužius. Augustė maloniai bendraujanti ir profesionali. Rekomenduoju!","Martyna S."],["Džiaugiuosi bendraudama su Auguste. Ji puikiai išmano mados tendencijas ir protokolo reikalavimus, jaučia man tinkančias spalvų gamas ir geba paversti mano skonį stilingais deriniais, išlaikant individualumą.","Agnė Čivilytė"],["Profesionali, išmananti ir mylinti savo darbą. Niekada nepalieka neatsakytų klausimų. Operatyvi! Bendrauti vienas malonumas. Ačiū, Auguste!","Jurgita Norkienė"],["Su stilistės Augustės pagalba išmokau, kaip rengtis, supratau, kokios spalvos tinka ir kokių geriau vengti, kaip dažytis pagal savo privalumus. Praėjus kuriam laikui po garderobo pakeitimo galiu teigti: tai tikras pasitikėjimo savimi postūmis!","Aistė Daukaitė"],["Esu labai patenkinta suteiktomis paslaugomis. Geriausias pasirinkimas asmeniniam įvaizdžio formavimui!","Emilija Bučytė"]];
 const imarq=()=>{const row=['zip','fur','tee','loafers','skirt'].map(k=>`<a href="#level-up-edit" title="${G[k].n} · ${eur(G[k].eur)}"><img src="${gimg(k)}" alt="${G[k].n}" decoding="async"><span>${G[k].n}</span><em>${prc(G[k])}</em></a>`).join('');return `<div class="imarq" aria-label="LEVEL UP EDIT prekės"><div>${row.repeat(4)}</div></div>`};
 const marq=()=>`<div class="marq" aria-hidden="true"><div>${'<span>LEVEL UP</span>'.repeat(12)}</div></div>`;
-const CATS=[["konsultacijos","Individualios konsultacijos","6 konsultacijos ir 2 paketai"],["level-up-edit","Parduotuvė","LEVEL UP EDIT"],["renginiai","Renginiai","Seminarai ir vakarai"],["stiliaus-gidai","Stiliaus gidai","Skaitmeniniai produktai"],["online-mokymai","Online mokymai","Mokykis savo tempu"]];
+const CATS=[["konsultacijos","Individualios konsultacijos","5 konsultacijos ir paketai"],["level-up-edit","Parduotuvė","LEVEL UP EDIT"],["renginiai","Renginiai","Seminarai ir vakarai"],["stiliaus-gidai","Stiliaus gidai","Skaitmeniniai produktai"],["online-mokymai","Online mokymai","Mokykis savo tempu"]];
 const indCards=()=>`<div class="six">${IND.map(k=>`<a class="card" href="#${k}"><h3>${S[k].name}</h3><p style="color:var(--soft)">${S[k].short}</p><div class="price">${eur(S[k].eur)}</div><div class="more">Plačiau →</div></a>`).join('')}</div>`;
 const packs=()=>`<section class="band burg"><div class="wrap">
   <div class="head"><div><h2>Paslaugų paketai</h2><p style="margin-top:10px">Kelios konsultacijos kartu – mažesnė kaina ir vientisas rezultatas.</p></div></div>
@@ -814,7 +893,7 @@ const P={
  </div></section>${studio()}`,
  konsultacijos:()=>`<section class="band"><div class="wrap">${crumb('Individualios konsultacijos')}
   <h1 style="margin-bottom:16px">Individualios konsultacijos</h1><p class="lead" style="margin-bottom:40px">Kiekviena konsultacija – atskiras žingsnis. Arba rinkis paketą ir sutaupyk.</p>
-  <div class="list">${IND.map(k=>`<a href="#${k}"><h3>${S[k].name}</h3><p>${S[k].short}</p><span class="price">${eur(S[k].eur)}</span></a>`).join('')}</div>
+  <div class="list">${IND.map(k=>`<a href="#${k}"><h3><i class="lnum">${String(IND.indexOf(k)+1).padStart(2,'0')}</i>${S[k].name}</h3><p>${S[k].short}</p><span class="price">${eur(S[k].eur)}</span></a>`).join('')}</div>
  </div></section>${packs()}${cta()}`,
  "level-up-edit":()=>`<section class="band edit"><div class="wrap editg">
   <div>${crumb('Level Up Edit')}<h1>LEVEL UP EDIT</h1>
@@ -862,7 +941,7 @@ const P={
   <div class="list" style="margin-top:40px">${[["Įvaizdžio formavimas vyrams","Drabužiai, kirpimas ir kitos įvaizdžio detalės vienoje visumoje."],["Stiliaus formavimas vyrams","Aprangos stilius, drabužių parinkimas ir įrankiai kurti garderobą pačiam."],["Spintos revizija vyrams","Spintos peržiūra, nauji deriniai ir pirkinių sąrašas. Galima ir nuotoliu."]].map(([a,b])=>`<a href="#registracija"><h3>${a}</h3><p>${b}</p><span class="more">Registruotis →</span></a>`).join('')}</div>
  </div></section>${cta("Turi klausimų?","Parašyk, ir pasiūlysiu tinkamiausią variantą.")}`,
  duk:()=>`<section class="band"><div class="wrap narrow">${crumb('D.U.K.')}<h1 style="margin-bottom:40px">Dažniausi klausimai</h1>
-  ${[["Kuo skiriasi stiliaus formavimas nuo įvaizdžio formavimo?","Stiliaus formavimas (590 €) – asmeninis apsipirkimas ir spintos revizija. Įvaizdžio formavimas (850 €) apima visas šešias individualias konsultacijas: spalvinę ir figūros analizę, įvaizdžio kryptį, privačią konsultaciją, apsipirkimą ir spintos reviziją."],["Kada gausiu nupirktą stiliaus gidą?","Iškart. Apmokėjus laiškas su saugia atsisiuntimo nuoroda atkeliauja automatiškai."],["Gavau kodą konsultacijoje. Ką su juo daryti?","Įvesk jį puslapyje „Stiliaus gidai“, ir Tau skirtas gidas atkeliaus į el. paštą."],["Ar galiu klausti po konsultacijos?","Taip. Klausimus rašyk el. paštu, atsakysiu per 24 valandas."],["Kaip vyksta spintos revizija nuotoliu?","Atsiunti drabužių, aksesuarų ir avalynės nuotraukas, atsakai į kelis klausimus. Rezultatus gausi el. paštu per dvi savaites."],["Kaip vyksta nuotolinės konsultacijos?","Per Google Meet Tau patogiu laiku. Visą informaciją gausi el. paštu po registracijos."]].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
+  ${[["Kuo skiriasi stiliaus formavimas nuo įvaizdžio formavimo?","Stiliaus formavimas (590 €) – asmeninis apsipirkimas ir spintos revizija. Įvaizdžio formavimas (850 €) apima visas penkias individualias konsultacijas: spalvinę ir figūros analizę, įvaizdžio kryptį, privačią konsultaciją, apsipirkimą ir spintos reviziją."],["Kada gausiu nupirktą stiliaus gidą?","Iškart. Apmokėjus laiškas su saugia atsisiuntimo nuoroda atkeliauja automatiškai."],["Gavau kodą konsultacijoje. Ką su juo daryti?","Įvesk jį puslapyje „Stiliaus gidai“, ir Tau skirtas gidas atkeliaus į el. paštą."],["Ar galiu klausti po konsultacijos?","Taip. Klausimus rašyk el. paštu, atsakysiu per 24 valandas."],["Kaip vyksta spintos revizija nuotoliu?","Atsiunti drabužių, aksesuarų ir avalynės nuotraukas, atsakai į kelis klausimus. Rezultatus gausi el. paštu per dvi savaites."],["Kaip vyksta nuotolinės konsultacijos?","Per Google Meet Tau patogiu laiku. Visą informaciją gausi el. paštu po registracijos."]].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
  </div></section>${cta("Neradai atsakymo?","Parašyk, mielai atsakysiu.")}`,
  "dovanu-kuponas":()=>`<section class="band"><div class="wrap gift">
   <figure class="vphoto"><img src="img/voucher.webp" alt="LEVEL UP dovanų kuponas: kreminė kortelė su auksiniu logotipu"><figcaption>Dovanų kuponas · <span id="vsum"></span></figcaption></figure>
@@ -892,14 +971,51 @@ function dgCard(p){return `<article class="dgc" data-c="${p.c}"><div class="cov"
 function legal(t,parts){return `<section class="band"><div class="wrap narrow">${crumb(t)}<h1 style="margin-bottom:24px">${t}</h1><p class="ok">Demo: tikras tekstas bus įkeltas paleidžiant svetainę. Puslapis turės tokias dalis:</p><ul class="ticks">${parts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="seller"><b>Pardavėjas</b><br>Augustė Beatričė Bučytė<br>Individualios veiklos pažymėjimo Nr. 1077566<br>Adresas: Vėluvos g. 47, Klaipėda<br>A. s.: LT687300010137070599<br>El. paštas: info@levelup.lt, tel. +370 643 40908</div></div></section>`}
 function form(reg){return `<form id="cf">
   ${reg?`<label>Konsultacija arba paketas<select id="f-svc">${IND.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${S[k].name} · ${eur(S[k].eur)}</option>`).join('')}${Object.keys(PK).filter(k=>!PK[k].pre).map(k=>`<option value="${k}"${k===chosen?' selected':''}>Paketas: ${PK[k].name} · ${eur(PK[k].eur)}</option>`).join('')}<option value="vyrams">Paslaugos vyrams</option></select></label>
-  <label>Kaip vyks<select id="f-way"><option>Gyvai</option><option>Nuotoliu</option></select></label>`:''}
+  <label>Kaip vyks<select id="f-way">${['Gyvai','Nuotoliu'].map(o=>`<option${o===chosenFmt?' selected':''}>${o}</option>`).join('')}</select></label>`:''}
   <label>Vardas<input id="f-name" required autocomplete="name"></label>
   <div class="two"><label>El. paštas<input id="f-mail" type="email" required autocomplete="email"></label><label>Telefonas<input id="f-tel" type="tel" autocomplete="tel"></label></div>
   ${reg?`<label>Ko norėtum išgerti susitikimo metu?<input id="f-drink" placeholder="Pvz. kava su pienu, putojantis vynas"></label>`:''}
   <label>Žinutė<textarea id="f-msg" rows="4"></textarea></label>
   <label class="check"><input type="checkbox" id="f-ok" required> Sutinku su <a href="#privatumo-politika">privatumo politika</a></label>
   <button class="btn" type="submit">${reg?'Registruotis':'Siųsti klausimą'}</button><div id="fok"></div></form>`}
-function svc(k){const s=ALL[k],isP=!!PK[k];return `<section class="svc-hero${isP?' burgh':''}"><div class="txt">
+const TX={"spalvine-analize": {"short": "Pirmasis žingsnis Tavo asmeninio stiliaus link.", "dur": "apie 1,5 valandos", "fmt": true, "intro": ["Ar pastebėjai, kad vienos spalvos suteikia veidui gyvybingumo, išryškina bruožus ir leidžia atrodyti pailsėjusiai, o kitos, atrodytų, visai nepastebimai juos užgožia? Tai lemia Tavo individualus koloritas.", "Spalvinė analizė – tai individualus procesas, kurio metu, naudojant specialias spalvines drapiruotes, nustatoma, kokios spalvos, jų atspalviai, intensyvumas ir kontrastai geriausiai dera su natūraliais bruožais.", "Tačiau spalvinė analizė – kur kas daugiau nei atsakymas į klausimą, kokios spalvos tinka. Tai pirmasis ir vienas svarbiausių asmeninio stiliaus formavimo žingsnių. Tik pažinusi savo koloritą galėsi sąmoningai rinktis drabužių, aksesuarų ir makiažo spalvas, lengviau jas derinti tarpusavyje ir kurti harmoningą, tarpusavyje derantį garderobą."], "quote": "Tai pirmasis ir vienas svarbiausių asmeninio stiliaus formavimo žingsnių.", "secs": [{"h": "Kaip vyksta spalvinė analizė?", "p": ["Analizės metu, naudojant specialias spalvines drapiruotes, vertinamas skirtingų spalvų poveikis Tavo veidui. Stebima, kaip jos išryškina natūralų odos atspalvį, akių ir plaukų spalvą, pabrėžia veido bruožus ar, priešingai, išryškina nepageidaujamus šešėlius.", "Taip nustatomas Tavo individualus koloritas ir jam būdingi niuansai. Kiekvienas koloritas yra savitas, todėl svarbu pažinti ne tik bendrą spalvinę kryptį, bet ir individualius atspalvių, spalvų intensyvumo bei kontrastingumo ypatumus."]}, {"h": "Ką gausi po spalvinės analizės?", "p": ["Po analizės geriau suprasi savo spalvinį identitetą ir turėsi aiškesnes gaires, kuriomis galėsi vadovautis kurdama savo įvaizdį."], "list": ["Pažinsi spalvas ir atspalvius, kurie geriausiai dera su Tavo natūraliu koloritu.", "Sužinosi, kokių spalvų drabužius verta rinktis ir kokių atspalvių ieškoti apsiperkant.", "Išmoksi derinti spalvas tarpusavyje ir kurti harmoningus aprangos derinius.", "Geriau suprasi, kokie aksesuarai, papuošalai ir makiažo atspalviai papildo Tavo išvaizdą.", "Galėsi sąmoningiau formuoti garderobą, kuriame daugiau tarpusavyje derančių drabužių ir mažiau spontaniškų, neapgalvotų pirkinių."]}], "where": {"h": "Kur ir kaip vyksta?", "rows": [["Vilniuje", "Individuali spalvinė analizė vyksta studijoje, naudojant profesionalias spalvines drapiruotes."], ["Kaune ir Klaipėdoje", "Taip pat galima registruotis į iš anksto paskelbtas spalvinės analizės datas."], ["Nuotoliniu būdu", "Spalvinę analizę galima atlikti ir internetu. Nuotolinis formatas taip pat yra efektyvus būdas pažinti savo koloritą ir gauti individualias rekomendacijas."]]}, "outro": "Spalvinė analizė – tai investicija į geresnį savęs pažinimą, sąmoningesnius pasirinkimus ir garderobą, kuris iš tiesų atspindi bei papildo Tave."}, "figuros-tipo-analize": {"short": "Pažink savo proporcijas ir atrask Tau tinkamiausius drabužius.", "dur": "apie 1 valanda", "fmt": true, "intro": ["Ar kada nors susimąstei, kodėl vieni drabužiai atrodo nepriekaištingai, o kiti, nors ir labai patinka, nedera taip, kaip norėtųsi? Dažnai atsakymas slypi ne pačiuose drabužiuose, o tame, kaip jie pritaikyti Tavo individualioms kūno proporcijoms.", "Figūros analizė – tai individuali konsultacija, kurios metu analizuojame Tavo kūno proporcijas, nustatome figūros tipą ir atrandame, kokie drabužių siluetai, kirpimai, ilgiai bei detalės geriausiai dera būtent Tau.", "Tačiau ši konsultacija neapsiriboja vien figūros tipo nustatymu. Jos metu teorines žinias iš karto pritaikome praktiškai – su realiais drabužiais demonstruojame, kaip galima stilizuoti Tavo figūrą, kokius drabužius rinktis, kaip juos derinti ir kokiais sprendimais sukurti harmoningas proporcijas.", "Tikslas – ne slėpti ar maskuoti tam tikras kūno vietas, o išmokti sąmoningai išnaudoti savo figūros ypatumus, pabrėžti tai, ką norisi išryškinti, ir atrasti drabužius, kuriuose jautiesi užtikrintai."], "quote": "Tikslas – ne slėpti ar maskuoti, o išmokti sąmoningai išnaudoti savo figūros ypatumus.", "secs": [{"h": "Kaip vyksta figūros analizė?", "p": ["Konsultacijos metu pirmiausia įvertiname Tavo kūno proporcijas, jų santykį ir individualius figūros ypatumus. Nustatome figūros tipą ir aptariame, kokie drabužių pasirinkimai padeda sukurti vizualiai harmoningą siluetą.", "Didžiausias dėmesys skiriamas praktinei daliai. Naudodami realius drabužius, demonstruojame skirtingus stilizavimo būdus ir paaiškiname, kodėl vieni siluetai, kirpimai ar drabužių ilgiai veikia geriau nei kiti. Taip ne tik išgirsti rekomendacijas, bet ir savo akimis pamatai, kaip jos veikia praktiškai."]}, {"h": "Ką sužinosi ir išmoksi?", "p": ["Po figūros analizės turėsi aiškesnį supratimą, kaip rinktis drabužius, kurie atitinka Tavo kūno proporcijas ir asmeninį stilių."], "list": ["Pažinsi savo figūros tipą ir individualias kūno proporcijas.", "Sužinosi, kokie drabužių siluetai, kirpimai ir ilgiai Tau tinkamiausi.", "Išmoksi pabrėžti norimas kūno vietas ir kurti harmoningas proporcijas.", "Suprasi, kokie drabužių modeliai, detalės ir akcentai geriausiai papildo Tavo figūrą.", "Išmoksi praktiškai stilizuoti savo figūrą ir pritaikyti rekomendacijas kasdieniuose įvaizdžiuose.", "Įgysi daugiau užtikrintumo apsiperkant ir galėsi lengviau atskirti, kurie drabužiai iš tiesų verti vietos Tavo garderobe."]}, {"h": "Kodėl verta atlikti figūros analizę?", "p": ["Pažinti savo figūrą reiškia išmokti apsipirkti sąmoningiau, nebesivadovauti vien tendencijomis ar tuo, kaip drabužis atrodo ant pakabos. Kai supranti savo proporcijas, tampa daug lengviau pasirinkti tinkamus siluetus, kurti tarpusavyje derančius įvaizdžius ir jaustis užtikrintai su tuo, ką vilki.", "Figūros analizė suteikia ne tik žinių apie savo kūną, bet ir praktinių įrankių, kuriuos galėsi naudoti kiekvieną dieną – nuo apsipirkimo iki kasdienių aprangos derinių kūrimo."]}], "where": {"h": "Kur ir kaip vyksta?", "rows": [["Vilniuje", "Individuali figūros tipo analizė vyksta studijoje."], ["Kaune ir Klaipėdoje", "Taip pat galima registruotis į iš anksto paskelbtas figūros tipo analizės datas."], ["Nuotoliniu būdu", "Figūros tipo analizę galima atlikti ir internetu. Nuotolinis formatas taip pat yra efektyvus būdas pažinti savo siluetus ir gauti individualias rekomendacijas."]]}}, "asmeninis-apsipirkimas": {"short": "Pamiršk spontaniškus pirkinius – atrask drabužius, kurie atitinka Tavo stilių, poreikius ir kuria harmoningą garderobą.", "dur": "3 valandos", "tag": "Apsipirkimas su stilistu – kurk garderobą, kuris atspindi Tave.", "intro": ["Ar Tavo spintoje netrūksta drabužių, tačiau vis tiek dažnai atrodo, kad neturi kuo apsirengti? O gal apsipirkimas tampa varginančiu procesu, kai sunku nuspręsti, ką rinktis, kas dera tarpusavyje ir ar naujas pirkinys iš tiesų bus dėvimas?", "Apsipirkimas su stilistu – tai individuali, Tavo poreikiams pritaikyta apsipirkimo patirtis, kurios metu kartu atrandame drabužius, padedančius kurti harmoningą, funkcionalų ir Tavo asmeninį stilių atspindintį garderobą.", "Tai kur kas daugiau nei tiesiog apsilankymas parduotuvėse. Prieš susitikimą išsamiai aptariame Tavo poreikius, gyvenimo būdą, mėgstamus prekės ženklus, apsipirkimo įpročius ir numatytą biudžetą. Atsižvelgiant į visa tai, parenkame parduotuves ir pasiruošiame apsipirkimui, kad skirtas laikas būtų kuo produktyvesnis."], "quote": "Kad iš parduotuvės išeitum ne su atsitiktiniais pirkiniais, o su apgalvotais pasirinkimais.", "secs": [{"h": "Kaip vyksta apsipirkimas?", "steps": [{"h": "Pasiruošimas prieš apsipirkimą", "p": ["Prieš susitikimą aptariame Tavo individualius poreikius, norimus garderobo pokyčius, gyvenimo būdą, mėgstamus prekės ženklus ir biudžetą. Išsiaiškiname, kokių drabužių trūksta spintoje, kokioms progoms jų reikia ir kokį rezultatą norėtum pasiekti.", "Pagal šią informaciją atrenku parduotuves, kurios geriausiai atitinka Tavo lūkesčius."]}, {"h": "Individualus apsipirkimas su stilistu", "p": ["Apsipirkimo metu kartu lankomės iš anksto atrinktose parduotuvėse, matuojamės drabužius ir ieškome geriausiai Tavo figūrą, koloritą, gyvenimo būdą bei asmeninį stilių atitinkančių pasirinkimų.", "Ne tik padedame išsirinkti tinkamus drabužius, bet ir paaiškiname, kodėl tam tikri siluetai, spalvos, kirpimai ar jų deriniai veikia geriausiai."]}, {"h": "Aprangos derinių kūrimas", "p": ["Didelis dėmesys skiriamas ne pavieniams drabužiams, o jų tarpusavio derinimui. Apsipirkimo metu kuriame individualius aprangos derinius, ieškome skirtingų būdų dėvėti tuos pačius drabužius ir siekiame, kad nauji pirkiniai lengvai įsilietų į Tavo garderobą.", "Tikslas – kad iš parduotuvės išeitum ne su atsitiktiniais pirkiniais, o su apgalvotais pasirinkimais ir naujomis aprangos derinių idėjomis."]}]}, {"h": "Ką gausi po apsipirkimo?", "list": ["Individualiai Tavo poreikiams, figūrai ir asmeniniam stiliui atrinktus drabužius.", "Aiškesnį supratimą, kokius drabužius verta rinktis ir į ką atkreipti dėmesį apsiperkant.", "Praktinių žinių, kaip derinti drabužius tarpusavyje ir kurti skirtingus įvaizdžius.", "Naujas aprangos derinių idėjas, kurias galėsi pritaikyti kasdienybėje.", "Sąmoningesnį požiūrį į apsipirkimą ir mažiau spontaniškų pirkinių.", "Garderobą, kuriame nauji drabužiai papildo vienas kitą ir atspindi Tavo individualumą."]}], "where": {"h": "Kur ir kiek laiko vyksta?", "rows": [["Miestai", "Vilnius, Kaunas ir Klaipėda."], ["Laikas ir vieta", "Apsipirkimas organizuojamas iš anksto suderinus laiką ir miestą. Parduotuvės parenkamos individualiai, atsižvelgiant į Tavo poreikius, biudžetą ir mėgstamus prekės ženklus."]], "reg": "Norint užsiregistruoti, tereikia susisiekti ir pasirinkti Tau patogų miestą bei laiką."}, "outro": "Leisk apsipirkimui tapti nebe varginančia užduotimi, o maloniu procesu, kurio rezultatas – drabužiai, kuriuos iš tiesų norisi vilkėti."}, "privati-konsultacija": {"short": "Nežinai, nuo ko pradėti savo stiliaus pokyčius? Skirkime laiko Tavo įvaizdžiui ir atraskime, kokie sprendimai padėtų jį atskleisti.", "dur": "1,5 valandos", "fmt": true, "tag": "Privati įvaizdžio konsultacija – laikas Tavo stiliui.", "intro": ["Nežinai, nuo ko pradėti savo stiliaus pokyčius? Jauti, kad norėtum atnaujinti garderobą, tačiau trūksta aiškumo, kokie drabužiai Tau tiktų, ką vertėtų pakeisti, o galbūt tiesiog norisi profesionalaus žvilgsnio į savo įvaizdį?", "Privati įvaizdžio konsultacija – tai individualus mini seminaras, skirtas būtent Tau ir Tavo stiliaus klausimams. Tai galimybė skirti laiko savo įvaizdžiui, pasikalbėti apie tai, kas kelia klausimų, ir kartu su stilistu atrasti kryptį, kuria verta judėti.", "Šiai konsultacijai nereikia iš anksto turėti konkretaus tikslo ar tiksliai žinoti, kokių pokyčių nori. Galbūt turi klausimų apie savo garderobą, galbūt nežinai, kokius drabužius rinktis, o gal tiesiog jauti, kad Tavo dabartinis įvaizdis nebeatspindi Tavęs. Visas šias temas galime aptarti individualiai."], "quote": "Tai ne iš anksto paruošta bendrinė paskaita, o individualus pokalbis.", "secs": [{"h": "Kaip vyksta konsultacija?", "p": ["Prieš susitikimą paprašysime atsiųsti savo įvaizdžio nuotraukas, o esant poreikiui – ir kitą aktualią informaciją apie Tavo garderobą bei stiliaus lūkesčius.", "Remdamasi tuo, paruošiu individualias konsultacijos skaidres, pritaikytas būtent Tau ir Tavo situacijai.", "Konsultacijos metu kartu aptarsime Tavo dabartinį įvaizdį, įvertinsime, kas jame veikia gerai, ką būtų galima patobulinti ir kokių pokyčių verta imtis. Kalbėsime apie drabužių pasirinkimus, jų derinimą, garderobo papildymą ir galimus stiliaus sprendimus.", "Tai ne iš anksto paruošta bendrinė paskaita, o individualus pokalbis, kuriame visą dėmesį skiriame Tavo klausimams ir poreikiams."]}, {"h": "Ką gausi po konsultacijos?", "list": ["Profesionalų stilisto žvilgsnį į savo dabartinį įvaizdį.", "Individualias, būtent Tau paruoštas konsultacijos skaidres.", "Rekomendacijas, ką savo garderobe vertėtų pakeisti, atnaujinti ar papildyti.", "Įžvalgas, kokie drabužiai, siluetai ir deriniai galėtų geriau atskleisti Tavo stilių.", "Atsakymus į Tau aktualius klausimus apie aprangą ir įvaizdžio formavimą.", "Aiškesnę kryptį ir idėjas, nuo ko pradėti savo stiliaus pokyčius."]}], "where": {"h": "Kur ir kaip vyksta?", "rows": [["Gyvai Vilniuje", "Konsultacija vyksta stilisto studijoje."], ["Kaune ir Klaipėdoje", "Galimybė susitikti gyvai iš anksto suderintomis datomis."], ["Nuotoliniu būdu", "Konsultacija gali vykti internetu, todėl ja gali pasinaudoti nepriklausomai nuo savo gyvenamosios vietos."]], "note": "Nepriklausomai nuo pasirinkto formato, konsultacijai paruošiamos individualios skaidrės ir visas dėmesys skiriamas Tavo įvaizdžiui.", "reg": "Registruojantis tereikia pasirinkti Tau patogiausią konsultacijos formatą – gyvai arba nuotoliniu būdu – ir suderinti susitikimo laiką. Prieš konsultaciją susisieksime dėl nuotraukų ir informacijos, reikalingos individualiam pasiruošimui."}, "outro": "Kartais pirmam žingsniui link savo svajonių garderobo nereikia didelių pokyčių. Užtenka pokalbio, naujo požiūrio ir aiškesnės krypties."}};
+const MAGQ={"spintos-revizija":"Mylimiems drabužiams suteiksime antrą gyvenimą."};
+const IMGS=['spalvos','styling','hero','mirror','portrait'];
+const ROM=['I','II','III','IV','V','VI'];
+let chosenFmt='Gyvai';
+function magSec(x,j){return `<section class="mag-sec"><div class="msh"><span>${ROM[j]}</span><h3>${x.h}</h3></div><div class="msb">
+ ${(x.p||[]).length?`<div class="mag-cols${x.p.length<2?' one':''}">${x.p.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
+ ${x.steps?`<div class="msteps">${x.steps.map((st,n)=>`<div class="mst"><i>${n+1}</i><h4>${st.h}</h4>${st.p.map(p=>`<p>${p}</p>`).join('')}</div>`).join('')}</div>`:''}
+ ${x.list?`<ol class="mag-ol">${x.list.map((l,n)=>`<li><i>${n+1}.</i>${l}</li>`).join('')}</ol>`:''}
+ </div></section>`}
+function mag(k){const s=S[k],t=TX[k],i=IND.indexOf(k),n=String(i+1).padStart(2,'0'),w=s.name.split(' '),pv=IND[(i+IND.length-1)%IND.length],nx=IND[(i+1)%IND.length],im2=IMGS.filter(x=>x!==s.img)[i%4];
+ const ring='LEVEL UP · INDIVIDUALI KONSULTACIJA · '.repeat(2);chosenFmt='Gyvai';
+ const intro=t?t.intro.map((x,j)=>`<p${j?'':' class="dc"'}>${x}</p>`).join(''):`<p class="dc">${s.lead}</p><h4>Kaip tai vyksta</h4><p>${s.how}</p>`;
+ const secs=t?t.secs.map(magSec).join(''):`<div class="mag-get"><h3><em>Ką</em> gausi</h3><ol class="mag-ol">${s.get.map((x,j)=>`<li><i>${j+1}.</i>${x}</li>`).join('')}</ol></div>`;
+ const wh=t&&t.where;
+ return `<article class="mag"><div class="mw">
+ <div class="mag-top"><i>LEVEL UP</i>${crumb('<a href="#konsultacijos">Konsultacijos</a>',s.name)}<span>Nr. ${n} / ${String(IND.length).padStart(2,'0')}</span></div>
+ <div class="mag-g">
+  <div><h1 class="mag-h"><em>${w[0]}</em><span>${w.slice(1).join(' ')}</span></h1>
+   <p class="mag-by">Konsultuoja <b>Augustė Beatričė</b> · ${t?'Trukmė '+t.dur:s.unit}</p>
+   <p class="mag-deck">${t&&t.tag||s.short}</p>
+   <div class="mag-cols">${intro}</div></div>
+  <div><div class="mag-num" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring${i}" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#ring${i}">${ring}</textPath></text></svg><b>${i+1}</b></div>
+   <div class="mag-ph"><img class="m1" src="img/${s.img}.webp" alt="${s.name}"><img class="m2" src="img/${im2}.webp" alt="" loading="lazy"><span class="vc">LEVEL UP studija · Vilnius</span></div></div>
+ </div>
+ <blockquote class="mag-q">${t?t.quote:(MAGQ[k]||s.short)}<cite>Augustė Beatričė</cite></blockquote>
+ ${secs}
+ ${wh?`<section class="mag-where"><div class="mwh"><h3>${wh.h}</h3><div class="dur"><small>Trukmė</small>${t.dur}</div></div>
+  <div class="mwr">${wh.rows.map(([a,b])=>`<div><h4>${a}</h4><p>${b}</p></div>`).join('')}</div>
+  ${wh.note?`<p class="mwn">${wh.note}</p>`:''}
+  ${wh.reg?`<div class="mwreg"><h4>Kaip registruotis?</h4><p>${wh.reg}</p></div>`:''}</section>`:''}
+ ${t&&t.outro?`<p class="mag-out">${t.outro}<span aria-hidden="true">■</span></p>`:''}
+ <div class="mag-buy"><div class="pr">${eur(s.eur)}</div><div><p><small>${s.name}</small>${t?'Trukmė '+t.dur:s.unit.charAt(0).toUpperCase()+s.unit.slice(1)}</p>
+  ${t&&t.fmt?`<div class="fmt" role="group" aria-label="Formatas"><button type="button" class="on" data-fmt="Gyvai">Gyvai</button><button type="button" data-fmt="Nuotoliu">Nuotoliu</button></div>`:''}</div>
+  <div class="row"><a class="btn" href="#registracija" data-svc="${k}">Registruotis</a><a class="btn ghost" href="#kontaktai">Klausti</a></div></div>
+ <nav class="mag-nx"><a href="#${pv}">← Ankstesnė<b>${S[pv].name}</b></a><a href="#${nx}">Kita →<b>${S[nx].name}</b></a></nav>
+ </div></article>${packs()}${cta()}`}
+function svc(k){if(S[k])return mag(k);const s=ALL[k],isP=!!PK[k];return `<section class="svc-hero${isP?' burgh':''}"><div class="txt">
   ${crumb(`<a href="#konsultacijos">${isP?'Paketai':'Konsultacijos'}</a>`,s.name)}
   <h1>${s.name}</h1><p class="lead">${s.lead}</p>
   <div class="prices"><div><b>${s.pre?'apie ':''}${eur(s.eur)}</b><span>${isP?(s.pre?'preliminari kaina':'atskirai '+eur(sum(k))+', sutaupai '+eur(sum(k)-s.eur)):s.unit}</span></div></div>
@@ -1136,7 +1252,7 @@ function render(){
   if(g){const sel=document.getElementById('g-svc'),v=document.getElementById('vsum');const up=()=>{const s=ALL[sel.value];v.textContent=s.name+' · '+eur(s.eur)};sel.addEventListener('change',up);up();
     g.addEventListener('submit',e=>{e.preventDefault();document.getElementById('gok').innerHTML=`<p class="ok">Čia būtų apmokėjimas, o kuponas PDF atkeliautų į el. paštą. Demo versijoje niekas neperkama.</p>`;});}
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a)chosen=a.dataset.svc;const c=e.target.closest('[data-add]');if(c){e.preventDefault();cartAdd(c.dataset.add,'',1)}const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy);});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fmt]');if(f){chosenFmt=f.dataset.fmt;f.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===f))}const a=e.target.closest('[data-svc]');if(a)chosen=a.dataset.svc;const c=e.target.closest('[data-add]');if(c){e.preventDefault();cartAdd(c.dataset.add,'',1)}const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy);});
 document.getElementById('menu').addEventListener('click',e=>{const n=document.getElementById('nav');const o=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 (()=>{let y0=scrollY,acc=0;const h=document.querySelector('header');addEventListener('scroll',()=>{const y=scrollY,d=y-y0;y0=y;
  if(document.getElementById('nav').classList.contains('open')){h.classList.remove('hide');return}
